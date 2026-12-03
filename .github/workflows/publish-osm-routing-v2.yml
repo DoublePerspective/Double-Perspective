@@ -35,8 +35,4 @@ jobs:
           print('Verified', len(names), 'routing tiles across all 13 provinces and territories')
           PY
       - name: Publish immutable routing release
-        run: |
-          gh release create routing-osm-20261124-v2 --target "$GITHUB_SHA" --prerelease \\
-            --title "Canada motorcycle routing — OSM 2026-11-24 v2" \\
-            --notes-file routing-release/README.md \\
-            routing-release/segments/*.rd5 routing-release/catalog.json routing-release/LICENCE.txt
+        run: gh release create routing-osm-20261124-v2 --target "$GITHUB_SHA" --prerelease --title "Canada motorcycle routing — OSM 2026-11-24 v2" --notes-file routing-release/README.md routing-release/segments/*.rd5 routing-release/catalog.json routing-release/LICENCE.txt
