@@ -15,8 +15,8 @@ async function reserveR2Read(env) {
     // starts mid-month. Keep legacy YYYY-MM rows conservatively during migration.
     const period = new Date().toISOString().slice(0, 10);
     const cutoff = new Date(Date.parse(period + "T00:00:00Z") - 31 * 86400_000).toISOString().slice(0, 10);
-    const row = await env.DB.prepare("INSERT INTO map_read_budget (period, used) SELECT ?, 1 WHERE (SELECT COALESCE(SUM(used), 0) FROM map_read_budget WHERE period >= ? OR (length(period) = 7 AND period >= ?)) < ? ON CONFLICT(period) DO UPDATE SET used = used + 1 RETURNING used")
-      .bind(period, cutoff, cutoff.slice(0, 7), ROLLING_R2_READ_CAP).first();
+    const row = await env.DB.prepare("INSERT INTO map_read_budget (period, used) SELECT ?, 1 WHERE (SELECT COALESCE(SUM(used), 0) FROM map_read_budget WHERE period >= ? AND (period >= ? OR length(period) = 7)) < ? ON CONFLICT(period) DO UPDATE SET used = used + 1 RETURNING used")
+      .bind(period, cutoff.slice(0, 7), cutoff, ROLLING_R2_READ_CAP).first();
     return row != null;
   } catch { return false; }
 }
