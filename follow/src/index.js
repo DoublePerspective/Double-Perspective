@@ -136,6 +136,7 @@ async function ensureSchema(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS links (id INTEGER PRIMARY KEY AUTOINCREMENT, token_hash TEXT NOT NULL UNIQUE, rider_id INTEGER NOT NULL, ride_id INTEGER, label TEXT, created INTEGER NOT NULL, revoked INTEGER)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS links_rider ON links (rider_id)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS follows (id INTEGER PRIMARY KEY AUTOINCREMENT, rider_id INTEGER NOT NULL, follower_id INTEGER NOT NULL, link_id INTEGER NOT NULL, created INTEGER NOT NULL, UNIQUE (rider_id, follower_id))"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS follows_follower ON follows (follower_id)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS webpush (id INTEGER PRIMARY KEY AUTOINCREMENT, link_id INTEGER NOT NULL, endpoint TEXT NOT NULL UNIQUE, created INTEGER NOT NULL)"),
     // Road-following path between check-ins: one row per check-in, Google encoded polyline (precision 5).
     env.DB.prepare("CREATE TABLE IF NOT EXISTS tracks (ride_id INTEGER NOT NULL, t INTEGER NOT NULL, poly TEXT NOT NULL, PRIMARY KEY (ride_id, t))"),
@@ -734,8 +735,21 @@ function b64url(bytes) {
 async function body(request) {
   const type = request.headers.get("Content-Type") || "";
   if (!type.includes("application/json")) fail(415, "JSON expected");
-  const raw = await request.text();
-  if (raw.length > 64 * 1024) fail(413, "too large");
+  const limit = 64 * 1024;
+  if (Number(request.headers.get("Content-Length")) > limit) fail(413, "too large");
+  const reader = request.body?.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let raw = "", bytes = 0;
+  if (reader) try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > limit) { await reader.cancel().catch(() => {}); fail(413, "too large"); }
+      try { raw += decoder.decode(value, { stream: true }); } catch { fail(400, "invalid UTF-8"); }
+    }
+    try { raw += decoder.decode(); } catch { fail(400, "invalid UTF-8"); }
+  } finally { reader.releaseLock(); }
   try { return JSON.parse(raw || "{}"); } catch { fail(400, "invalid JSON"); }
 }
 

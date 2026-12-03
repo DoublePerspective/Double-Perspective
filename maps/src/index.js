@@ -1,6 +1,28 @@
 // Serves canada.json and packs/*.pmtiles from the private R2 bucket.
 // Cached at Cloudflare's edge so repeat downloads don't touch R2 at all.
-let brake = { at: 0, paused: false };
+let brake = { at: 0, paused: true };
+let budgetSchemaReady = false;
+// One reservation per R2 read, including HEAD and conditional requests.
+// A D1 failure must stop R2 access. Cached files do not spend this budget.
+const MONTHLY_R2_READ_CAP = 9_000_000;
+async function reserveR2Read(env) {
+  try {
+    if (!budgetSchemaReady) {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS map_read_budget (period TEXT PRIMARY KEY, used INTEGER NOT NULL)").run();
+      budgetSchemaReady = true;
+    }
+    const period = new Date().toISOString().slice(0, 7);
+    const row = await env.DB.prepare("INSERT INTO map_read_budget (period, used) VALUES (?, 1) ON CONFLICT(period) DO UPDATE SET used = used + 1 WHERE used < ? RETURNING used")
+      .bind(period, MONTHLY_R2_READ_CAP).first();
+    return row != null;
+  } catch { return false; }
+}
+
+function paused() {
+  return new Response("Map downloads are paused. Installed maps keep working.", {
+    status: 503, headers: { "Retry-After": "3600", "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
 
 async function downloadsPaused(env) {
   if (Date.now() - brake.at < 60_000) return brake.paused;
@@ -9,8 +31,7 @@ async function downloadsPaused(env) {
     const g = await env.DB.prepare("SELECT until FROM guard WHERE name = 'downloads'").first();
     brake = { at: Date.now(), paused: !!(g && g.until > month) };
   } catch {
-    // guard table not created yet (admin never opened) means no brake
-    brake = { at: Date.now(), paused: false };
+    brake = { at: Date.now(), paused: true };
   }
   return brake.paused;
 }
@@ -22,17 +43,17 @@ export default {
     const key = url.pathname.slice(1);
     if (!(key === "canada.json" || /^packs\/[a-z]{2,8}-[0-9a-f]{12}\.pmtiles$/.test(key))) return new Response("Not found", { status: 404 });
     if (await downloadsPaused(env)) {
-      return new Response("Map downloads are paused until next month. Installed maps keep working.", {
-        status: 503, headers: { "Retry-After": "86400", "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
-      });
+      return paused();
     }
     const cache = caches.default;
     const cacheKey = new Request(url.origin + "/" + key, { method: "GET" });
     const range = req.headers.get("Range");
+    if (range && !/^bytes=\d+-(?:\d+)?$/.test(range)) return new Response("Invalid range", { status: 416 });
     if (!range) {
       const hit = await cache.match(cacheKey);
       if (hit) return req.method === "HEAD" ? new Response(null, hit) : hit;
     }
+    if (!await reserveR2Read(env)) return paused();
     const obj = req.method === "HEAD" ? await env.MAPS.head(key) : await env.MAPS.get(key, { range: req.headers, onlyIf: req.headers });
     if (!obj) return new Response("Not found", { status: 404 });
     const h = new Headers();
