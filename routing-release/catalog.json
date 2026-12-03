@@ -1,0 +1,1674 @@
+{
+  "sourceSnapshot": "OSM Canada 2026-11-24; motorcycle roads; lookup 11.2; v2",
+  "packs": [
+    {
+      "kind": "route",
+      "id": "w100_n45",
+      "province": "MB / ON",
+      "pruid": "",
+      "name": "Routing W100_N45",
+      "nameFr": "Itinéraires W100_N45",
+      "file": "W100_N45.rd5",
+      "bytes": 1789218,
+      "sha256": "630bcf72a87034d41d8a0aee3f7cbe41b007dfbbb8a1cd25b615de182771a965",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N45.rd5",
+      "provinces": [
+        "mb",
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n50",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W100_N50",
+      "nameFr": "Itinéraires W100_N50",
+      "file": "W100_N50.rd5",
+      "bytes": 1201343,
+      "sha256": "46e79480e2f3ac45a68e0fe2fc316d87a93826860c8bd2064829fceda5f3a729",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N50.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n55",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W100_N55",
+      "nameFr": "Itinéraires W100_N55",
+      "file": "W100_N55.rd5",
+      "bytes": 161467,
+      "sha256": "76bc6d0152eb31d47add68d0410cd44a4b3834c6a82e864eca7ff8934531566e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N55.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n60",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W100_N60",
+      "nameFr": "Itinéraires W100_N60",
+      "file": "W100_N60.rd5",
+      "bytes": 21914,
+      "sha256": "56278a2bae959e78186dbbc4b17e953963b9c22bce9c6223cb64f2300c321fa7",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N60.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W100_N65",
+      "nameFr": "Itinéraires W100_N65",
+      "file": "W100_N65.rd5",
+      "bytes": 32487,
+      "sha256": "b77363b433c2b9c9414b88b9cfc07f2414d22af0a2d6371b94d78fd0e8f1fa8c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W100_N70",
+      "nameFr": "Itinéraires W100_N70",
+      "file": "W100_N70.rd5",
+      "bytes": 6250,
+      "sha256": "6ad5f392bd167e023a4a91a41d2c312f05c1d2e173a76b658d72357563568922",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w100_n75",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W100_N75",
+      "nameFr": "Itinéraires W100_N75",
+      "file": "W100_N75.rd5",
+      "bytes": 5685,
+      "sha256": "aa10fe71c8b708332d2d1732a3632374f75e60b5549d25c2454652c4064327f7",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W100_N75.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n45",
+      "province": "SK / MB",
+      "pruid": "",
+      "name": "Routing W105_N45",
+      "nameFr": "Itinéraires W105_N45",
+      "file": "W105_N45.rd5",
+      "bytes": 787275,
+      "sha256": "28b7a869428d6f1682eb210a291dd00a8398ca38c25378719879e5c27db56d44",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N45.rd5",
+      "provinces": [
+        "sk",
+        "mb"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n50",
+      "province": "SK / MB / NU",
+      "pruid": "",
+      "name": "Routing W105_N50",
+      "nameFr": "Itinéraires W105_N50",
+      "file": "W105_N50.rd5",
+      "bytes": 2181240,
+      "sha256": "ae523d65ed30bbe1ab8b890801fd7de0608a99c9abb72fc0bb5b011f45be0f73",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N50.rd5",
+      "provinces": [
+        "sk",
+        "mb",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n55",
+      "province": "SK / MB / NU",
+      "pruid": "",
+      "name": "Routing W105_N55",
+      "nameFr": "Itinéraires W105_N55",
+      "file": "W105_N55.rd5",
+      "bytes": 199988,
+      "sha256": "5901c0fb2943b351ffeede8c7f1cff8738db5a728786651fdb033ff81182ecfb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N55.rd5",
+      "provinces": [
+        "sk",
+        "mb",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n60",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W105_N60",
+      "nameFr": "Itinéraires W105_N60",
+      "file": "W105_N60.rd5",
+      "bytes": 4474,
+      "sha256": "9da384bb62f70d4ac2d6e180068990dca44116025790c8546d96a47cdafeee41",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N60.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n65",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W105_N65",
+      "nameFr": "Itinéraires W105_N65",
+      "file": "W105_N65.rd5",
+      "bytes": 15794,
+      "sha256": "2ce46873c70a3e3fef3eaa94939b9f62da842ecbe49ac55132669bef9275e541",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N65.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w105_n75",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W105_N75",
+      "nameFr": "Itinéraires W105_N75",
+      "file": "W105_N75.rd5",
+      "bytes": 4948,
+      "sha256": "9ec2d3f1782333751d5258caceba2a5bb82c31c7c77a0b77eaf165e275f87420",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W105_N75.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n45",
+      "province": "SK",
+      "pruid": "",
+      "name": "Routing W110_N45",
+      "nameFr": "Itinéraires W110_N45",
+      "file": "W110_N45.rd5",
+      "bytes": 539994,
+      "sha256": "a3cb08091db3ab16d22dca5a4ef3ad3abeaaee3f19211bceb03a066bb9ea72c5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W110_N45.rd5",
+      "provinces": [
+        "sk"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n50",
+      "province": "SK / NU",
+      "pruid": "",
+      "name": "Routing W110_N50",
+      "nameFr": "Itinéraires W110_N50",
+      "file": "W110_N50.rd5",
+      "bytes": 3013025,
+      "sha256": "f826807b6ab5e05eb4b04bd03ad8f1c86209a9c6270e49ae2c62f52a309825de",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W110_N50.rd5",
+      "provinces": [
+        "sk",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n55",
+      "province": "SK / NU",
+      "pruid": "",
+      "name": "Routing W110_N55",
+      "nameFr": "Itinéraires W110_N55",
+      "file": "W110_N55.rd5",
+      "bytes": 217981,
+      "sha256": "2d48965e612ed5974754179e0b5ef6256c0ce1af21b5e640ccfc5cdda43bed32",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W110_N55.rd5",
+      "provinces": [
+        "sk",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n60",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W110_N60",
+      "nameFr": "Itinéraires W110_N60",
+      "file": "W110_N60.rd5",
+      "bytes": 15328,
+      "sha256": "a3b872d8e7243df522756efcb2ca699254219566cc51d7121c1ed5aedbd1d3cb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W110_N60.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n65",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W110_N65",
+      "nameFr": "Itinéraires W110_N65",
+      "file": "W110_N65.rd5",
+      "bytes": 40171,
+      "sha256": "de9e52c09c8e5324c3a4de06872a090779b6eea6148e06f5615ba2697b0783c8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W110_N65.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w115_n45",
+      "province": "BC / AB",
+      "pruid": "",
+      "name": "Routing W115_N45",
+      "nameFr": "Itinéraires W115_N45",
+      "file": "W115_N45.rd5",
+      "bytes": 980891,
+      "sha256": "029166db2e3abeead99364001503f40347fad7b004f23252d50663b592781d09",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W115_N45.rd5",
+      "provinces": [
+        "bc",
+        "ab"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w115_n50",
+      "province": "BC / AB / NU",
+      "pruid": "",
+      "name": "Routing W115_N50",
+      "nameFr": "Itinéraires W115_N50",
+      "file": "W115_N50.rd5",
+      "bytes": 8012539,
+      "sha256": "4e9fcc9e97a6b02ddabebe8fee588c7031322febc72389937ea6db7a00ee13c6",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W115_N50.rd5",
+      "provinces": [
+        "bc",
+        "ab",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w115_n55",
+      "province": "BC / AB / NU",
+      "pruid": "",
+      "name": "Routing W115_N55",
+      "nameFr": "Itinéraires W115_N55",
+      "file": "W115_N55.rd5",
+      "bytes": 555420,
+      "sha256": "db4621fc60e98ebef66495c5c2ee5106c4e79b2bd3ad13b80b37a15455f34f60",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W115_N55.rd5",
+      "provinces": [
+        "bc",
+        "ab",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w115_n60",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W115_N60",
+      "nameFr": "Itinéraires W115_N60",
+      "file": "W115_N60.rd5",
+      "bytes": 210369,
+      "sha256": "fa823aa32f54f37b31e1b513d3864dbaf5b4893e338b782503480a5a0fc6a004",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W115_N60.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w115_n65",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W115_N65",
+      "nameFr": "Itinéraires W115_N65",
+      "file": "W115_N65.rd5",
+      "bytes": 37351,
+      "sha256": "5ecc9926b61d9756b64a9700760c6e344d3c8817f371b3268552034fcc2e4c0d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W115_N65.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n45",
+      "province": "BC / AB",
+      "pruid": "",
+      "name": "Routing W120_N45",
+      "nameFr": "Itinéraires W120_N45",
+      "file": "W120_N45.rd5",
+      "bytes": 2314356,
+      "sha256": "02c4d48a4feaa3a40616f19a4055d3f46cfaff533bd84892f99c9e6e4a32e1ca",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N45.rd5",
+      "provinces": [
+        "bc",
+        "ab"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n50",
+      "province": "BC / AB / NU",
+      "pruid": "",
+      "name": "Routing W120_N50",
+      "nameFr": "Itinéraires W120_N50",
+      "file": "W120_N50.rd5",
+      "bytes": 3916799,
+      "sha256": "449b093de3f63c02bd9c7835c91f92eb38ab4982315e1c2f13d76b21d8393daa",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N50.rd5",
+      "provinces": [
+        "bc",
+        "ab",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n55",
+      "province": "BC / AB / NU",
+      "pruid": "",
+      "name": "Routing W120_N55",
+      "nameFr": "Itinéraires W120_N55",
+      "file": "W120_N55.rd5",
+      "bytes": 1072773,
+      "sha256": "5997cb28ff9c95b09559368dbe58b2c8585c360916ee222e54ce9c8eb12e72d3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N55.rd5",
+      "provinces": [
+        "bc",
+        "ab",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n60",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W120_N60",
+      "nameFr": "Itinéraires W120_N60",
+      "file": "W120_N60.rd5",
+      "bytes": 153972,
+      "sha256": "df563b69f5cb3b84991a1743842a157366c16dda7770dcf2a8f8d95a1026b804",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N60.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n65",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W120_N65",
+      "nameFr": "Itinéraires W120_N65",
+      "file": "W120_N65.rd5",
+      "bytes": 38022,
+      "sha256": "7157e8ddd8bbf92118d09fdf59dfdb0a37eb8e3629d3bf748a39314d0f287a3c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N65.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n70",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W120_N70",
+      "nameFr": "Itinéraires W120_N70",
+      "file": "W120_N70.rd5",
+      "bytes": 7045,
+      "sha256": "073b00ad4957e5fa04121b103f10d89e09ea370e8a1c6d482bff7073760bc817",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N70.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w120_n75",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W120_N75",
+      "nameFr": "Itinéraires W120_N75",
+      "file": "W120_N75.rd5",
+      "bytes": 4661,
+      "sha256": "8892767cc63da4a2c1bbbd0bf10443666285213e8bf12e476062d3d84d36d273",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W120_N75.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n45",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W125_N45",
+      "nameFr": "Itinéraires W125_N45",
+      "file": "W125_N45.rd5",
+      "bytes": 7618874,
+      "sha256": "ea4d69459e2f67d00e2c1b78bff904f7ecd19c5b601eb03867ec405db233daa1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N45.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n50",
+      "province": "BC / NU",
+      "pruid": "",
+      "name": "Routing W125_N50",
+      "nameFr": "Itinéraires W125_N50",
+      "file": "W125_N50.rd5",
+      "bytes": 3265656,
+      "sha256": "60f519e6fa40d041bb583369bb84b79f56ca27ad7a5870464cb6fdb096a69509",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N50.rd5",
+      "provinces": [
+        "bc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n55",
+      "province": "BC / NU",
+      "pruid": "",
+      "name": "Routing W125_N55",
+      "nameFr": "Itinéraires W125_N55",
+      "file": "W125_N55.rd5",
+      "bytes": 882775,
+      "sha256": "e12064e7d8dae97a08e97fe427daee0601021e2809e108ea0ae9790fbb2b93a8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N55.rd5",
+      "provinces": [
+        "bc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n60",
+      "province": "YT / NT / NU",
+      "pruid": "",
+      "name": "Routing W125_N60",
+      "nameFr": "Itinéraires W125_N60",
+      "file": "W125_N60.rd5",
+      "bytes": 122087,
+      "sha256": "26a3b61219452afab693fe564d661ace5b3c8c9c8c4169fb2f5dfde50c235b25",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N60.rd5",
+      "provinces": [
+        "yt",
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n65",
+      "province": "YT / NT / NU",
+      "pruid": "",
+      "name": "Routing W125_N65",
+      "nameFr": "Itinéraires W125_N65",
+      "file": "W125_N65.rd5",
+      "bytes": 36872,
+      "sha256": "3c87891ea0ccbce84ea387d0a41d3ce7685fd8bcb00516a2f826564318412147",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N65.rd5",
+      "provinces": [
+        "yt",
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w125_n70",
+      "province": "NT / NU",
+      "pruid": "",
+      "name": "Routing W125_N70",
+      "nameFr": "Itinéraires W125_N70",
+      "file": "W125_N70.rd5",
+      "bytes": 9597,
+      "sha256": "b482323b4fbc9959f9388da9ef24be42576f92000e8337a601a34183e11a6b59",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W125_N70.rd5",
+      "provinces": [
+        "nt",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n45",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W130_N45",
+      "nameFr": "Itinéraires W130_N45",
+      "file": "W130_N45.rd5",
+      "bytes": 925273,
+      "sha256": "61494d976dea33b9da59884b662e2dae3b2fc5741eb44611d9aead166a7e0071",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N45.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n50",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W130_N50",
+      "nameFr": "Itinéraires W130_N50",
+      "file": "W130_N50.rd5",
+      "bytes": 2216040,
+      "sha256": "7de73cbc7acdc4c27b854fefdf0e30e301548011bf1d2eaab1a341dc72f576a9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N50.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n55",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W130_N55",
+      "nameFr": "Itinéraires W130_N55",
+      "file": "W130_N55.rd5",
+      "bytes": 572406,
+      "sha256": "c85c144cad5dd60625888ff1477ef428ab8b980dc97af4436d0048d89fe29606",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N55.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n60",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W130_N60",
+      "nameFr": "Itinéraires W130_N60",
+      "file": "W130_N60.rd5",
+      "bytes": 109943,
+      "sha256": "9d2d057d29b1f7b4136611e3a43036eba4d266c864645785898a85f559e6ad4c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N60.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n65",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W130_N65",
+      "nameFr": "Itinéraires W130_N65",
+      "file": "W130_N65.rd5",
+      "bytes": 59866,
+      "sha256": "98cd2e470466c2b09b678c06b053946a4b882041b10f7e9625304282fdfd456f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N65.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w130_n70",
+      "province": "NT",
+      "pruid": "",
+      "name": "Routing W130_N70",
+      "nameFr": "Itinéraires W130_N70",
+      "file": "W130_N70.rd5",
+      "bytes": 15102,
+      "sha256": "38b0c3ad98cf50912e980eabb713dfb836a0e9b51c269c4c79e953890ba42c84",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W130_N70.rd5",
+      "provinces": [
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w135_n50",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W135_N50",
+      "nameFr": "Itinéraires W135_N50",
+      "file": "W135_N50.rd5",
+      "bytes": 190106,
+      "sha256": "676535b9a749297b80e6cebf04ac82f4a044d370fe9e7d28a3e4b69b89762c56",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W135_N50.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w135_n55",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W135_N55",
+      "nameFr": "Itinéraires W135_N55",
+      "file": "W135_N55.rd5",
+      "bytes": 197163,
+      "sha256": "ae8c514b81b7a0a98d5250357510ebb01aeddb0348a1e194280faeb4550982ea",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W135_N55.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w135_n60",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W135_N60",
+      "nameFr": "Itinéraires W135_N60",
+      "file": "W135_N60.rd5",
+      "bytes": 251818,
+      "sha256": "d03a067729cbca2eea1de8d211427fab76f8aa029bcc7ab40fbedfa6b264bd69",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W135_N60.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w135_n65",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W135_N65",
+      "nameFr": "Itinéraires W135_N65",
+      "file": "W135_N65.rd5",
+      "bytes": 100926,
+      "sha256": "2efb22be8d382dc03f1d0c8b025744bc7f84b75141f0aaaa19ef9d4066451aec",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W135_N65.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w140_n55",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W140_N55",
+      "nameFr": "Itinéraires W140_N55",
+      "file": "W140_N55.rd5",
+      "bytes": 47718,
+      "sha256": "96e97a3b3d2d91ac33aadc7b76fdbb2c66f8929e3ffb7bf1a1e90c75b7fc3af9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W140_N55.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w140_n60",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W140_N60",
+      "nameFr": "Itinéraires W140_N60",
+      "file": "W140_N60.rd5",
+      "bytes": 521188,
+      "sha256": "47abd66874606f4faa2b6142eba581bf4d7931c33cb4a2248af62e7276ab45ab",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W140_N60.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w140_n65",
+      "province": "YT / NT",
+      "pruid": "",
+      "name": "Routing W140_N65",
+      "nameFr": "Itinéraires W140_N65",
+      "file": "W140_N65.rd5",
+      "bytes": 115570,
+      "sha256": "543ec6bbd2a2ce3f00fb0d3518c77a5621c1d24f303740a12f774abf7d638eba",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W140_N65.rd5",
+      "provinces": [
+        "yt",
+        "nt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w145_n55",
+      "province": "BC",
+      "pruid": "",
+      "name": "Routing W145_N55",
+      "nameFr": "Itinéraires W145_N55",
+      "file": "W145_N55.rd5",
+      "bytes": 25185,
+      "sha256": "247df36e93cfc730b20aefe48760eacb713829f5b1de9559619184d7e593f4e8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W145_N55.rd5",
+      "provinces": [
+        "bc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w145_n60",
+      "province": "YT",
+      "pruid": "",
+      "name": "Routing W145_N60",
+      "nameFr": "Itinéraires W145_N60",
+      "file": "W145_N60.rd5",
+      "bytes": 55786,
+      "sha256": "6cf0504766cca94b597cc387100b401ed9b9dcb0c531afc0cab2d9844095f3d1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W145_N60.rd5",
+      "provinces": [
+        "yt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w145_n65",
+      "province": "YT",
+      "pruid": "",
+      "name": "Routing W145_N65",
+      "nameFr": "Itinéraires W145_N65",
+      "file": "W145_N65.rd5",
+      "bytes": 31541,
+      "sha256": "37af454cee680f7ceac561f9708a1cfaed40ef6adb4b270eb5a7f773ef5d452f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W145_N65.rd5",
+      "provinces": [
+        "yt"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w55_n45",
+      "province": "NL",
+      "pruid": "",
+      "name": "Routing W55_N45",
+      "nameFr": "Itinéraires W55_N45",
+      "file": "W55_N45.rd5",
+      "bytes": 1233157,
+      "sha256": "53f15feb858183d5e7f777f0f7a63c378afc8f960609d199d43c60943fabf42f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W55_N45.rd5",
+      "provinces": [
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w60_n40",
+      "province": "NS",
+      "pruid": "",
+      "name": "Routing W60_N40",
+      "nameFr": "Itinéraires W60_N40",
+      "file": "W60_N40.rd5",
+      "bytes": 4827,
+      "sha256": "f89c848d257474688fcafb215c8debc6b8a9c705b1a49ad7c23bf44212f15a06",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W60_N40.rd5",
+      "provinces": [
+        "ns"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w60_n45",
+      "province": "QC / NS / NL",
+      "pruid": "",
+      "name": "Routing W60_N45",
+      "nameFr": "Itinéraires W60_N45",
+      "file": "W60_N45.rd5",
+      "bytes": 1415407,
+      "sha256": "e8e74dcbee8807d19a62f034b35ed20239157e57537c1cbd79c2ae866a957a1f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W60_N45.rd5",
+      "provinces": [
+        "qc",
+        "ns",
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w60_n50",
+      "province": "QC / NL",
+      "pruid": "",
+      "name": "Routing W60_N50",
+      "nameFr": "Itinéraires W60_N50",
+      "file": "W60_N50.rd5",
+      "bytes": 345416,
+      "sha256": "8da5da8bbf6ade1a7b2a3aea448f33c4b13d2c8128c34cd60cf698292626058e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W60_N50.rd5",
+      "provinces": [
+        "qc",
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w60_n55",
+      "province": "QC / NL",
+      "pruid": "",
+      "name": "Routing W60_N55",
+      "nameFr": "Itinéraires W60_N55",
+      "file": "W60_N55.rd5",
+      "bytes": 11815,
+      "sha256": "71d4cce9e0f46e9d7aad8f62b68a5e5cca5b8ba33ababa81b6f5a6ce90f6bbbb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W60_N55.rd5",
+      "provinces": [
+        "qc",
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n40",
+      "province": "NB / NS",
+      "pruid": "",
+      "name": "Routing W65_N40",
+      "nameFr": "Itinéraires W65_N40",
+      "file": "W65_N40.rd5",
+      "bytes": 1860667,
+      "sha256": "27fba40f6b92d41db8a6e08a2fcaf52b83410f940cd89c02f150b761f70e2d3f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N40.rd5",
+      "provinces": [
+        "nb",
+        "ns"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n45",
+      "province": "QC / NB / NS / PE / NL",
+      "pruid": "",
+      "name": "Routing W65_N45",
+      "nameFr": "Itinéraires W65_N45",
+      "file": "W65_N45.rd5",
+      "bytes": 4286494,
+      "sha256": "ef6fe3c814c70092aef5608bd527f00764714a4a768a3ab88ec1419c1f279f2f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N45.rd5",
+      "provinces": [
+        "qc",
+        "nb",
+        "ns",
+        "pe",
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n50",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W65_N50",
+      "nameFr": "Itinéraires W65_N50",
+      "file": "W65_N50.rd5",
+      "bytes": 244119,
+      "sha256": "5664e88d0b25b6b618ba3e0139d7cb0f7f54bcf9a0a61e9c1f24b87d96fbbf1c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N50.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n55",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W65_N55",
+      "nameFr": "Itinéraires W65_N55",
+      "file": "W65_N55.rd5",
+      "bytes": 38812,
+      "sha256": "0d9f65a6c4d57cadc276ea9ed94c23363143c8868d831a8b5702ae94b2fe81ae",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N55.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n60",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W65_N60",
+      "nameFr": "Itinéraires W65_N60",
+      "file": "W65_N60.rd5",
+      "bytes": 14010,
+      "sha256": "90d5f08dc8ced831325263926c93cdc357aec18ebde14bd7d7708cd6f53a175a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N60.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W65_N65",
+      "nameFr": "Itinéraires W65_N65",
+      "file": "W65_N65.rd5",
+      "bytes": 16777,
+      "sha256": "dda8b3afe2be5456a1ea95b1a983be3cda165fca29ef7fc13218abb1b4025b91",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w65_n80",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W65_N80",
+      "nameFr": "Itinéraires W65_N80",
+      "file": "W65_N80.rd5",
+      "bytes": 17620,
+      "sha256": "7132dab676ae1dd53180e9dc364aec2e2251e7b293821005b008bc258e366418",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W65_N80.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n40",
+      "province": "NB / NS",
+      "pruid": "",
+      "name": "Routing W70_N40",
+      "nameFr": "Itinéraires W70_N40",
+      "file": "W70_N40.rd5",
+      "bytes": 876358,
+      "sha256": "53fd2eff9622eed8fc0d1ef5d8273c10ccf166d4c5320950feadfa30d000b451",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N40.rd5",
+      "provinces": [
+        "nb",
+        "ns"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n45",
+      "province": "QC / NB / NS / NL",
+      "pruid": "",
+      "name": "Routing W70_N45",
+      "nameFr": "Itinéraires W70_N45",
+      "file": "W70_N45.rd5",
+      "bytes": 4525369,
+      "sha256": "5b7771e7e53dc352620e91a6c5c4d653f224aea4b653725ae2081b40d75d9ab4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N45.rd5",
+      "provinces": [
+        "qc",
+        "nb",
+        "ns",
+        "nl"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n50",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W70_N50",
+      "nameFr": "Itinéraires W70_N50",
+      "file": "W70_N50.rd5",
+      "bytes": 400908,
+      "sha256": "3b08dc76fecc40aa551b010c66f254b58383250dc81ac39f1e19f712df6e40a3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N50.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n55",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W70_N55",
+      "nameFr": "Itinéraires W70_N55",
+      "file": "W70_N55.rd5",
+      "bytes": 43886,
+      "sha256": "4f797bb57861f4d0981f3597ee9d4a19e18db897b1ba3d1fa9902b6500c2f971",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N55.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n60",
+      "province": "QC / NL / NU",
+      "pruid": "",
+      "name": "Routing W70_N60",
+      "nameFr": "Itinéraires W70_N60",
+      "file": "W70_N60.rd5",
+      "bytes": 34957,
+      "sha256": "63de203b727e36cff2c1fc724dad11845c2ddde1d38993e8671093edebec32d9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N60.rd5",
+      "provinces": [
+        "qc",
+        "nl",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W70_N65",
+      "nameFr": "Itinéraires W70_N65",
+      "file": "W70_N65.rd5",
+      "bytes": 11138,
+      "sha256": "b6bc14ab03e877d148dab97b40efaa80bc9384f4638c312024e74ba96f7a7a24",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w70_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W70_N70",
+      "nameFr": "Itinéraires W70_N70",
+      "file": "W70_N70.rd5",
+      "bytes": 7520,
+      "sha256": "57c96b086dfb297121f6d422d7507ab227cc0178f40d94769e90db1b33891f04",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W70_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n40",
+      "province": "ON",
+      "pruid": "",
+      "name": "Routing W75_N40",
+      "nameFr": "Itinéraires W75_N40",
+      "file": "W75_N40.rd5",
+      "bytes": 34429,
+      "sha256": "89084ae77594d74cef472f01b8d843be0e9ee0c1bfe99cec70b2b8ee3d469fdd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N40.rd5",
+      "provinces": [
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n45",
+      "province": "ON / QC",
+      "pruid": "",
+      "name": "Routing W75_N45",
+      "nameFr": "Itinéraires W75_N45",
+      "file": "W75_N45.rd5",
+      "bytes": 15076540,
+      "sha256": "c19b945f41b17775d0ce7c0e850e9a94cc2c8df1232b773817dcdd3afd1b6eda",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N45.rd5",
+      "provinces": [
+        "on",
+        "qc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n50",
+      "province": "ON / QC / NU",
+      "pruid": "",
+      "name": "Routing W75_N50",
+      "nameFr": "Itinéraires W75_N50",
+      "file": "W75_N50.rd5",
+      "bytes": 291515,
+      "sha256": "1ef20337ac8d79c9ea38fb48c91fc54c8efaa16995b5429e68752c2f6191c219",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N50.rd5",
+      "provinces": [
+        "on",
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n55",
+      "province": "ON / QC / NU",
+      "pruid": "",
+      "name": "Routing W75_N55",
+      "nameFr": "Itinéraires W75_N55",
+      "file": "W75_N55.rd5",
+      "bytes": 14633,
+      "sha256": "baedcbae399f18b9ea31169ca0ef9f4df7dcfb137b0d40d3a69cec18a3b828f3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N55.rd5",
+      "provinces": [
+        "on",
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n60",
+      "province": "QC / NU",
+      "pruid": "",
+      "name": "Routing W75_N60",
+      "nameFr": "Itinéraires W75_N60",
+      "file": "W75_N60.rd5",
+      "bytes": 45031,
+      "sha256": "212c4ce152ccf1b9ccde83d505ab6cda11f621cab0d0a01875825957ac9cab97",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N60.rd5",
+      "provinces": [
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w75_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W75_N65",
+      "nameFr": "Itinéraires W75_N65",
+      "file": "W75_N65.rd5",
+      "bytes": 9217,
+      "sha256": "20f64a3142fcff033afb9f56a20a431ae792a7a4a068623c799c9d1a0ab01026",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W75_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n40",
+      "province": "ON",
+      "pruid": "",
+      "name": "Routing W80_N40",
+      "nameFr": "Itinéraires W80_N40",
+      "file": "W80_N40.rd5",
+      "bytes": 9407163,
+      "sha256": "e1acd309e5a1ef62d55c7a053f1baed41c78b9189a09fee5ed02001b0a4053ea",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N40.rd5",
+      "provinces": [
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n45",
+      "province": "ON / QC",
+      "pruid": "",
+      "name": "Routing W80_N45",
+      "nameFr": "Itinéraires W80_N45",
+      "file": "W80_N45.rd5",
+      "bytes": 8662886,
+      "sha256": "2e5c1252254dc0077062937198609f9901c06d890f585cf993a6f9cb5c7720f3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N45.rd5",
+      "provinces": [
+        "on",
+        "qc"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n50",
+      "province": "ON / QC / NU",
+      "pruid": "",
+      "name": "Routing W80_N50",
+      "nameFr": "Itinéraires W80_N50",
+      "file": "W80_N50.rd5",
+      "bytes": 393697,
+      "sha256": "d94823861db376a8277c74545432444f3f5cdbbb3768a79973880a320e88a302",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N50.rd5",
+      "provinces": [
+        "on",
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n55",
+      "province": "ON / QC / NU",
+      "pruid": "",
+      "name": "Routing W80_N55",
+      "nameFr": "Itinéraires W80_N55",
+      "file": "W80_N55.rd5",
+      "bytes": 39717,
+      "sha256": "0894f41ddb2c19482eb6313a9c3007d7d8aa355a3f0285e47855dae95ea3b1d4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N55.rd5",
+      "provinces": [
+        "on",
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n60",
+      "province": "QC / NU",
+      "pruid": "",
+      "name": "Routing W80_N60",
+      "nameFr": "Itinéraires W80_N60",
+      "file": "W80_N60.rd5",
+      "bytes": 33790,
+      "sha256": "755cf7b48c7bb14fcb52b32e758d78939ee8a2a66678b2f9d4508b984a332669",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N60.rd5",
+      "provinces": [
+        "qc",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W80_N65",
+      "nameFr": "Itinéraires W80_N65",
+      "file": "W80_N65.rd5",
+      "bytes": 20438,
+      "sha256": "fe60b417dc807179bcc9946e2204d9a1f72fefd1c1ac86e0f589426e18904ac2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w80_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W80_N70",
+      "nameFr": "Itinéraires W80_N70",
+      "file": "W80_N70.rd5",
+      "bytes": 21005,
+      "sha256": "0847ebd991afa874db13288f11de28108b6727e37ab6b639e44f625109dec32f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W80_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n40",
+      "province": "ON",
+      "pruid": "",
+      "name": "Routing W85_N40",
+      "nameFr": "Itinéraires W85_N40",
+      "file": "W85_N40.rd5",
+      "bytes": 4417210,
+      "sha256": "e9bf51a00e07701b7f2102dff31450e8b86d22f5af6a2e6065730c79c1db5f72",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N40.rd5",
+      "provinces": [
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n45",
+      "province": "ON",
+      "pruid": "",
+      "name": "Routing W85_N45",
+      "nameFr": "Itinéraires W85_N45",
+      "file": "W85_N45.rd5",
+      "bytes": 3626350,
+      "sha256": "63baf200401f24af25299cb3e65ec34465f5aaf0c0dfaf4e8b368a61d3390536",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N45.rd5",
+      "provinces": [
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n50",
+      "province": "ON / NU",
+      "pruid": "",
+      "name": "Routing W85_N50",
+      "nameFr": "Itinéraires W85_N50",
+      "file": "W85_N50.rd5",
+      "bytes": 102741,
+      "sha256": "c120ef16a3e5bd323a5f1fbb163ed6c1d260d0465d93c71379edb1dfa4b73647",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N50.rd5",
+      "provinces": [
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n60",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W85_N60",
+      "nameFr": "Itinéraires W85_N60",
+      "file": "W85_N60.rd5",
+      "bytes": 27056,
+      "sha256": "66086e923651073de4035d926537d17458308618621ea4fd3c110ac4c63c451f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N60.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W85_N65",
+      "nameFr": "Itinéraires W85_N65",
+      "file": "W85_N65.rd5",
+      "bytes": 21787,
+      "sha256": "7996f4f98363d3d1d608a6d5ce0feb30d9d91173cecf7727ee4878d3baf94d93",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W85_N70",
+      "nameFr": "Itinéraires W85_N70",
+      "file": "W85_N70.rd5",
+      "bytes": 21755,
+      "sha256": "e1338a25bd940092947a462371bb3214d6e7b92823b66e5ded7854c54b01f959",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w85_n75",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W85_N75",
+      "nameFr": "Itinéraires W85_N75",
+      "file": "W85_N75.rd5",
+      "bytes": 5684,
+      "sha256": "0581107fc6c26ce2f4ac3e7fa8ddafc845b216d85cde3890414a1336fdfa3e16",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W85_N75.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n45",
+      "province": "MB / ON",
+      "pruid": "",
+      "name": "Routing W90_N45",
+      "nameFr": "Itinéraires W90_N45",
+      "file": "W90_N45.rd5",
+      "bytes": 760202,
+      "sha256": "ac93cfa77b563a7616ebed17bb5bda75a5e8c2e6f923e4499089f266e3c95a62",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N45.rd5",
+      "provinces": [
+        "mb",
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n50",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W90_N50",
+      "nameFr": "Itinéraires W90_N50",
+      "file": "W90_N50.rd5",
+      "bytes": 288257,
+      "sha256": "80006ea5668c76a13df78d89f5cc04518441e8998f7b353d3d3aaf48e5639e11",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N50.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n55",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W90_N55",
+      "nameFr": "Itinéraires W90_N55",
+      "file": "W90_N55.rd5",
+      "bytes": 59761,
+      "sha256": "71ef805d195549e5367b3be0b9156294134721395db931ccc3c87f7b5653ef7d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N55.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W90_N65",
+      "nameFr": "Itinéraires W90_N65",
+      "file": "W90_N65.rd5",
+      "bytes": 23049,
+      "sha256": "666abbbee5ec8287e7b95cf8ddfcc814072fe69eb0443e5ab7fa7b17189d587e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W90_N70",
+      "nameFr": "Itinéraires W90_N70",
+      "file": "W90_N70.rd5",
+      "bytes": 12008,
+      "sha256": "dbfefdc4104f14afff027f76a1db5da71e27eb95e3e979762e880ff0c2ddbccb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n75",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W90_N75",
+      "nameFr": "Itinéraires W90_N75",
+      "file": "W90_N75.rd5",
+      "bytes": 15125,
+      "sha256": "2945d68102ee8d9c3fa3cedece9a45f237e8e85ed0588160c8a8fa96a46d924f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N75.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w90_n80",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W90_N80",
+      "nameFr": "Itinéraires W90_N80",
+      "file": "W90_N80.rd5",
+      "bytes": 5502,
+      "sha256": "4b60dd88f061916ff75f893c451942e39684113d99dc7532e357200d1404efd8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W90_N80.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n45",
+      "province": "MB / ON",
+      "pruid": "",
+      "name": "Routing W95_N45",
+      "nameFr": "Itinéraires W95_N45",
+      "file": "W95_N45.rd5",
+      "bytes": 1125984,
+      "sha256": "d3ea27658358a0d91fd1f8eeca824c0b9f63ffb0969f1fca27133f9b9b847fe2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N45.rd5",
+      "provinces": [
+        "mb",
+        "on"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n50",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W95_N50",
+      "nameFr": "Itinéraires W95_N50",
+      "file": "W95_N50.rd5",
+      "bytes": 665225,
+      "sha256": "bf5ccf8de4c5e7335d96a9cd6cff142d116994a18ac3c35bbd5999899f212bf3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N50.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n55",
+      "province": "MB / ON / NU",
+      "pruid": "",
+      "name": "Routing W95_N55",
+      "nameFr": "Itinéraires W95_N55",
+      "file": "W95_N55.rd5",
+      "bytes": 79454,
+      "sha256": "e2f546bb1559dfa79f90df159acb487b6e7d7dcf32109f7d55fdaafabf264259",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N55.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n60",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W95_N60",
+      "nameFr": "Itinéraires W95_N60",
+      "file": "W95_N60.rd5",
+      "bytes": 51370,
+      "sha256": "3b48d9ea311d10953e31f2120de23f2cd1085e399792fb1a5df5ac056128dc7a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N60.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n65",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W95_N65",
+      "nameFr": "Itinéraires W95_N65",
+      "file": "W95_N65.rd5",
+      "bytes": 22670,
+      "sha256": "7c7da780b32b0cc290ff1a2c1145bdd8195e987e19642a29b536b39cf7cb1a2c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N65.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n70",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W95_N70",
+      "nameFr": "Itinéraires W95_N70",
+      "file": "W95_N70.rd5",
+      "bytes": 14007,
+      "sha256": "730789db0df189658af9fbebf5017277ac868bf472e6e366c7e7e548eacc950e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N70.rd5",
+      "provinces": [
+        "nu"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w95_n75",
+      "province": "NU",
+      "pruid": "",
+      "name": "Routing W95_N75",
+      "nameFr": "Itinéraires W95_N75",
+      "file": "W95_N75.rd5",
+      "bytes": 4502,
+      "sha256": "5e72121557dcb4f98f6a83ba6203001a9d8b202aa8ccde330ce6558d8cb7db47",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261124-v2/W95_N75.rd5",
+      "provinces": [
+        "nu"
+      ]
+    }
+  ]
+}

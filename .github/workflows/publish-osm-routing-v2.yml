@@ -1,0 +1,42 @@
+name: Publish OSM motorcycle routing
+on:
+  push:
+    branches: [routing-osm-20261124-v2]
+    paths: ['routing-release/**', '.github/workflows/publish-osm-routing-v2.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify all routing tiles
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib
+          base = pathlib.Path('routing-release')
+          catalog = json.loads((base/'catalog.json').read_text())
+          regions = set()
+          names = set()
+          for item in catalog['packs']:
+              assert item['file'] not in names
+              names.add(item['file'])
+              data = (base/'segments'/item['file']).read_bytes()
+              assert len(data) == item['bytes']
+              assert hashlib.sha256(data).hexdigest() == item['sha256']
+              assert data[:2] == b'\x00\x0b'
+              regions.update(item['provinces'])
+          assert len(names) == 105
+          assert regions == set('bc ab sk mb on qc nb ns pe nl yt nt nu'.split())
+          print('Verified', len(names), 'routing tiles across all 13 provinces and territories')
+          PY
+      - name: Publish immutable routing release
+        run: |
+          gh release create routing-osm-20261124-v2 --target "$GITHUB_SHA" --prerelease \\
+            --title "Canada motorcycle routing — OSM 2026-11-24 v2" \\
+            --notes-file routing-release/README.md \\
+            routing-release/segments/*.rd5 routing-release/catalog.json routing-release/LICENCE.txt
