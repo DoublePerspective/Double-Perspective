@@ -4,16 +4,19 @@ let brake = { at: 0, paused: true };
 let budgetSchemaReady = false;
 // One reservation per R2 read, including HEAD and conditional requests.
 // A D1 failure must stop R2 access. Cached files do not spend this budget.
-const MONTHLY_R2_READ_CAP = 9_000_000;
+const ROLLING_R2_READ_CAP = 9_000_000;
 async function reserveR2Read(env) {
   try {
     if (!budgetSchemaReady) {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS map_read_budget (period TEXT PRIMARY KEY, used INTEGER NOT NULL)").run();
       budgetSchemaReady = true;
     }
-    const period = new Date().toISOString().slice(0, 7);
-    const row = await env.DB.prepare("INSERT INTO map_read_budget (period, used) VALUES (?, 1) ON CONFLICT(period) DO UPDATE SET used = used + 1 WHERE used < ? RETURNING used")
-      .bind(period, MONTHLY_R2_READ_CAP).first();
+    // Any 32-day window covers a full monthly billing cycle, even when it
+    // starts mid-month. Keep legacy YYYY-MM rows conservatively during migration.
+    const period = new Date().toISOString().slice(0, 10);
+    const cutoff = new Date(Date.parse(period + "T00:00:00Z") - 31 * 86400_000).toISOString().slice(0, 10);
+    const row = await env.DB.prepare("INSERT INTO map_read_budget (period, used) SELECT ?, 1 WHERE (SELECT COALESCE(SUM(used), 0) FROM map_read_budget WHERE period >= ? OR (length(period) = 7 AND period >= ?)) < ? ON CONFLICT(period) DO UPDATE SET used = used + 1 RETURNING used")
+      .bind(period, cutoff, cutoff.slice(0, 7), ROLLING_R2_READ_CAP).first();
     return row != null;
   } catch { return false; }
 }
@@ -79,3 +82,4 @@ export default {
     return res;
   },
 };
+
