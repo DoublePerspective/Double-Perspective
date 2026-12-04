@@ -19,7 +19,7 @@ jobs:
           pip install -q osmium
       - name: Download Canada extract
         run: |
-          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
+          curl -sfL --retry 8 --retry-all-errors --retry-delay 30 --connect-timeout 30 --speed-limit 200000 --speed-time 90 -C - -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
           ls -la canada.osm.pbf
       - name: Address points
         run: |
