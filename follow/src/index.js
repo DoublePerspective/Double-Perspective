@@ -144,6 +144,9 @@ async function ensureSchema(env) {
     // Google Play subscriptions, checked with the Play Developer API. The purchase token itself is not kept, only its hash.
     env.DB.prepare("CREATE TABLE IF NOT EXISTS subscriptions (token_hash TEXT PRIMARY KEY, rider_id INTEGER NOT NULL, product TEXT NOT NULL, expires INTEGER NOT NULL, state TEXT NOT NULL, updated INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS subscriptions_rider ON subscriptions (rider_id)"),
+    // Each time a purchase moves to another rider (a reinstall restores it under a new rider), for the move limit.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS subscription_moves (token_hash TEXT NOT NULL, from_rider INTEGER NOT NULL, to_rider INTEGER NOT NULL, t INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS subscription_moves_token ON subscription_moves (token_hash, t)"),
   ]);
   schemaReady = true;
 }
@@ -176,6 +179,12 @@ async function limitsFor(env, rider) {
 // ---------------------------------------------------------------- Pro (Google Play subscriptions)
 
 const PRO_PRODUCTS = ["pro"];
+/**
+ * A purchase belongs to one rider at a time. Restoring it after a reinstall (a new rider) moves it and the old
+ * rider loses Pro; more than MAX_MOVES moves in MOVE_WINDOW_MS means the token is being shared, so it is refused.
+ */
+const MAX_MOVES = 3;
+const MOVE_WINDOW_MS = 30 * 24 * 3600 * 1000;
 const VALID_STATES = ["SUBSCRIPTION_STATE_ACTIVE", "SUBSCRIPTION_STATE_IN_GRACE_PERIOD", "SUBSCRIPTION_STATE_CANCELED"];
 
 /** The app sends its Play purchase token after buying (and at each launch); the server asks Google whether it is valid. */
@@ -193,6 +202,15 @@ async function verifyPro(env, rider, data) {
   if (response.status === 400 || response.status === 404 || response.status === 410) fail(402, "purchase not found");
   if (!response.ok) fail(502, "Google Play did not answer");
   const purchase = await response.json();
+  const tokenHash = await sha256(purchaseToken);
+  const owner = await env.DB.prepare("SELECT rider_id FROM subscriptions WHERE token_hash = ?").bind(tokenHash).first();
+  if (owner && owner.rider_id !== rider.id) {
+    const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM subscription_moves WHERE token_hash = ? AND t > ?")
+      .bind(tokenHash, Date.now() - MOVE_WINDOW_MS).first();
+    if ((recent && recent.n) >= MAX_MOVES) fail(409, "purchase is linked to another rider");
+    await env.DB.prepare("INSERT INTO subscription_moves (token_hash, from_rider, to_rider, t) VALUES (?, ?, ?, ?)")
+      .bind(tokenHash, owner.rider_id, rider.id, Date.now()).run();
+  }
   const item = (purchase.lineItems || []).find((line) => line.productId === productId);
   const expires = item ? Date.parse(item.expiryTime) : 0;
   const state = String(purchase.subscriptionState || "");
@@ -200,7 +218,7 @@ async function verifyPro(env, rider, data) {
   await env.DB.prepare(
     "INSERT INTO subscriptions (token_hash, rider_id, product, expires, state, updated) VALUES (?, ?, ?, ?, ?, ?) " +
     "ON CONFLICT (token_hash) DO UPDATE SET rider_id = excluded.rider_id, expires = excluded.expires, state = excluded.state, updated = excluded.updated"
-  ).bind(await sha256(purchaseToken), rider.id, productId, valid ? expires : 0, state.replace("SUBSCRIPTION_STATE_", "").toLowerCase(), Date.now()).run();
+  ).bind(tokenHash, rider.id, productId, valid ? expires : 0, state.replace("SUBSCRIPTION_STATE_", "").toLowerCase(), Date.now()).run();
   return json({ valid, expires: valid ? expires : null, limits: await limitsFor(env, rider) });
 }
 
