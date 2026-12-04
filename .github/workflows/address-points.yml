@@ -1,0 +1,52 @@
+name: address-points
+# Exact address points across Canada for Gravel & Pavement Scout offline address search, downloaded once by the
+# app instead of being bundled. From OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0).
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+      - name: Download Canada extract
+        run: |
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
+          ls -la canada.osm.pbf
+      - name: Address points
+        run: |
+          osmium tags-filter -o addresses.osm.pbf canada.osm.pbf n/addr:housenumber
+          rm canada.osm.pbf
+          python3 tools/address/build-canada-address-points.py addresses.osm.pbf canada-address-points.tsv.gz
+          python3 tools/address/package-address-points.py canada-address-points.tsv.gz canada-address-points.zip scratch
+          python3 - <<'PY'
+          import hashlib, json, os, datetime
+          f = "canada-address-points.zip"
+          json.dump({"id": "address-points-canada", "file": f, "bytes": os.path.getsize(f),
+                     "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest(),
+                     "built": datetime.date.today().isoformat(),
+                     "licence": "ODbL 1.0", "attribution": "© OpenStreetMap contributors"},
+                    open("address-points-catalog.json", "w"), indent=2)
+          print(open("address-points-catalog.json").read())
+          PY
+          cat > canada-address-points-LICENCE.txt <<'TXT'
+          Canada address points: © OpenStreetMap contributors.
+          Open Database Licence (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+          Source: Geofabrik Canada OpenStreetMap extract (https://download.geofabrik.de/north-america/canada.html).
+          Named address nodes with numeric house numbers; no building centroids or inferred positions.
+          Coverage is incomplete. Rebuild: tools/address/ in this repository.
+          TXT
+      - name: Release
+        run: |
+          TAG="address-points-$(date +%Y%m%d)-${{ github.run_number }}"
+          gh release create "$TAG" --prerelease --title "Address points $(date +%Y-%m-%d)" \
+            --notes "Canada address points for Gravel & Pavement Scout offline address search. © OpenStreetMap contributors, ODbL 1.0." \
+            canada-address-points.zip address-points-catalog.json canada-address-points-LICENCE.txt
