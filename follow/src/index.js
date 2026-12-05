@@ -86,6 +86,9 @@ async function route(request, env, ctx) {
     fail(405, "method not allowed");
   }
 
+  // Road reports are public to read (no account needed just to see them on the map).
+  if (path === "/api/reports" && method === "GET") return listReports(env, url);
+
   // Everything else is the app, authenticated with the rider token.
   if (path === "/api/riders" && method === "POST") return registerRider(env, await body(request));
 
@@ -115,6 +118,11 @@ async function route(request, env, ctx) {
   if (path === "/api/following" && method === "GET") return listFollowing(env, rider);
   m = path.match(/^\/api\/following\/(\d+)$/);
   if (m && method === "DELETE") return unfollow(env, rider, Number(m[1]));
+  if (path === "/api/reports" && method === "POST") return addReport(env, rider, await body(request));
+  m = path.match(/^\/api\/reports\/(\d+)\/(still|gone|flag)$/);
+  if (m && method === "POST") return voteReport(env, rider, Number(m[1]), m[2]);
+  m = path.match(/^\/api\/reports\/(\d+)$/);
+  if (m && method === "DELETE") return deleteReport(env, rider, Number(m[1]));
   if (path === "/api/followers" && method === "GET") return listFollowers(env, rider);
   m = path.match(/^\/api\/followers\/(\d+)$/);
   if (m && method === "DELETE") return removeFollower(env, rider, Number(m[1]));
@@ -147,6 +155,11 @@ async function ensureSchema(env) {
     // Each time a purchase moves to another rider (a reinstall restores it under a new rider), for the move limit.
     env.DB.prepare("CREATE TABLE IF NOT EXISTS subscription_moves (token_hash TEXT NOT NULL, from_rider INTEGER NOT NULL, to_rider INTEGER NOT NULL, t INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS subscription_moves_token ON subscription_moves (token_hash, t)"),
+    // Road reports from riders: fixed kinds only (no free text), shown to everyone without who sent them, gone when they expire.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS reports (id INTEGER PRIMARY KEY AUTOINCREMENT, rider_id INTEGER NOT NULL, kind TEXT NOT NULL, lat REAL NOT NULL, lon REAL NOT NULL, created INTEGER NOT NULL, confirmed INTEGER NOT NULL, expires INTEGER NOT NULL, gone INTEGER NOT NULL DEFAULT 0, flags INTEGER NOT NULL DEFAULT 0)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS reports_where ON reports (lat, lon)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS reports_rider ON reports (rider_id, created)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS report_votes (report_id INTEGER NOT NULL, rider_id INTEGER NOT NULL, vote TEXT NOT NULL, PRIMARY KEY (report_id, rider_id))"),
   ]);
   schemaReady = true;
 }
@@ -265,7 +278,68 @@ async function deleteRider(env, rider) {
     env.DB.prepare("DELETE FROM links WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM follows WHERE rider_id = ?1 OR follower_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM subscriptions WHERE rider_id = ?1").bind(rider.id),
+    env.DB.prepare("DELETE FROM report_votes WHERE rider_id = ?1 OR report_id IN (SELECT id FROM reports WHERE rider_id = ?1)").bind(rider.id),
+    env.DB.prepare("DELETE FROM reports WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM riders WHERE id = ?1").bind(rider.id),
+  ]);
+  return json({ ok: true });
+}
+
+// ---------------------------------------------------------------- road reports
+
+/** How long each kind of report stays up unless riders confirm it (each confirmation restarts the clock). */
+const REPORT_DAYS = { closed: 14, washout: 10, flooded: 7, gate: 30, hazard: 3 };
+const REPORTS_PER_DAY = 20;
+
+async function addReport(env, rider, data) {
+  const kind = Object.hasOwn(REPORT_DAYS, data.kind) ? data.kind : fail(400, "kind");
+  const lat = Number(data.lat), lon = Number(data.lon);
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < 40 || lat > 84 || lon < -142 || lon > -50) fail(400, "position");
+  const now = Date.now();
+  const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM reports WHERE rider_id = ? AND created > ?").bind(rider.id, now - DAY).first();
+  if (today.n >= REPORTS_PER_DAY) fail(429, "too many reports today");
+  // The same kind within 150 m is the same report: confirm it instead of adding another.
+  const d = 0.0015;
+  const near = await env.DB.prepare("SELECT id FROM reports WHERE kind = ? AND lat BETWEEN ? AND ? AND lon BETWEEN ? AND ? AND expires > ? LIMIT 1")
+    .bind(kind, lat - d, lat + d, lon - d * 1.5, lon + d * 1.5, now).first();
+  if (near) return voteReport(env, rider, near.id, "still");
+  const row = await env.DB.prepare("INSERT INTO reports (rider_id, kind, lat, lon, created, confirmed, expires) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id")
+    .bind(rider.id, kind, Math.round(lat * 1e5) / 1e5, Math.round(lon * 1e5) / 1e5, now, now, now + REPORT_DAYS[kind] * DAY).first();
+  return json({ id: row.id }, 201);
+}
+
+/** Reports inside ?bbox=south,west,north,east (at most 3° across), newest first. No rider ids leave the server. */
+async function listReports(env, url) {
+  const b = (url.searchParams.get("bbox") || "").split(",").map(Number);
+  if (b.length !== 4 || b.some((v) => !Number.isFinite(v)) || b[2] - b[0] > 3 || b[3] - b[1] > 4 || b[2] < b[0] || b[3] < b[1]) fail(400, "bbox");
+  const { results } = await env.DB.prepare(
+    "SELECT id, kind, lat, lon, created, confirmed FROM reports WHERE lat BETWEEN ? AND ? AND lon BETWEEN ? AND ? AND expires > ? AND flags < 3 ORDER BY confirmed DESC LIMIT 300"
+  ).bind(b[0], b[2], b[1], b[3], Date.now()).all();
+  return json({ reports: results });
+}
+
+/** still = confirms it (restarts its clock); gone = two riders saying so removes it; flag = three flags hide it. One vote per rider. */
+async function voteReport(env, rider, id, vote) {
+  const report = await env.DB.prepare("SELECT * FROM reports WHERE id = ?").bind(id).first();
+  if (!report) fail(404, "report not found");
+  const now = Date.now();
+  if (report.rider_id === rider.id) {
+    if (vote === "still") await env.DB.prepare("UPDATE reports SET confirmed = ?, expires = ? WHERE id = ?").bind(now, now + REPORT_DAYS[report.kind] * DAY, id).run();
+    if (vote === "gone") await env.DB.prepare("UPDATE reports SET expires = ? WHERE id = ?").bind(now, id).run();
+    return json({ ok: true, id });
+  }
+  const done = await env.DB.prepare("INSERT OR IGNORE INTO report_votes (report_id, rider_id, vote) VALUES (?, ?, ?) RETURNING report_id").bind(id, rider.id, vote).first();
+  if (!done) return json({ ok: true, id, already: true });
+  if (vote === "still") await env.DB.prepare("UPDATE reports SET confirmed = ?, expires = MAX(expires, ?) WHERE id = ?").bind(now, now + REPORT_DAYS[report.kind] * DAY, id).run();
+  if (vote === "gone") await env.DB.prepare("UPDATE reports SET gone = gone + 1, expires = CASE WHEN gone + 1 >= 2 THEN ? ELSE expires END WHERE id = ?").bind(now, id).run();
+  if (vote === "flag") await env.DB.prepare("UPDATE reports SET flags = flags + 1 WHERE id = ?").bind(id).run();
+  return json({ ok: true, id });
+}
+
+async function deleteReport(env, rider, id) {
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM report_votes WHERE report_id IN (SELECT id FROM reports WHERE id = ? AND rider_id = ?)").bind(id, rider.id),
+    env.DB.prepare("DELETE FROM reports WHERE id = ? AND rider_id = ?").bind(id, rider.id),
   ]);
   return json({ ok: true });
 }
@@ -549,6 +623,11 @@ async function checkOverdue(env) {
 
 async function cleanUp(env) {
   const now = Date.now();
+  // Expired road reports and their votes.
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM report_votes WHERE report_id IN (SELECT id FROM reports WHERE expires < ?)").bind(now - DAY),
+    env.DB.prepare("DELETE FROM reports WHERE expires < ?").bind(now - DAY),
+  ]);
   // Rides never ended are closed 48 h after their last check-in.
   await env.DB.prepare("UPDATE rides SET ended = last_at + ? WHERE ended IS NULL AND last_at < ?").bind(STALE_RIDE, now - STALE_RIDE).run();
   const old = "SELECT id FROM rides WHERE ended IS NOT NULL AND ended < ?1";
