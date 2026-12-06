@@ -20,7 +20,9 @@ jobs:
           pip install -q osmium
       - name: Extract
         run: |
-          curl -sfL --retry 10 --retry-all-errors --retry-delay 90 --retry-connrefused -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
+          # Geofabrik first; the OpenStreetMap France mirror when Geofabrik refuses the runner.
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 60 --retry-connrefused -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf" || \
+            curl -sfL --retry 6 --retry-all-errors --retry-delay 60 --retry-connrefused -o prov.osm.pbf "https://download.openstreetmap.fr/extracts/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
           osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal w/winter_service=no w/snowplowing=no w/maintenance=no_winter
           python3 tools/surface/seasonal.py seasonal.osm.pbf seasonal-${{ matrix.prov }}.tsv
       - uses: actions/upload-artifact@v4
@@ -46,6 +48,6 @@ jobs:
           cat out/seasonal-*.tsv | sort -u > canada-seasonal.tsv
           wc -l canada-seasonal.tsv
           gzip -9 canada-seasonal.tsv
-          TAG="seasonal-$(date +%Y%m%d)-${{ github.run_number }}"
+          TAG="seasonal-$(date +%Y%m%d)-${{ github.run_number }}-${{ github.run_attempt }}"
           gh release create "$TAG" --prerelease --title "Seasonal roads $(date +%Y-%m-%d)" \
             --notes "Roads tagged seasonal in OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)." canada-seasonal.tsv.gz
