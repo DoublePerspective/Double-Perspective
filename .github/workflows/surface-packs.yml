@@ -11,8 +11,11 @@ jobs:
       matrix:
         prov: [ab, bc, mb, nb, nl, ns, nt, nu, on, pe, qc, sk, yt]
     steps:
+      - uses: actions/checkout@v4
       - name: Tools
-        run: sudo apt-get install -y -qq gdal-bin tippecanoe >/dev/null
+        run: |
+          sudo apt-get install -y -qq gdal-bin tippecanoe osmium-tool >/dev/null
+          pip install --quiet osmium shapely numpy
       - name: Download NRN
         run: |
           curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o nrn.zip "https://geo.statcan.gc.ca/nrn_rrn/${{ matrix.prov }}/nrn_rrn_${{ matrix.prov }}_GPKG.zip"
@@ -28,10 +31,19 @@ jobs:
                    COALESCE(NULLIF(L_STNAME_C, ''), NULLIF(R_STNAME_C, '')) AS name, geom
             FROM \"$L\""
           echo "$(wc -l < surface.geojsons) segments"
+      - name: OpenStreetMap paved wins (any source saying paved makes it paved)
+        run: |
+          declare -A GF=([ab]=alberta [bc]=british-columbia [mb]=manitoba [nb]=new-brunswick [nl]=newfoundland-and-labrador [ns]=nova-scotia [nt]=northwest-territories [nu]=nunavut [on]=ontario [pe]=prince-edward-island [qc]=quebec [sk]=saskatchewan [yt]=yukon)
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 30 -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${GF[${{ matrix.prov }}]}-latest.osm.pbf"
+          osmium tags-filter -o paved.osm.pbf prov.osm.pbf w/surface=paved,asphalt,concrete,concrete:plates,concrete:lanes,paving_stones,sett,chipseal
+          rm prov.osm.pbf
+          python3 tools/surface/osm_paved.py paved.osm.pbf surface.geojsons surface2.geojsons && mv surface2.geojsons surface.geojsons
+      - name: Tiles
+        run: |
           tippecanoe -o surface-${{ matrix.prov }}.pmtiles -l surface -Z 6 -z 13 --drop-densest-as-needed \
             --simplification=6 --no-tile-size-limit --coalesce --reorder --force \
             -j '{ "surface": [ "any", [ ">=", "$zoom", 9 ], [ "in", "c", "Freeway", "Expressway / Highway", "Arterial", "Collector", "Resource / Recreation" ] ] }' \
-            --attribution="Road surface: National Road Network © Natural Resources Canada, OGL-Canada" surface.geojsons
+            --attribution="Road surface: National Road Network © Natural Resources Canada, OGL-Canada; © OpenStreetMap contributors (ODbL)" surface.geojsons
           python3 - <<'PY'
           import hashlib, json, os
           f = "surface-${{ matrix.prov }}.pmtiles"
