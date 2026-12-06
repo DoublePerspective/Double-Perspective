@@ -8,15 +8,20 @@ on:
       inspect:
         description: Only print the layers and attributes
         type: boolean
-        default: true
+        default: false
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
       - name: Tools
-        run: sudo apt-get update -q && sudo apt-get install -y -q gdal-bin python3-gdal >/dev/null
+        run: sudo apt-get update -q && sudo apt-get install -y -q gdal-bin python3-gdal tippecanoe >/dev/null
       - name: Québec RQTT
         run: |
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o rqtt.zip "https://diffusion.mern.gouv.qc.ca/diffusion/RGQ/Vectoriel/Theme/Local/RQTT/OGC(GPKG)/RQTT_GPKG.zip"
@@ -53,3 +58,94 @@ jobs:
             curl -fsSL "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/$L/query?where=1%3D1&returnCountOnly=true&f=json"; echo
           done
           curl -fsSL "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/18/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=5&f=json" | python3 -c "import json,sys; [print(f['attributes']) for f in json.load(sys.stdin).get('features',[])]"
+      - name: Québec forest roads
+        if: ${{ !inputs.inspect }}
+        run: |
+          # Forest-road classes 01-05, winter (HI), unclassed (NC/IN/HN); NF = not a forest road.
+          ogr2ogr -f GeoJSONSeq -t_srs EPSG:4326 -dim XY -lco RS=NO -explodecollections qc-raw.geojsons "$GPKG" -sql \
+            "SELECT NomRte, No_Chefor, Cls_CheFor, CarRte, geom FROM Reseau_routier WHERE Cls_CheFor IS NOT NULL AND Cls_CheFor <> 'NF'"
+          python3 - <<'PY'
+          import json, collections
+          n = collections.Counter()
+          with open("forest-qc.geojsons", "w") as out:
+              for line in open("qc-raw.geojsons"):
+                  f = json.loads(line); p = f["properties"]
+                  closed = p.get("CarRte") in ("IMP", "NON")
+                  props = {"kind": "forest_closed" if closed else "forest", "cls": p.get("Cls_CheFor") or ""}
+                  if p.get("No_Chefor"): props["ref"] = p["No_Chefor"]
+                  if p.get("NomRte"): props["name"] = p["NomRte"]
+                  out.write(json.dumps({"type": "Feature", "geometry": f["geometry"], "properties": props}) + "\n")
+                  n[props["kind"]] += 1
+          print(dict(n))
+          PY
+      - name: Ontario forest roads and barriers
+        if: ${{ !inputs.inspect }}
+        run: |
+          B="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer"
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse, collections
+          B = "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer"
+          def page(layer, where, fields, offset):
+              q = urllib.parse.urlencode({"where": where, "outFields": fields, "outSR": 4326, "f": "geojson",
+                                          "resultOffset": offset, "resultRecordCount": 2000, "orderByFields": "OBJECTID"})
+              for attempt in range(8):
+                  try:
+                      with urllib.request.urlopen(f"{B}/{layer}/query?{q}", timeout=120) as r:
+                          return json.load(r)
+                  except Exception as e:
+                      print("retry", offset, e); time.sleep(10 * (attempt + 1))
+              raise SystemExit("gave up at %d" % offset)
+          n = collections.Counter()
+          with open("forest-on.geojsons", "w") as out:
+              off = 0
+              while True:
+                  d = page(18, "NATIONAL_ROAD_CLASS = 'Resource / Recreation'",
+                           "ROAD_NAME,STATUS,PASSABLE_IND,SURFACE_TYPE,GATE_IND,MAINTENANCE_LEVEL", off)
+                  feats = d.get("features", [])
+                  for f in feats:
+                      if not f.get("geometry"): continue
+                      p = f["properties"]
+                      closed = (p.get("STATUS") or "Open") != "Open" or p.get("PASSABLE_IND") == "No"
+                      props = {"kind": "forest_closed" if closed else "forest", "cls": p.get("MAINTENANCE_LEVEL") or ""}
+                      if p.get("ROAD_NAME"): props["name"] = p["ROAD_NAME"]
+                      out.write(json.dumps({"type": "Feature", "geometry": f["geometry"], "properties": props}) + "\n")
+                      n[props["kind"]] += 1
+                  off += len(feats)
+                  if len(feats) < 2000: break
+              off = 0
+              while True:
+                  d = page(22, "1=1", "GATE_IND,BERM_IND,BOULDER_IND,DITCH_IND,WATER_CROSSING_IND,OBSTACLE_TYPE", off)
+                  feats = d.get("features", [])
+                  for f in feats:
+                      if not f.get("geometry"): continue
+                      p = f["properties"]
+                      what = "gate" if p.get("GATE_IND") == "Yes" else "barrier"
+                      out.write(json.dumps({"type": "Feature", "geometry": f["geometry"], "properties": {"kind": "barrier", "name": what}}) + "\n")
+                      n["barrier"] += 1
+                  off += len(feats)
+                  if len(feats) < 2000: break
+          print(dict(n))
+          PY
+      - name: Tiles and release
+        if: ${{ !inputs.inspect }}
+        run: |
+          tippecanoe -o trails-forest-qc.pmtiles -l trails -Z 8 -z 13 --drop-densest-as-needed --extend-zooms-if-still-dropping \
+            --simplification=6 --force -y kind -y cls -y ref -y name \
+            --attribution="Référentiel québécois du transport terrestre, MRNF, Données Québec, CC BY 4.0" forest-qc.geojsons
+          tippecanoe -o trails-forest-on.pmtiles -l trails -Z 8 -z 13 --drop-densest-as-needed --extend-zooms-if-still-dropping \
+            --simplification=6 --force -y kind -y cls -y name \
+            --attribution="Contains information licensed under the Open Government Licence – Ontario" forest-on.geojsons
+          python3 - <<'PY'
+          import hashlib, json, os, datetime
+          packs = []
+          for prov, name, fr in [("qc", "Forest roads – Québec", "Chemins forestiers – Québec"), ("on", "Forest roads – Ontario", "Chemins forestiers – Ontario")]:
+              f = f"trails-forest-{prov}.pmtiles"
+              packs.append({"kind": "trails", "id": f"forest-{prov}", "province": prov.upper(), "name": name, "nameFr": fr, "file": f,
+                            "bytes": os.path.getsize(f), "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest(), "provinces": [prov]})
+          json.dump({"built": datetime.date.today().isoformat(), "packs": packs}, open("forest-catalog.json", "w"), indent=2)
+          print(open("forest-catalog.json").read())
+          PY
+          TAG="forest-$(date +%Y%m%d)-${{ github.run_number }}-${{ github.run_attempt }}"
+          gh release create "$TAG" --prerelease --title "Forest roads $(date +%Y-%m-%d)" \
+            --notes "Forest and resource roads. Québec: Référentiel québécois du transport terrestre (MRNF, Données Québec, CC BY 4.0). Ontario: MNRF road segments and road barriers (contains information licensed under the Open Government Licence – Ontario)." \
+            trails-forest-qc.pmtiles trails-forest-on.pmtiles forest-catalog.json
