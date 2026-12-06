@@ -1,16 +1,16 @@
 name: seasonal-roads
 # Seasonal roads (OSM highway=* with seasonal=*) for the route cards of Gravel & Pavement Scout,
 # from OpenStreetMap (© OpenStreetMap contributors, ODbL). Bundled in the app as search/canada-seasonal.tsv.gz.
+# One job per province (the Canada-wide extract is too slow to download in one go), merged at the end.
 on: workflow_dispatch
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-    permissions:
-      contents: write
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        prov: [alberta, british-columbia, manitoba, new-brunswick, newfoundland-and-labrador, northwest-territories, nova-scotia, nunavut, ontario, prince-edward-island, quebec, saskatchewan, yukon]
     steps:
       - uses: actions/checkout@v4
       - name: Tools
@@ -19,14 +19,32 @@ jobs:
           pip install -q osmium
       - name: Extract
         run: |
-          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
-          osmium tags-filter -o seasonal.osm.pbf canada.osm.pbf w/seasonal
-          rm canada.osm.pbf
-          python3 tools/surface/seasonal.py seasonal.osm.pbf canada-seasonal.tsv
-          gzip -9 canada-seasonal.tsv
-          ls -la canada-seasonal.tsv.gz
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
+          osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal
+          python3 tools/surface/seasonal.py seasonal.osm.pbf seasonal-${{ matrix.prov }}.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-${{ matrix.prov }}
+          path: seasonal-${{ matrix.prov }}.tsv
+  publish:
+    needs: build
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
       - name: Release
         run: |
+          cat out/seasonal-*.tsv | sort -u > canada-seasonal.tsv
+          wc -l canada-seasonal.tsv
+          gzip -9 canada-seasonal.tsv
           TAG="seasonal-$(date +%Y%m%d)-${{ github.run_number }}"
           gh release create "$TAG" --prerelease --title "Seasonal roads $(date +%Y-%m-%d)" \
             --notes "Roads tagged seasonal in OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)." canada-seasonal.tsv.gz
