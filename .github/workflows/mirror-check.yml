@@ -1,0 +1,18 @@
+name: mirror-check
+# Which OpenStreetMap extract mirrors answer from GitHub's runners (diagnostic only).
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in \
+            https://download.geofabrik.de/north-america/canada/new-brunswick-latest.osm.pbf \
+            https://download.openstreetmap.fr/extracts/north-america/canada/new-brunswick-latest.osm.pbf \
+            https://download.openstreetmap.fr/extracts/north-america/canada/new_brunswick-latest.osm.pbf \
+            https://download.openstreetmap.fr/extracts/north-america/canada/new_brunswick.osm.pbf \
+            https://download.openstreetmap.fr/extracts/north-america/canada/ \
+            https://download.bbbike.org/osm/extract/ ; do
+            echo "$u -> $(curl -s -o /dev/null -I -w '%{http_code} %{size_download}' --max-time 30 "$u")"
+          done
+          curl -s --max-time 30 https://download.openstreetmap.fr/extracts/north-america/canada/ | grep -o 'href="[^"]*pbf"' | head -40
