@@ -21,7 +21,7 @@ jobs:
       - name: Extract
         run: |
           curl -sfL --retry 10 --retry-all-errors --retry-delay 90 --retry-connrefused -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
-          osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal
+          osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal w/winter_service=no w/snowplowing=no w/maintenance=no_winter
           python3 tools/surface/seasonal.py seasonal.osm.pbf seasonal-${{ matrix.prov }}.tsv
       - uses: actions/upload-artifact@v4
         with:

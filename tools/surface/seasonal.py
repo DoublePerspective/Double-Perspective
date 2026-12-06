@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Seasonal roads for Gravel & Pavement Scout: highway ways tagged seasonal (not "no"), as
+"""Seasonal roads for Gravel & Pavement Scout: highway ways tagged seasonal (not "no") or not maintained in winter
+(winter_service=no, snowplowing=no, maintenance=no_winter), as
 `season<TAB>Google encoded polyline` lines. Usage: seasonal.py in.osm.pbf out.tsv
 OpenStreetMap data © OpenStreetMap contributors, ODbL 1.0."""
 import sys
@@ -25,8 +26,15 @@ class Ways(osmium.SimpleHandler):
         self.out, self.n = out, 0
 
     def way(self, w):
-        season = w.tags.get("seasonal")
-        if "highway" not in w.tags or season in (None, "no"):
+        t = w.tags
+        season = t.get("seasonal")
+        if season in (None, "no"):
+            # Also roads signed or tagged as not ploughed / not maintained in winter.
+            if t.get("winter_service") == "no" or t.get("snowplowing") == "no" or t.get("maintenance") == "no_winter":
+                season = "winter"
+            else:
+                season = None
+        if "highway" not in t or season is None:
             return
         try:
             pts = [(n.lat, n.lon) for n in w.nodes]
