@@ -126,6 +126,26 @@ jobs:
                   if len(feats) < 2000: break
           print(dict(n))
           PY
+      - name: New Brunswick forest roads
+        if: ${{ !inputs.inspect }}
+        run: |
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o nb.geojson "https://gnb.socrata.com/api/geospatial/udwq-sw5i?method=export&format=GeoJSON"
+          python3 - <<'PY'
+          import json, collections
+          d = json.load(open("nb.geojson"))
+          feats = d.get("features", [])
+          print(len(feats), "features; fields:", sorted(feats[0]["properties"].keys()) if feats else [])
+          for k in (sorted(feats[0]["properties"].keys()) if feats else []):
+              c = collections.Counter(str(f["properties"].get(k))[:30] for f in feats)
+              if len(c) < 15: print(" ", k, c.most_common(8))
+          n = 0
+          with open("forest-nb.geojsons", "w") as out:
+              for f in feats:
+                  g = f.get("geometry")
+                  if not g or "LineString" not in g["type"]: continue
+                  out.write(json.dumps({"type": "Feature", "geometry": g, "properties": {"kind": "forest"}}) + "\n"); n += 1
+          print(n, "NB forest road lines")
+          PY
       - name: Tiles and release
         if: ${{ !inputs.inspect }}
         run: |
@@ -135,10 +155,13 @@ jobs:
           tippecanoe -o trails-forest-on.pmtiles -l trails -Z 8 -z 13 --drop-densest-as-needed --extend-zooms-if-still-dropping \
             --simplification=6 --force -y kind -y cls -y name \
             --attribution="Contains information licensed under the Open Government Licence – Ontario" forest-on.geojsons
+          tippecanoe -o trails-forest-nb.pmtiles -l trails -Z 8 -z 13 --drop-densest-as-needed --extend-zooms-if-still-dropping \
+            --simplification=6 --force -y kind \
+            --attribution="Contains information licensed under the Open Government Licence – New Brunswick" forest-nb.geojsons
           python3 - <<'PY'
           import hashlib, json, os, datetime
           packs = []
-          for prov, name, fr in [("qc", "Forest roads – Québec", "Chemins forestiers – Québec"), ("on", "Forest roads – Ontario", "Chemins forestiers – Ontario")]:
+          for prov, name, fr in [("qc", "Forest roads – Québec", "Chemins forestiers – Québec"), ("on", "Forest roads – Ontario", "Chemins forestiers – Ontario"), ("nb", "Forest roads – New Brunswick", "Chemins forestiers – Nouveau-Brunswick")]:
               f = f"trails-forest-{prov}.pmtiles"
               packs.append({"kind": "trails", "id": f"forest-{prov}", "province": prov.upper(), "name": name, "nameFr": fr, "file": f,
                             "bytes": os.path.getsize(f), "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest(), "provinces": [prov]})
@@ -147,5 +170,5 @@ jobs:
           PY
           TAG="forest-$(date +%Y%m%d)-${{ github.run_number }}-${{ github.run_attempt }}"
           gh release create "$TAG" --prerelease --title "Forest roads $(date +%Y-%m-%d)" \
-            --notes "Forest and resource roads. Québec: Référentiel québécois du transport terrestre (MRNF, Données Québec, CC BY 4.0). Ontario: MNRF road segments and road barriers (contains information licensed under the Open Government Licence – Ontario)." \
-            trails-forest-qc.pmtiles trails-forest-on.pmtiles forest-catalog.json
+            --notes "Forest and resource roads. Québec: Référentiel québécois du transport terrestre (MRNF, Données Québec, CC BY 4.0). Ontario: MNRF road segments and road barriers (contains information licensed under the Open Government Licence – Ontario). New Brunswick: Forest Roads (contains information licensed under the Open Government Licence – New Brunswick)." \
+            trails-forest-qc.pmtiles trails-forest-on.pmtiles trails-forest-nb.pmtiles forest-catalog.json
