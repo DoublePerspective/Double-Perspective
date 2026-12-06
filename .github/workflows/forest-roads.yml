@@ -1,0 +1,55 @@
+name: forest-roads
+# Forest roads and off-road trails for the Gravel & Pavement Scout map, from provincial open data:
+# Québec: Référentiel québécois du transport terrestre (MRNF, CC BY 4.0).
+# Ontario: MNRF road segments and road barriers (Open Government Licence – Ontario).
+on:
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: Only print the layers and attributes
+        type: boolean
+        default: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q gdal-bin python3-gdal >/dev/null
+      - name: Québec RQTT
+        run: |
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o rqtt.zip "https://diffusion.mern.gouv.qc.ca/diffusion/RGQ/Vectoriel/Theme/Local/RQTT/OGC(GPKG)/RQTT_GPKG.zip"
+          unzip -o -q rqtt.zip -d rqtt && find rqtt -type f | head -20
+          G=$(find rqtt -name '*.gpkg' | head -1); echo "GPKG=$G" >> $GITHUB_ENV
+          ogrinfo -ro -so "$G" | head -60
+      - name: Inspect Québec layers
+        if: ${{ inputs.inspect }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from osgeo import ogr
+          ds = ogr.Open(os.environ["GPKG"])
+          for i in range(ds.GetLayerCount()):
+              lyr = ds.GetLayerByIndex(i)
+              d = lyr.GetLayerDefn()
+              fields = [d.GetFieldDefn(k).GetName() for k in range(d.GetFieldCount())]
+              print("\n==", lyr.GetName(), lyr.GetFeatureCount(), ogr.GeometryTypeToName(lyr.GetGeomType()))
+              print("fields:", fields)
+              for f in fields:
+                  if lyr.GetFeatureCount() > 3_000_000: break
+                  sql = f'SELECT "{f}", COUNT(*) AS n FROM "{lyr.GetName()}" GROUP BY "{f}" ORDER BY n DESC LIMIT 12'
+                  res = ds.ExecuteSQL(sql)
+                  vals = [(r.GetField(0), r.GetField(1)) for r in res]
+                  ds.ReleaseResultSet(res)
+                  if len(vals) < 12 or any(isinstance(v[0], str) and len(v[0]) < 40 for v in vals):
+                      print("  ", f, vals)
+          PY
+      - name: Inspect Ontario MNRF roads
+        if: ${{ inputs.inspect }}
+        run: |
+          for L in 18 22; do
+            curl -fsSL "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/$L?f=json" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('name'), d.get('maxRecordCount'), [f['name'] for f in d.get('fields',[])])"
+            curl -fsSL "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/$L/query?where=1%3D1&returnCountOnly=true&f=json"; echo
+          done
+          curl -fsSL "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open09/MapServer/18/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=5&f=json" | python3 -c "import json,sys; [print(f['attributes']) for f in json.load(sys.stdin).get('features',[])]"
