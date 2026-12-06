@@ -86,6 +86,9 @@ async function route(request, env, ctx) {
     fail(405, "method not allowed");
   }
 
+  // Official closures from the 511 systems that need a developer key (kept here, never in the app).
+  if (path === "/api/closures" && method === "GET") return closures(env, ctx, url);
+
   // Road reports are public to read (no account needed just to see them on the map).
   if (path === "/api/reports" && method === "GET") return listReports(env, url);
 
@@ -868,6 +871,50 @@ async function body(request) {
     try { raw += decoder.decode(); } catch { fail(400, "invalid UTF-8"); }
   } finally { reader.releaseLock(); }
   try { return JSON.parse(raw || "{}"); } catch { fail(400, "invalid JSON"); }
+}
+
+// ---------------------------------------------------------------- official closures (511)
+
+// Same 511 platform in each province; a province is served once its key is set as a Worker secret.
+const FIVE11 = [
+  { prov: "on", name: "Ontario 511", base: "https://511on.ca", secret: "ON511_KEY", licence: "Contains information licensed under the Open Government Licence – Ontario" },
+  { prov: "nb", name: "New Brunswick 511", base: "https://511.gnb.ca", secret: "NB511_KEY", licence: "511 New Brunswick" },
+  { prov: "nl", name: "511 NL", base: "https://511nl.ca", secret: "NL511_KEY", licence: "511 Newfoundland and Labrador" },
+  { prov: "yt", name: "511 Yukon", base: "https://511yukon.ca", secret: "YT511_KEY", licence: "511 Yukon" },
+];
+
+/** Closures and roadwork with full closures, from every configured 511 province; cached 5 minutes. */
+async function closures(env, ctx, url) {
+  const lang = url.searchParams.get("lang") === "fr" ? "fr" : "en";
+  const cacheKey = new Request(`https://follow.doubleperspective.com/api/closures?lang=${lang}`);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+  const out = [];
+  const sources = [];
+  for (const s of FIVE11) {
+    const key = env[s.secret];
+    if (!key) continue;
+    try {
+      const r = await fetch(`${s.base}/api/v2/get/event?key=${encodeURIComponent(key)}&format=json&lang=${lang}`,
+        { headers: { "User-Agent": "GravelPavementScout/1.0 (doubleperspective.contact@gmail.com)" } });
+      if (!r.ok) continue;
+      const events = await r.json();
+      sources.push({ prov: s.prov, name: s.name, licence: s.licence });
+      for (const e of events) {
+        const closed = e.IsFullClosure === true || e.EventType === "closures";
+        if (!closed) continue;
+        out.push({ prov: s.prov, source: s.name, lat: e.Latitude, lon: e.Longitude, poly: e.EncodedPolyline || null,
+          road: e.RoadwayName || "", title: (e.EventSubType || e.EventType || "Closure").toString(),
+          detail: e.Description || "", until: e.PlannedEndDate || null });
+      }
+    } catch (error) { console.error(s.prov, error); }
+  }
+  const response = new Response(JSON.stringify({ sources, closures: out }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" },
+  });
+  ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  return response;
 }
 
 function json(value, status = 200) {
