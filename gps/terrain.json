@@ -180,9 +180,9 @@
       "name": "Alberta",
       "nameFr": "Alberta",
       "file": "surface-ab.pmtiles",
-      "bytes": 33250113,
-      "sha256": "30f80be174d3b3da307b2b0bfcf2c57d6c9f7514d98cf51ad0c9a582d0f3e452",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-ab.pmtiles"
+      "bytes": 33589410,
+      "sha256": "a4f793cc8c9e379b3d5cbb29172d45f8ad5259ccb3b3e0858e1279c8a1329c7c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-ab.pmtiles"
     },
     {
       "id": "ab",
@@ -228,9 +228,9 @@
       "name": "British Columbia",
       "nameFr": "Colombie-Britannique",
       "file": "surface-bc.pmtiles",
-      "bytes": 22287339,
-      "sha256": "c043a388ff85858c2a13ede9082dd6269bfd8febffdb34676cf571b8a129c059",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-bc.pmtiles"
+      "bytes": 22306965,
+      "sha256": "5459013ffe8344f569521c926c9d36b70d1b02ccf370cad73dd129fa32ece89c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-bc.pmtiles"
     },
     {
       "id": "bc",
@@ -276,9 +276,9 @@
       "name": "Manitoba",
       "nameFr": "Manitoba",
       "file": "surface-mb.pmtiles",
-      "bytes": 8411086,
-      "sha256": "38ba465238d19149d39b34bb5f6fb03388895bea23e8be5a035e4c2df22a46e2",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-mb.pmtiles"
+      "bytes": 8605907,
+      "sha256": "b100abed6e1340d37d3fa8129f79eebc3446c1452497eccd0966ecf0b4442f75",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-mb.pmtiles"
     },
     {
       "id": "mb",
@@ -324,9 +324,9 @@
       "name": "New Brunswick",
       "nameFr": "Nouveau-Brunswick",
       "file": "surface-nb.pmtiles",
-      "bytes": 6746997,
-      "sha256": "9477a18c1ff5e9ebd105ed2a8c46e3fe7bc1006ad4c5472d4ef0febb39bab49c",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-nb.pmtiles"
+      "bytes": 6771363,
+      "sha256": "2dbb32e345247c1c9e061028b4099c13f14f85a553402deb70f2184faf1a4baa",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-nb.pmtiles"
     },
     {
       "id": "nb",
@@ -372,9 +372,9 @@
       "name": "Newfoundland and Labrador",
       "nameFr": "Terre-Neuve-et-Labrador",
       "file": "surface-nl.pmtiles",
-      "bytes": 4523235,
-      "sha256": "aa8bafe1e9d31508d31e04e4becd8aaab6c0b0ac79ff8489fcfc81b2d92a6520",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-nl.pmtiles"
+      "bytes": 4585301,
+      "sha256": "cb223a87a97d4db08e79df76296e6e428a2cd41bf0811263eff2b0168664a084",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-nl.pmtiles"
     },
     {
       "id": "nl",
@@ -420,9 +420,9 @@
       "name": "Nova Scotia",
       "nameFr": "Nouvelle-Écosse",
       "file": "surface-ns.pmtiles",
-      "bytes": 9695753,
-      "sha256": "25ac075a3369f264c898d38ccac81c7a6e90510e39c0eceb855b7c53d550c5e7",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-ns.pmtiles"
+      "bytes": 9438396,
+      "sha256": "8fcc3db7397de33618fcc2c82aea2aa2dd7104b17038696e82e6695960f6c92d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-ns.pmtiles"
     },
     {
       "id": "ns",
@@ -468,9 +468,9 @@
       "name": "Northwest Territories",
       "nameFr": "Territoires du Nord-Ouest",
       "file": "surface-nt.pmtiles",
-      "bytes": 1606323,
-      "sha256": "4018256ad06a0c70cbbb8636ddb2b43dcf8aef572df8c5a44736b0d2918363d4",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-nt.pmtiles"
+      "bytes": 1609107,
+      "sha256": "475fe05ea813974df7fe80067525358a47e6c31ce68260641deadc48c04a0bab",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-nt.pmtiles"
     },
     {
       "id": "nt",
@@ -516,9 +516,9 @@
       "name": "Nunavut",
       "nameFr": "Nunavut",
       "file": "surface-nu.pmtiles",
-      "bytes": 322067,
-      "sha256": "f4ddf5a39554c291399a1e90036f9bf1fc6af3703d5d767280bb12b5c0105505",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-nu.pmtiles"
+      "bytes": 336043,
+      "sha256": "55c1e6cf8af6335865e5f6aef15a13ee382080efd528786f0d70622bceae4b52",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-nu.pmtiles"
     },
     {
       "id": "nu",
@@ -564,9 +564,9 @@
       "name": "Ontario",
       "nameFr": "Ontario",
       "file": "surface-on.pmtiles",
-      "bytes": 49819237,
-      "sha256": "e893fabbdfd29697e941260f8583d14f7a1da7d3ec079f6d400fe05a0e311802",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-on.pmtiles"
+      "bytes": 50067611,
+      "sha256": "54f3f655908d5c8f6e0f64e6d15e6ccbf650d4934514861de116026a67b31ddc",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-on.pmtiles"
     },
     {
       "id": "on",
@@ -612,9 +612,9 @@
       "name": "Quebec",
       "nameFr": "Québec",
       "file": "surface-qc.pmtiles",
-      "bytes": 34101561,
-      "sha256": "4eb27adf20be1b203db9bd3ca089184c809db6d268e7d541edafb81ed69232b5",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-qc.pmtiles"
+      "bytes": 34402039,
+      "sha256": "e1e06054533aa061c89fe55cfe579edad907e6a8e247e9b2139c061dd21b70c3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-qc.pmtiles"
     },
     {
       "id": "qc",
@@ -660,9 +660,9 @@
       "name": "Saskatchewan",
       "nameFr": "Saskatchewan",
       "file": "surface-sk.pmtiles",
-      "bytes": 24137689,
-      "sha256": "250b8758ac2af57024a4b2d3a50b3d9af300df7ec3f5d1bc8506ce1b97a6d2ab",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-12/surface-sk.pmtiles"
+      "bytes": 24714779,
+      "sha256": "3ac4b4b152a8bb10654e708ae8ff333367db42f10b362d2defc4f62fe4a6fbce",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-sk.pmtiles"
     },
     {
       "id": "sk",
@@ -708,9 +708,9 @@
       "name": "Prince Edward Island",
       "nameFr": "Île-du-Prince-Édouard",
       "file": "surface-pe.pmtiles",
-      "bytes": 1474003,
-      "sha256": "047403d71ad0defea2e304e55f844182cda6133f8a7bccddd8ceb193b897bdd0",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-11/surface-pe.pmtiles"
+      "bytes": 1474476,
+      "sha256": "56829e0d90e4203818b60bc593953814fd6ef231468c7e4a8d55da8465a2c5af",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-pe.pmtiles"
     },
     {
       "id": "pe",
@@ -756,9 +756,9 @@
       "name": "Yukon",
       "nameFr": "Yukon",
       "file": "surface-yt.pmtiles",
-      "bytes": 1562615,
-      "sha256": "4cd4d293d663d5c8fca4c5d775eec56299432fabdda058498b2ffb9eabbd5915",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/road-20261128-13/surface-yt.pmtiles"
+      "bytes": 1570849,
+      "sha256": "5873ae2c17f4705a905991b407f03eaf3129d871ce6b1f0b184a9f8dea261d0f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/surface-20261206-4/surface-yt.pmtiles"
     },
     {
       "id": "yt",
