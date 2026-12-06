@@ -22,7 +22,7 @@ jobs:
         run: |
           # Geofabrik first; the OpenStreetMap France mirror when Geofabrik refuses the runner.
           curl -sfL --retry 6 --retry-all-errors --retry-delay 60 --retry-connrefused -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf" || \
-            curl -sfL --retry 6 --retry-all-errors --retry-delay 60 --retry-connrefused -o prov.osm.pbf "https://download.openstreetmap.fr/extracts/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
+            curl -sfL --retry 6 --retry-all-errors --retry-delay 60 --retry-connrefused -o prov.osm.pbf "https://download.openstreetmap.fr/extracts/north-america/canada/$(echo ${{ matrix.prov }} | tr - _)-latest.osm.pbf"
           osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal w/winter_service=no w/snowplowing=no w/maintenance=no_winter
           python3 tools/surface/seasonal.py seasonal.osm.pbf seasonal-${{ matrix.prov }}.tsv
       - uses: actions/upload-artifact@v4
