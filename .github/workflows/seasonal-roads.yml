@@ -9,6 +9,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         prov: [alberta, british-columbia, manitoba, new-brunswick, newfoundland-and-labrador, northwest-territories, nova-scotia, nunavut, ontario, prince-edward-island, quebec, saskatchewan, yukon]
     steps:
@@ -19,7 +20,7 @@ jobs:
           pip install -q osmium
       - name: Extract
         run: |
-          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
+          curl -sfL --retry 10 --retry-all-errors --retry-delay 90 --retry-connrefused -o prov.osm.pbf "https://download.geofabrik.de/north-america/canada/${{ matrix.prov }}-latest.osm.pbf"
           osmium tags-filter -o seasonal.osm.pbf prov.osm.pbf w/seasonal
           python3 tools/surface/seasonal.py seasonal.osm.pbf seasonal-${{ matrix.prov }}.tsv
       - uses: actions/upload-artifact@v4
