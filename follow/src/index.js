@@ -98,13 +98,14 @@ async function route(request, env, ctx) {
   if (path === "/api/pro" && method === "POST") return verifyPro(env, rider, await body(request));
 
   if (path === "/api/rides" && method === "POST") return startRide(env, rider, await body(request));
-  m = path.match(/^\/api\/rides\/(\d+)\/(checkins|pause|alert|end)$/);
+  m = path.match(/^\/api\/rides\/(\d+)\/(checkins|pause|alert|end|route)$/);
   if (m && method === "POST") {
     const ride = await ownRide(env, rider, Number(m[1]));
     const data = await body(request);
     if (m[2] === "checkins") return postCheckins(env, ride, data);
     if (m[2] === "pause") return pauseRide(env, ride, data);
     if (m[2] === "alert") return alertNow(env, ride, data);
+    if (m[2] === "route") return setRoute(env, ride, data);
     return endRide(env, ride, data);
   }
 
@@ -148,6 +149,8 @@ async function ensureSchema(env) {
     env.DB.prepare("CREATE TABLE IF NOT EXISTS webpush (id INTEGER PRIMARY KEY AUTOINCREMENT, link_id INTEGER NOT NULL, endpoint TEXT NOT NULL UNIQUE, created INTEGER NOT NULL)"),
     // Road-following path between check-ins: one row per check-in, Google encoded polyline (precision 5).
     env.DB.prepare("CREATE TABLE IF NOT EXISTS tracks (ride_id INTEGER NOT NULL, t INTEGER NOT NULL, poly TEXT NOT NULL, PRIMARY KEY (ride_id, t))"),
+    // The route the rider is following (Google encoded polyline, simplified), shown dashed on the follower page.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ride_routes (ride_id INTEGER PRIMARY KEY, poly TEXT NOT NULL, updated INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"),
     // Google Play subscriptions, checked with the Play Developer API. The purchase token itself is not kept, only its hash.
     env.DB.prepare("CREATE TABLE IF NOT EXISTS subscriptions (token_hash TEXT PRIMARY KEY, rider_id INTEGER NOT NULL, product TEXT NOT NULL, expires INTEGER NOT NULL, state TEXT NOT NULL, updated INTEGER NOT NULL)"),
@@ -273,6 +276,7 @@ async function deleteRider(env, rider) {
   await env.DB.batch([
     env.DB.prepare(`DELETE FROM points WHERE ride_id IN (${rides})`).bind(rider.id),
     env.DB.prepare(`DELETE FROM tracks WHERE ride_id IN (${rides})`).bind(rider.id),
+    env.DB.prepare(`DELETE FROM ride_routes WHERE ride_id IN (${rides})`).bind(rider.id),
     env.DB.prepare("DELETE FROM rides WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare(`DELETE FROM webpush WHERE link_id IN (${links})`).bind(rider.id),
     env.DB.prepare("DELETE FROM links WHERE rider_id = ?1").bind(rider.id),
@@ -416,6 +420,19 @@ async function alertNow(env, ride, data) {
     .bind(kind, point?.lat ?? null, point?.lon ?? null, ride.id).run();
   const rider = await env.DB.prepare("SELECT * FROM riders WHERE id = ?").bind(ride.rider_id).first();
   await notifyFollowers(env, rider, { type: kind, rideId: ride.id });
+  return json({ ok: true });
+}
+
+/** The planned route (replaces the previous one; an empty poly removes it). */
+async function setRoute(env, ride, data) {
+  if (ride.ended) fail(409, "ride already ended");
+  if (data.poly === "" || data.poly === null) {
+    await env.DB.prepare("DELETE FROM ride_routes WHERE ride_id = ?").bind(ride.id).run();
+    return json({ ok: true });
+  }
+  if (typeof data.poly !== "string" || data.poly.length < 4 || data.poly.length > 65_536 || !/^[\x3f-\x7e]+$/.test(data.poly)) fail(400, "poly");
+  await env.DB.prepare("INSERT INTO ride_routes (ride_id, poly, updated) VALUES (?, ?, ?) ON CONFLICT(ride_id) DO UPDATE SET poly = excluded.poly, updated = excluded.updated")
+    .bind(ride.id, data.poly, Date.now()).run();
   return json({ ok: true });
 }
 
@@ -585,6 +602,7 @@ async function followerView(env, link) {
   if (ride && limits.fullPath) {
     tracks = (await env.DB.prepare("SELECT poly FROM tracks WHERE ride_id = ? ORDER BY t").bind(ride.id).all()).results.map((r) => r.poly);
   }
+  const plan = ride && !ride.ended ? (await env.DB.prepare("SELECT poly FROM ride_routes WHERE ride_id = ?").bind(ride.id).first())?.poly || null : null;
   return {
     riderName: rider?.name || "Rider",
     lang: rider?.lang || "en",
@@ -597,6 +615,7 @@ async function followerView(env, link) {
     },
     points,
     tracks,
+    plan,
     fullPath: limits.fullPath,
   };
 }
@@ -638,6 +657,7 @@ async function cleanUp(env) {
     env.DB.prepare(`DELETE FROM links WHERE id IN (${deadLinks})`).bind(now - KEEP_AFTER_RIDE),
     env.DB.prepare(`DELETE FROM points WHERE ride_id IN (${old})`).bind(now - KEEP_AFTER_RIDE),
     env.DB.prepare(`DELETE FROM tracks WHERE ride_id IN (${old})`).bind(now - KEEP_AFTER_RIDE),
+    env.DB.prepare(`DELETE FROM ride_routes WHERE ride_id IN (${old})`).bind(now - KEEP_AFTER_RIDE),
     env.DB.prepare("DELETE FROM rides WHERE ended IS NOT NULL AND ended < ?1").bind(now - KEEP_AFTER_RIDE),
     env.DB.prepare("DELETE FROM links WHERE revoked IS NOT NULL AND revoked < ?1").bind(now - DAY),
     // Phones not seen for a year (app uninstalled) are forgotten.

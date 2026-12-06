@@ -20,6 +20,7 @@ export const PAGE_HTML = `<!doctype html>
   <section class="card">
     <div id="map" class="map"><div id="tiles"></div><svg id="path"></svg>
     <a class="attribution" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
+    <p id="planNote" class="muted" hidden></p>
     <p id="last" class="muted"></p>
     <p class="actions"><a id="gmaps" class="button" target="_blank" rel="noopener noreferrer">Google Maps</a>
     <a id="osm" class="button" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
@@ -77,6 +78,7 @@ const T = fr ? {
   since: "Dernière nouvelle", next: "Prochaine nouvelle attendue vers", back: "Retour prévu vers", until: "jusqu’à environ",
   noSignal: "Probablement hors réseau cellulaire.", call: "Essayez de l’appeler. Si vous êtes inquiet, appelez le 911 avec la dernière position.",
   last: "Dernière position", battery: "Batterie", events: "Arrêts et événements", none: "Rien pour l’instant.",
+  plan: "Pointillé bleu : le trajet prévu.",
   kinds: { start:"Départ", stop:"Arrêt", fuel:"Plein d’essence", restaurant:"Repas", camp:"Camp pour la nuit", pause:"Pause", ok:"Tout va bien", end:"Arrivé", no_answer:"Pas de réponse à « Tout va bien? »", help:"Demande d’aide", battery:"Batterie faible" },
   alertsOn: "Recevoir les alertes sur cet appareil", alertsDone: "Alertes activées sur cet appareil", alertsOff: "Désactiver les alertes",
   iosNote: "Sur iPhone : touchez Partager puis « Sur l’écran d’accueil », ouvrez la page depuis l’icône, puis activez les alertes.",
@@ -91,6 +93,7 @@ const T = fr ? {
   since: "Last news", next: "Next check-in expected around", back: "Expected back around", until: "until about",
   noSignal: "Probably out of cell coverage.", call: "Try calling them. If you’re worried, call 911 with the last position.",
   last: "Last position", battery: "Battery", events: "Stops and events", none: "Nothing yet.",
+  plan: "Dashed blue: the planned route.",
   kinds: { start:"Started", stop:"Stopped", fuel:"Fuel stop", restaurant:"Meal", camp:"Camp for the night", pause:"Break", ok:"Everything OK", end:"Arrived", no_answer:"No answer to “Everything OK?”", help:"Asked for help", battery:"Low battery" },
   alertsOn: "Get alerts on this device", alertsDone: "Alerts are on for this device", alertsOff: "Turn alerts off",
   iosNote: "On iPhone: tap Share, then “Add to Home Screen”, open the page from the icon, then turn on alerts.",
@@ -116,6 +119,7 @@ function render(v) {
   document.title = T.title(v.riderName) + " · Gravel & Pavement Scout";
   $("footer").textContent = T.footer;
   $("eventsTitle").textContent = T.events;
+  $("planNote").textContent = T.plan;
   const r = v.ride, card = $("status");
   card.className = "card";
   let state = T.idle, detail = "";
@@ -143,7 +147,8 @@ function render(v) {
   } else {
     $("last").textContent = ""; $("gmaps").hidden = $("osm").hidden = true;
   }
-  drawPath(v.points, last, (v.tracks || []).map(decodePolyline));
+  drawPath(v.points, last, (v.tracks || []).map(decodePolyline), v.plan ? decodePolyline(v.plan) : []);
+  $("planNote").hidden = !v.plan;
 
   const list = $("events"); list.textContent = "";
   const events = v.points.filter((p) => p.kind !== "move").slice(-30).reverse();
@@ -177,7 +182,7 @@ function decodePolyline(str) {
   return out;
 }
 
-function drawPath(points, last, tracks) {
+function drawPath(points, last, tracks, plan) {
   const box = $("map"), tiles = $("tiles"), svg = $("path");
   const pts = points.length ? points.slice() : [];
   if (last && !pts.some((p) => p.t === last.t)) pts.push(last);
@@ -185,12 +190,12 @@ function drawPath(points, last, tracks) {
   box.hidden = !pts.length;
   if (!pts.length) return;
   const W = box.clientWidth || 320, H = box.clientHeight || 260;
-  const key = W + "x" + H + ":" + pts.length + ":" + trackPts.length + ":" + (last ? last.t : 0);
+  const key = W + "x" + H + ":" + pts.length + ":" + trackPts.length + ":" + plan.length + ":" + (last ? last.t : 0);
   if (key === lastDrawKey) return;
   lastDrawKey = key;
 
   let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-  for (const p of pts.concat(trackPts)) { minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat); minLon = Math.min(minLon, p.lon); maxLon = Math.max(maxLon, p.lon); }
+  for (const p of pts.concat(trackPts, plan)) { minLat = Math.min(minLat, p.lat); maxLat = Math.max(maxLat, p.lat); minLon = Math.min(minLon, p.lon); maxLon = Math.max(maxLon, p.lon); }
   let z = pts.length === 1 ? 13 : MAX_ZOOM;
   while (z > 3 && (worldX(maxLon, z) - worldX(minLon, z) > W - 60 || worldY(minLat, z) - worldY(maxLat, z) > H - 90)) z--;
   const cx = (worldX(minLon, z) + worldX(maxLon, z)) / 2, cy = (worldY(maxLat, z) + worldY(minLat, z)) / 2 - 15; // room for the pin above
@@ -212,6 +217,14 @@ function drawPath(points, last, tracks) {
   const ns = "http://www.w3.org/2000/svg";
   svg.textContent = "";
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+  // The planned route, dashed blue, under what was actually ridden.
+  if (plan.length > 1) {
+    const line = document.createElementNS(ns, "polyline");
+    line.setAttribute("points", plan.map((p) => xy(p).map((v) => v.toFixed(1)).join(",")).join(" "));
+    line.setAttribute("fill", "none"); line.setAttribute("stroke", "#2563eb"); line.setAttribute("stroke-width", "3");
+    line.setAttribute("stroke-dasharray", "7 6"); line.setAttribute("stroke-linecap", "round"); line.setAttribute("opacity", "0.85");
+    svg.append(line);
+  }
   // With road-following tracks (Pro), draw them; otherwise join the check-ins in time order.
   const lines = tracks.length ? tracks.filter((t) => t.length > 1) : pts.length > 1 ? [pts.slice().sort((a, b) => a.t - b.t)] : [];
   for (const [color, width] of [["#ffffff", 7], ["#0f8f5c", 4]]) for (const seg of lines) {

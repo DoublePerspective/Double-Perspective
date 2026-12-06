@@ -55,3 +55,14 @@ test('deleting the account deletes the rider\'s reports', async () => {
   assert.equal((await f.call('DELETE', '/api/riders/me', null, a)).status, 200);
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM reports').get().n, 0);
 });
+
+test('the planned route shows on the follower page and goes with the account', async () => {
+  const f = await fixture();
+  const a = await f.rider();
+  const ride = await (await f.call('POST', '/api/rides', { lat: 45.5, lon: -75.5, t: Date.now(), intervalMin: 30 }, a)).json();
+  assert.equal((await f.call('POST', `/api/rides/${ride.rideId}/route`, { poly: '_p~iF~ps|U_ulLnnqC' }, a)).status, 200);
+  assert.equal((await f.call('POST', `/api/rides/${ride.rideId}/route`, { poly: 'bad poly!' }, a)).status, 400);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM ride_routes').get().n, 1);
+  await f.call('DELETE', '/api/riders/me', null, a);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM ride_routes').get().n, 0);
+});
