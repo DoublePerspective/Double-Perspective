@@ -28,10 +28,13 @@ class Ways(osmium.SimpleHandler):
     def way(self, w):
         t = w.tags
         season = t.get("seasonal")
+        # Ice and winter roads only exist in winter: never riding roads, so leave them out.
+        if season == "winter" or t.get("ice_road") == "yes" or t.get("winter_road") == "yes" or t.get("highway") == "winter_road":
+            return
         if season in (None, "no"):
             # Also roads signed or tagged as not ploughed / not maintained in winter.
             if t.get("winter_service") == "no" or t.get("snowplowing") == "no" or t.get("maintenance") == "no_winter":
-                season = "winter"
+                season = "summer"  # open in riding season, just not ploughed
             else:
                 season = None
         if "highway" not in t or season is None:
