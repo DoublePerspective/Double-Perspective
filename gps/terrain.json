@@ -951,6 +951,51 @@
       "bytes": 163832085,
       "sha256": "aae897d75b9e3a8da2cb022ec8d6793798317d18574fdd0b25d7dcc72f929967",
       "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/contours-20261127-3/contours-yt.pmtiles"
+    },
+    {
+      "kind": "trails",
+      "id": "forest-qc",
+      "province": "QC",
+      "name": "Forest roads – Québec",
+      "nameFr": "Chemins forestiers – Québec",
+      "file": "trails-forest-qc.pmtiles",
+      "bytes": 86139138,
+      "sha256": "ec3e94f995ffd9c696ccebc9740ef3e4f2dd268bf148137856f0e1be33676ec0",
+      "provinces": [
+        "qc"
+      ],
+      "pruid": "",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/forest-20261206-3-1/trails-forest-qc.pmtiles"
+    },
+    {
+      "kind": "trails",
+      "id": "forest-on",
+      "province": "ON",
+      "name": "Forest roads – Ontario",
+      "nameFr": "Chemins forestiers – Ontario",
+      "file": "trails-forest-on.pmtiles",
+      "bytes": 36749398,
+      "sha256": "e7e2a8e6c30677a336db6b536585462a3ffbdb451bc9fbf1bd07ddc65b650b59",
+      "provinces": [
+        "on"
+      ],
+      "pruid": "",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/forest-20261206-3-1/trails-forest-on.pmtiles"
+    },
+    {
+      "kind": "trails",
+      "id": "forest-nb",
+      "province": "NB",
+      "name": "Forest roads – New Brunswick",
+      "nameFr": "Chemins forestiers – Nouveau-Brunswick",
+      "file": "trails-forest-nb.pmtiles",
+      "bytes": 14265104,
+      "sha256": "fe37adfea496fabb21aadd0ad02ebc986ef109ff14cbe9fc534ae9ad2f150c4f",
+      "provinces": [
+        "nb"
+      ],
+      "pruid": "",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/forest-20261206-3-1/trails-forest-nb.pmtiles"
     }
   ]
 }
