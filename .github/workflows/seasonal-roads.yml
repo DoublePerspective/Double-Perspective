@@ -1,0 +1,32 @@
+name: seasonal-roads
+# Seasonal roads (OSM highway=* with seasonal=*) for the route cards of Gravel & Pavement Scout,
+# from OpenStreetMap (© OpenStreetMap contributors, ODbL). Bundled in the app as search/canada-seasonal.tsv.gz.
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+      - name: Extract
+        run: |
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
+          osmium tags-filter -o seasonal.osm.pbf canada.osm.pbf w/seasonal
+          rm canada.osm.pbf
+          python3 tools/surface/seasonal.py seasonal.osm.pbf canada-seasonal.tsv
+          gzip -9 canada-seasonal.tsv
+          ls -la canada-seasonal.tsv.gz
+      - name: Release
+        run: |
+          TAG="seasonal-$(date +%Y%m%d)-${{ github.run_number }}"
+          gh release create "$TAG" --prerelease --title "Seasonal roads $(date +%Y-%m-%d)" \
+            --notes "Roads tagged seasonal in OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)." canada-seasonal.tsv.gz
