@@ -1,0 +1,67 @@
+name: Compact terrain packs
+on:
+  push:
+    paths:
+      - '.github/workflows/compact-terrain.yml'
+      - 'tools/terrain/build_compact.py'
+      - 'tools/terrain/compact_sources.json'
+      - 'tools/terrain/compact_catalog.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: compact-terrain
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: >-
+          gh release create terrain-compact-20261207-1 --draft --prerelease
+          --target "${{ github.sha }}" --title 'Compact terrain — 2026-12-07'
+          --notes 'Optional light province packs and full-detail areas for Québec and Ontario. Elevation © Natural Resources Canada, Open Government Licence – Canada. Existing road maps are unchanged.'
+  build:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        province: [ab, bc, mb, nb, nl, ns, nt, nu, on, pe, qc, sk, yt]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build compact archive variants
+        env:
+          PROVINCE: ${{ matrix.province }}
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,sys,os
+          p=next(p for p in json.load(open('tools/terrain/compact_sources.json')) if p['id']==os.environ['PROVINCE'])
+          command=[sys.executable,'tools/terrain/build_compact.py','--source',p['url'],'--province',p['id'],'--output','out']
+          if p['id'] in ['qc','on']:command.append('--regions')
+          subprocess.run(command,check=True)
+          PY
+      - name: Upload verified build outputs to draft
+        run: gh release upload terrain-compact-20261207-1 out/*.pmtiles out/*-build.json
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir out
+          gh release download terrain-compact-20261207-1 --pattern '*-build.json' --dir out
+          python3 tools/terrain/compact_catalog.py --input out --sources tools/terrain/compact_sources.json --output terrain-options.json --tag terrain-compact-20261207-1
+          gh release upload terrain-compact-20261207-1 terrain-options.json
+          gh release edit terrain-compact-20261207-1 --draft=false --prerelease
+
