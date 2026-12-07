@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ab",
+    "tiles": 9470,
+    "bytes": 272074391,
+    "sha256": "0ac35f0efaaa1a8b113eeefff44194a31b98ed2d1dd4dc7d15e75399e4f0cdea",
+    "file": "terrain-ab.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-ab.pmtiles",
+    "name": "Alberta",
+    "nameFr": "Alberta"
+  },
+  {
+    "id": "bc",
+    "tiles": 15034,
+    "bytes": 469086641,
+    "sha256": "934a89b204ffa3c1ac4f34c4278b44fddb14f1d76c48075888620bd9be7d6301",
+    "file": "terrain-bc.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-bc.pmtiles",
+    "name": "British Columbia",
+    "nameFr": "Colombie-Britannique"
+  },
+  {
+    "id": "mb",
+    "tiles": 10307,
+    "bytes": 306223339,
+    "sha256": "dc7e327c4f778e09391b77d264f91fadf12ab20cf84a2428c60440e81491a5da",
+    "file": "terrain-mb.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-mb.pmtiles",
+    "name": "Manitoba",
+    "nameFr": "Manitoba"
+  },
+  {
+    "id": "nb",
+    "tiles": 1404,
+    "bytes": 39727570,
+    "sha256": "202aa99654f9f3a75876c7a429c75c52c00483bf4489a1b3c074423763803607",
+    "file": "terrain-nb.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-nb.pmtiles",
+    "name": "New Brunswick",
+    "nameFr": "Nouveau-Brunswick"
+  },
+  {
+    "id": "nl",
+    "tiles": 9459,
+    "bytes": 282621550,
+    "sha256": "9b71c2a43c32dd6585799be81837389dfeb5f7d8551a73eb79ac2524d8429b79",
+    "file": "terrain-nl.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-nl.pmtiles",
+    "name": "Newfoundland and Labrador",
+    "nameFr": "Terre-Neuve-et-Labrador"
+  },
+  {
+    "id": "ns",
+    "tiles": 1258,
+    "bytes": 32243583,
+    "sha256": "1f5d2951029d4c25ca34e9d8fc84540c3f2e91d5d3aece06b7933366c29199ca",
+    "file": "terrain-ns.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-ns.pmtiles",
+    "name": "Nova Scotia",
+    "nameFr": "Nouvelle-Écosse"
+  },
+  {
+    "id": "nt",
+    "tiles": 13977,
+    "bytes": 407778005,
+    "sha256": "bca420800bc6ecf114a45f55483f2c0c08c25d84883058b5088175bacc897559",
+    "file": "terrain-nt.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-nt.pmtiles",
+    "name": "Northwest Territories",
+    "nameFr": "Territoires du Nord-Ouest"
+  },
+  {
+    "id": "on",
+    "tiles": 15665,
+    "bytes": 532299540,
+    "sha256": "30ea98e4c3076505a2c3ab4e633dbd836608e9a736701803445eb949cdfb0f77",
+    "file": "terrain-on.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-on.pmtiles",
+    "name": "Ontario",
+    "nameFr": "Ontario"
+  },
+  {
+    "id": "pe",
+    "tiles": 271,
+    "bytes": 6203535,
+    "sha256": "c1683c991ce7cfef4791faacd159bd18e60240d04cb6713710da634d05c0b1b4",
+    "file": "terrain-pe.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-pe.pmtiles",
+    "name": "Prince Edward Island",
+    "nameFr": "Île-du-Prince-Édouard"
+  },
+  {
+    "id": "qc",
+    "tiles": 22789,
+    "bytes": 718810628,
+    "sha256": "19fd9f09b264224a576195f9bc2fdf65a11c84c802ebdb74af57c2832fda51db",
+    "file": "terrain-qc.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-qc.pmtiles",
+    "name": "Quebec",
+    "nameFr": "Québec"
+  },
+  {
+    "id": "sk",
+    "tiles": 8320,
+    "bytes": 254180345,
+    "sha256": "8722cba83e3f349684e133195521485d584995815aa713c909c221081d90610a",
+    "file": "terrain-sk.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-sk.pmtiles",
+    "name": "Saskatchewan",
+    "nameFr": "Saskatchewan"
+  },
+  {
+    "id": "yt",
+    "tiles": 17837,
+    "bytes": 487958504,
+    "sha256": "89abecfa4df8742f7e120b871bf754bd4f62a3fc3a1313e97bc0fdaef85a4c4c",
+    "file": "terrain-yt.pmtiles",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261206-4/terrain-yt.pmtiles",
+    "name": "Yukon",
+    "nameFr": "Yukon"
+  },
+  {
+    "id": "nu",
+    "province": "NU",
+    "pruid": "62",
+    "name": "Nunavut",
+    "nameFr": "Nunavut",
+    "file": "terrain-nu.pmtiles",
+    "bytes": 1133377898,
+    "sha256": "a34e97c09cb509c5227c38cbb4b503b5081a9c0c61b6454906c30cbfd0fb61ed",
+    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/terrain-20261127-3/terrain-nu.pmtiles"
+  }
+]
+
