@@ -1,0 +1,63 @@
+name: land-access
+# Public-land access areas for the Gravel & Pavement Scout map (fee areas, parks, reserves, Crown land policy):
+# Québec: Territoires récréatifs du Québec (MRNF, CC BY 4.0).
+# Ontario: Provincial Park Regulated, Conservation Reserve Regulated and Crown Land Use Policy Areas
+#          (Land Information Ontario, Open Government Licence – Ontario).
+on:
+  workflow_dispatch:
+    inputs:
+      inspect:
+        description: Only print the layers and attributes
+        type: boolean
+        default: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q gdal-bin python3-gdal tippecanoe >/dev/null
+      - name: Québec recreational territories
+        run: |
+          URL=$(curl -fsSL --retry 6 --retry-all-errors --retry-delay 20 \
+            "https://www.donneesquebec.ca/recherche/api/3/action/resource_show?id=73093d38-c975-4cb6-8faa-dacf1508b21c" \
+            | python3 -c "import json,sys; print(json.load(sys.stdin)['result']['url'])")
+          echo "TRQ url: $URL"
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o trq.zip "$URL"
+          unzip -o -q trq.zip -d trq && find trq -maxdepth 3 | head -20
+          G=$(find trq -maxdepth 3 -name '*.gdb' -type d | head -1); echo "TRQ=$G" >> $GITHUB_ENV
+          ogrinfo -ro -so "$G" | head -60
+      - name: Inspect
+        if: ${{ inputs.inspect }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from osgeo import ogr
+          ds = ogr.Open(os.environ["TRQ"])
+          for i in range(ds.GetLayerCount()):
+              lyr = ds.GetLayerByIndex(i); d = lyr.GetLayerDefn()
+              fields = [d.GetFieldDefn(k).GetName() for k in range(d.GetFieldCount())]
+              print("\n==", lyr.GetName(), lyr.GetFeatureCount(), ogr.GeometryTypeToName(lyr.GetGeomType()))
+              print("fields:", fields)
+              for f in fields:
+                  sql = f'SELECT "{f}", COUNT(*) AS n FROM "{lyr.GetName()}" GROUP BY "{f}" ORDER BY n DESC LIMIT 25'
+                  res = ds.ExecuteSQL(sql)
+                  vals = [(r.GetField(0), r.GetField(1)) for r in res]; ds.ReleaseResultSet(res)
+                  if len(vals) < 25: print("  ", f, vals)
+          PY
+          for U in "LIO_Open03/MapServer/4" "LIO_Open03/MapServer/2" "LIO_Open06/MapServer/5"; do
+            B="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/$U"
+            curl -fsSL "$B?f=json" | python3 -c "import json,sys; d=json.load(sys.stdin); print('\n==', d.get('name'), [f['name'] for f in d.get('fields',[])])"
+            curl -fsSL "$B/query?where=1%3D1&returnCountOnly=true&f=json"; echo
+            curl -fsSL "$B/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=4&f=json" | python3 -c "import json,sys; [print(f['attributes']) for f in json.load(sys.stdin).get('features',[])]"
+          done
+          B="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open06/MapServer/5"
+          for F in DESIGNATION_ENG POLICY_IDENT LAND_USE_DESIGNATION_ENG; do
+            curl -fsSL "$B/query?where=1%3D1&outFields=$F&returnGeometry=false&returnDistinctValues=true&f=json" | python3 -c "import json,sys; d=json.load(sys.stdin); print('$F', sorted({str(list(f['attributes'].values())[0]) for f in d.get('features',[])})[:60], d.get('error'))"
+          done
