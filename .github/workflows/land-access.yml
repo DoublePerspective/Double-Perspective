@@ -44,11 +44,11 @@ jobs:
           ogr.UseExceptions()
           # layer -> (kind, access): fee = pay or register to enter; park = park rules (park roads only, fees);
           # check = special rules, check with the manager; closed = no motor-vehicle access.
-          KINDS = {"Terzec": ("zec", "fee"), "Terrfa": ("wildlife_reserve", "fee"), "Terpnq": ("park", "park"),
+          KINDS = {"Terzec": ("zec", "fee"), "Terref": ("wildlife_reserve", "fee"), "Terpnq": ("park", "park"),
                    "Terpnc": ("park", "park"), "Terpre": ("regional_park", "check"), "Terpde": ("outfitter", "check"),
-                   "Terafc": ("community_wildlife", "check"), "Tertec": ("exclusive_hunting", "check"),
+                   "Terafc": ("community_wildlife", "fee"), "Tertec": ("exclusive_hunting", "check"),
                    "Terepa": ("first_nations", "check"), "Terfer": ("research_forest", "check"), "Tersfo": ("research_forest", "check"),
-                   "Terrec": ("ecological_reserve", "closed"), "Terref": ("wildlife_refuge", "check"),
+                   "Terrec": ("ecological_reserve", "closed"), "Terrfa": ("wildlife_refuge", "check"),
                    "Terrnf": ("national_wildlife_area", "closed"), "Terrom": ("bird_sanctuary", "check")}
           ds = ogr.Open(os.environ["TRQ"]); wgs = osr.SpatialReference(); wgs.ImportFromEPSG(4326)
           wgs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
