@@ -143,8 +143,8 @@ jobs:
                   except Exception: continue
                   out.write(json.dumps({"type": "Feature", "geometry": mapping(pt), "properties": dict(p, label=1)}) + "\n")
           PY
-          tippecanoe -o access-canada.pmtiles -Z 5 -z 13 --coalesce-densest-as-needed --extend-zooms-if-still-dropping \
-            --simplification=4 --detect-shared-borders --force -y kind -y acc -y name -y des -y prov -y label \
+          tippecanoe -o access-canada.pmtiles -Z 5 -z 12 --coalesce-densest-as-needed --extend-zooms-if-still-dropping \
+            --simplification=8 --detect-shared-borders --force -y kind -y acc -y name -y des -y prov -y label \
             --attribution="Territoires récréatifs du Québec, MRNF, CC BY 4.0; contains information licensed under the Open Government Licence – Ontario" \
             -L access:access.geojsons -L access_labels:access-labels.geojsons
           # Small polygon file the phone checks routes against offline (fee areas, parks, closed or special-rule areas).
