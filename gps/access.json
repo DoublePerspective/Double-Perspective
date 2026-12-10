@@ -1,0 +1,33 @@
+{
+ "schemaVersion": 1,
+ "kind": "access",
+ "release": "access-20261210-5-1",
+ "built": "2026-12-10",
+ "attribution": "Territoires récréatifs du Québec, MRNF, CC BY 4.0; contains information licensed under the Open Government Licence – Ontario",
+ "packs": [
+  {
+   "id": "canada",
+   "kind": "access",
+   "province": "CA",
+   "pruid": "",
+   "name": "Public land: fees, parks and reserves",
+   "nameFr": "Terres publiques : frais, parcs et réserves",
+   "file": "access-canada.pmtiles",
+   "bytes": 17256315,
+   "sha256": "9123040e2946555222cdc480db3b8de3b051d0fd696d8305f8f84581124ac633",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/access-20261210-5-1/access-canada.pmtiles"
+  },
+  {
+   "id": "canada",
+   "kind": "access_areas",
+   "province": "CA",
+   "pruid": "",
+   "name": "Public land: route checks",
+   "nameFr": "Terres publiques : vérification des itinéraires",
+   "file": "access-areas.json.gz",
+   "bytes": 911733,
+   "sha256": "2dc76a778a9454e8f4e2d7cd49b4528527b661a4831db91a4f1adc0394d67908",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/access-20261210-5-1/access-areas.json.gz"
+  }
+ ]
+}
