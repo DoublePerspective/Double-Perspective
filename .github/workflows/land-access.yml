@@ -85,6 +85,17 @@ jobs:
                   except Exception as e:
                       print("retry", path, offset, e); time.sleep(15 * (attempt + 1))
               raise SystemExit(f"gave up {path} at {offset}")
+          import re
+          DROP = {"Provincial Park", "Conservation Reserve", "Protected Area - Far North"}
+          SMALL = {"of", "the", "and", "de", "du", "la", "le", "des"}
+          def tidy(name):
+              # "LAKE ST. PETER PROVINCIAL PARK (RECREATIONAL CLASS)" -> "Lake St. Peter Provincial Park"
+              name = re.sub(r"\s*\([^)]*CLASS\)\s*$", "", name.strip(), flags=re.I)
+              if name.isupper():
+                  words = name.lower().split()
+                  name = " ".join(w if (i and w in SMALL) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+                  name = re.sub(r"(?<=[-'’])([a-z])", lambda m: m.group(1).upper(), name)
+              return name
           def pick(props, *names):
               for k in names:
                   for key in props:
@@ -101,10 +112,13 @@ jobs:
                           if not f.get("geometry"): continue
                           p = f["properties"]
                           if not shown: print(path, sorted(p.keys())); print(" sample", {k: v for k, v in p.items() if isinstance(v, str)}); shown = True
-                          props = {"kind": kind, "acc": access, "prov": "ON"}
-                          name = pick(p, "PROTECTED_AREA_NAME_ENG", "NAME_ENG", "PARK_NAME", "OFFICIAL_NAME", "NAME", "POLICY_NAME")
+                          des = pick(p, "DESIGNATION_ENG")
+                          # Parks and reserves have their own layers; Crown land keeps the open-land designations only.
+                          if kind == "crown_policy" and (des in DROP or not des): continue
+                          acc = "check" if des in ("Wilderness Area", "Provincial Wildlife Area") else access
+                          props = {"kind": kind, "acc": acc, "prov": "ON"}
+                          name = tidy(pick(p, "PROTECTED_AREA_NAME_ENG", "NAME_ENG"))
                           if name: props["name"] = name
-                          des = pick(p, "DESIGNATION_ENG", "LAND_USE_DESIGNATION_ENG", "DESIGNATION", "PROTECTED_AREA_DESIGNATION_ENG", "CLASS")
                           if des: props["des"] = des
                           out.write(json.dumps({"type": "Feature", "geometry": f["geometry"], "properties": props}) + "\n")
                           n[(kind, des if kind == "crown_policy" else "")] += 1
