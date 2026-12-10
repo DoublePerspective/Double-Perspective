@@ -9,7 +9,9 @@
   "preview_urls": false,
   "routes": [{ "pattern": "admin.doubleperspective.com", "custom_domain": true }],
   "d1_databases": [
-    { "binding": "DB", "database_name": "dp-admin", "database_id": "ec59ea41-bfbf-43df-833c-9a89a5f43281" }
+    { "binding": "DB", "database_name": "dp-admin", "database_id": "ec59ea41-bfbf-43df-833c-9a89a5f43281" },
+    // Read only: riders' route reports for the Route reports tab.
+    { "binding": "FOLLOW_DB", "database_name": "dp-follow", "database_id": "bfb0fb0c-39aa-4cbc-bf68-abe68825b908" }
   ],
   "r2_buckets": [{ "binding": "MAPS", "bucket_name": "dp-maps" }],
   "send_email": [

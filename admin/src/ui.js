@@ -23,7 +23,7 @@ button.act:disabled{opacity:.5;cursor:default}input[type=text]{width:100%;backgr
 .ok{color:var(--green)}.err{color:var(--red)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.row{grid-template-columns:1fr}}
 </style></head><body>
 <header><b>DOUBLE <span>PERSPECTIVE</span> · ADMIN</b><span id="who"></span></header>
-<nav><button data-tab="usage" class="on">Usage &amp; limits</button><button data-tab="packs">Map packs</button><button data-tab="edits">Site edits</button><button data-tab="log">Access log</button></nav>
+<nav><button data-tab="usage" class="on">Usage &amp; limits</button><button data-tab="packs">Map packs</button><button data-tab="edits">Site edits</button><button data-tab="routes">Route reports</button><button data-tab="log">Access log</button></nav>
 <main>
 <section id="usage" class="on"><h2>Free-plan usage</h2><p class="muted small">Daily limits reset at 00:00 UTC (19:00 Toronto); monthly ones on the 1st. Emails at 70%, 90% and 95%. Workers and D1 stop at their limits and never bill; R2 is the only service that could, so map downloads and uploads pause automatically at 95%.</p><div id="brakes"></div><div id="usage-body" class="grid"></div><p id="usage-err" class="err small"></p></section>
 <section id="packs"><h2>Map packs</h2>
@@ -34,6 +34,7 @@ button.act:disabled{opacity:.5;cursor:default}input[type=text]{width:100%;backgr
 <label class="act">Upload all packs<input id="all-packs" type="file" accept=".pmtiles" multiple hidden></label> <span id="all-msg" class="small"></span></div>
 <div class="card"><table><thead><tr><th>Pack</th><th>Catalog size / SHA-256</th><th>Hosted file</th><th></th></tr></thead><tbody id="packs-body"></tbody></table></div></section>
 <section id="edits"><h2>Quick site edits</h2><p class="muted small">Each save makes one commit to GitHub with the English and French text together; Cloudflare republishes the site in about a minute.</p><div id="edits-body"></div></section>
+<section id="routes"><h2>Route reports (Gravel &amp; Pavement Scout)</h2><p class="muted small">"This route was wrong" from riders, newest first, kept 180 days. Places appear only when the rider agreed to include them. "Test trip" is a line to add to the app's route tests (route-bank.json).</p><div class="card"><table><thead><tr><th>When</th><th>What</th><th>Style · km · app</th><th>Note</th><th>Test trip</th></tr></thead><tbody id="routes-body"></tbody></table></div></section>
 <section id="log"><h2>Access log</h2><p class="small muted">Every admin action is recorded here. Sign-ins and refused attempts are in <a id="access-logs" style="color:var(--teal)" target="_blank" rel="noopener">Cloudflare Access logs</a>.</p><div class="card"><table><thead><tr><th>When</th><th>Who</th><th>From</th><th>Action</th><th>Detail</th></tr></thead><tbody id="log-body"></tbody></table></div></section>
 </main><script src="/app.js"></script></body></html>`;
 
@@ -52,7 +53,7 @@ document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
   document.querySelectorAll("nav button, main section").forEach((x) => x.classList.remove("on"));
   b.classList.add("on"); $("#" + b.dataset.tab).classList.add("on"); load(b.dataset.tab);
 });
-function load(tab) { ({ usage: loadUsage, packs: loadPacks, edits: loadEdits, log: loadLog })[tab](); }
+function load(tab) { ({ usage: loadUsage, packs: loadPacks, edits: loadEdits, routes: loadRoutes, log: loadLog })[tab](); }
 
 async function loadUsage() {
   $("#usage-body").innerHTML = '<p class="muted">Loading…</p>';
@@ -147,6 +148,19 @@ async function saveEdit(btn) {
     m.innerHTML = r.unchanged ? "<span class='muted'>No change</span>" : "<span class='ok'>Committed " + r.commit.slice(0, 7) + " · live in about a minute</span>"; }
   catch (e) { m.innerHTML = "<span class='err'>" + esc(e.message) + "</span>"; }
   btn.disabled = false;
+}
+
+async function loadRoutes() {
+  const body = $("#routes-body"); body.innerHTML = '<tr><td colspan="5" class="muted">Loading…</td></tr>';
+  try {
+    const r = await api("/api/route-reports");
+    body.innerHTML = r.reports.map((e) => {
+      const trip = e.start_lat == null ? "" : JSON.stringify({ name: "Report " + e.id + " (" + e.kind + ")", from: [e.start_lat, e.start_lon], to: [e.end_lat, e.end_lon] });
+      return "<tr><td class='small'>" + new Date(e.created).toLocaleString("en-CA") + "</td><td>" + esc(e.kind) + "</td><td class='small'>" +
+        esc([e.style, e.km == null ? null : Math.round(e.km) + " km", e.app_version == null ? null : "build " + e.app_version].filter(Boolean).join(" · ")) +
+        "</td><td class='small'>" + esc(e.note || "") + "</td><td class='small'><code>" + esc(trip) + "</code></td></tr>";
+    }).join("") || '<tr><td colspan="5" class="muted">Nothing yet</td></tr>';
+  } catch (e) { body.innerHTML = '<tr><td colspan="5" class="err">' + esc(e.message) + "</td></tr>"; }
 }
 
 async function loadLog() {

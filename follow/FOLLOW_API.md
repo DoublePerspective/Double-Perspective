@@ -53,3 +53,10 @@ Road-following path: `tracks` are Google encoded polylines (precision 5) of the 
 | `POST /api/pro` | `{productId: "pro", purchaseToken}` | `{valid, expires, limits}` after checking the token with the Play Developer API (`purchases.subscriptionsv2.get`). 503 until the `PLAY_SERVICE_ACCOUNT` secret is set; 402 if Google doesn't know the token |
 
 `limits` (also returned by `PUT /api/riders/me` and `POST /api/rides`) now include `earlyAccess` and `proUntil`. Only a SHA-256 hash of the purchase token is stored, with the expiry and state; it is deleted with the rider.
+
+## Route reports ("This route was wrong")
+
+`POST /api/route-reports` (rider token) with `{ kind, note?, style?, appVersion?, km?, where? }`.
+`kind`: wrong_turn, closed, private, too_long, surface, guidance, other. `note`: up to 300 characters.
+`where` (only when the rider ticks "Include where"): `{ startLat, startLon, endLat, endLon, route }`, route as a Google encoded polyline.
+At most 10 a day per rider. Never shown to riders; the owner reads them in admin → Route reports. Deleted after 180 days or with the rider's data.

@@ -61,6 +61,7 @@ export default {
       if (url.pathname === "/api/me") return json({ email: user.email, team: env.ACCESS_TEAM });
       if (url.pathname === "/api/usage" && method === "GET") return json(await getUsage(env));
       if (url.pathname === "/api/log" && method === "GET") return json(await getLog(env));
+      if (url.pathname === "/api/route-reports" && method === "GET") return json(await getRouteReports(env));
       if (url.pathname === "/api/packs" && method === "GET") return json(await getPacks(env));
       if (url.pathname === "/api/catalog" && method === "PUT") return json(await putCatalog(req, env, ctxInfo));
       const pm = url.pathname.match(/^\/api\/packs\/([a-z]{2,8})$/);
@@ -184,6 +185,18 @@ async function log(env, who, action, detail) {
   // keep one year of history
   await env.DB.prepare("DELETE FROM admin_log WHERE ts < ?").bind(Date.now() - 365 * 86400_000).run();
 }
+/** Riders' "this route was wrong" reports, read from the dp-follow database (read only). */
+async function getRouteReports(env) {
+  if (!env.FOLLOW_DB) return { reports: [] };
+  try {
+    const { results } = await env.FOLLOW_DB.prepare(
+      "SELECT id, created, kind, note, style, app_version, km, start_lat, start_lon, end_lat, end_lon FROM route_reports ORDER BY created DESC LIMIT 300").all();
+    return { reports: results };
+  } catch (e) {
+    return { reports: [] }; // table not created yet (no report so far)
+  }
+}
+
 async function getLog(env) {
   const { results } = await env.DB.prepare("SELECT ts, email, ip, country, action, detail FROM admin_log ORDER BY ts DESC LIMIT 300").all();
   return { entries: results, accessLogsUrl: `https://one.dash.cloudflare.com/${env.ACCOUNT_ID}/logs/access` };

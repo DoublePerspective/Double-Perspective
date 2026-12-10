@@ -127,6 +127,7 @@ async function route(request, env, ctx) {
   if (m && method === "POST") return voteReport(env, rider, Number(m[1]), m[2]);
   m = path.match(/^\/api\/reports\/(\d+)$/);
   if (m && method === "DELETE") return deleteReport(env, rider, Number(m[1]));
+  if (path === "/api/route-reports" && method === "POST") return addRouteReport(env, rider, await body(request));
   if (path === "/api/followers" && method === "GET") return listFollowers(env, rider);
   m = path.match(/^\/api\/followers\/(\d+)$/);
   if (m && method === "DELETE") return removeFollower(env, rider, Number(m[1]));
@@ -166,6 +167,10 @@ async function ensureSchema(env) {
     env.DB.prepare("CREATE INDEX IF NOT EXISTS reports_where ON reports (lat, lon)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS reports_rider ON reports (rider_id, created)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS report_votes (report_id INTEGER NOT NULL, rider_id INTEGER NOT NULL, vote TEXT NOT NULL, PRIMARY KEY (report_id, rider_id))"),
+    // "This route was wrong" from the app: what went wrong, and only if the rider agreed, where (start, end, route line).
+    // Read by the owner in the admin page to add test trips; deleted after 180 days or with the rider's data.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS route_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, rider_id INTEGER NOT NULL, created INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT, style TEXT, app_version INTEGER, km REAL, start_lat REAL, start_lon REAL, end_lat REAL, end_lon REAL, route TEXT)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS route_reports_rider ON route_reports (rider_id, created)"),
   ]);
   schemaReady = true;
 }
@@ -287,9 +292,33 @@ async function deleteRider(env, rider) {
     env.DB.prepare("DELETE FROM subscriptions WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM report_votes WHERE rider_id = ?1 OR report_id IN (SELECT id FROM reports WHERE rider_id = ?1)").bind(rider.id),
     env.DB.prepare("DELETE FROM reports WHERE rider_id = ?1").bind(rider.id),
+    env.DB.prepare("DELETE FROM route_reports WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM riders WHERE id = ?1").bind(rider.id),
   ]);
   return json({ ok: true });
+}
+
+// ---------------------------------------------------------------- "this route was wrong"
+
+const ROUTE_REPORT_KINDS = ["wrong_turn", "closed", "private", "too_long", "surface", "guidance", "other"];
+const ROUTE_REPORTS_PER_DAY = 10;
+
+async function addRouteReport(env, rider, data) {
+  const kind = ROUTE_REPORT_KINDS.includes(data.kind) ? data.kind : fail(400, "kind");
+  const now = Date.now();
+  const today = await env.DB.prepare("SELECT COUNT(*) AS n FROM route_reports WHERE rider_id = ? AND created > ?").bind(rider.id, now - DAY).first();
+  if (today.n >= ROUTE_REPORTS_PER_DAY) fail(429, "too many route reports today");
+  const num = (v, lo, hi) => (Number.isFinite(Number(v)) && Number(v) >= lo && Number(v) <= hi ? Number(v) : null);
+  const note = typeof data.note === "string" ? data.note.trim().slice(0, 300) : null;
+  const style = ["PAVEMENT", "TWISTY", "BALANCED", "UNPAVED", "TRACK"].includes(data.style) ? data.style : null;
+  // Places only when the rider ticked "include where" in the app.
+  const where = data.where && typeof data.where === "object" ? data.where : null;
+  const p = (v, lo, hi) => (where ? num(v, lo, hi) : null);
+  const route = where && typeof where.route === "string" && /^[\x3f-\x7e]{2,20000}$/.test(where.route) ? where.route : null;
+  await env.DB.prepare("INSERT INTO route_reports (rider_id, created, kind, note, style, app_version, km, start_lat, start_lon, end_lat, end_lon, route) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+    .bind(rider.id, now, kind, note || null, style, num(data.appVersion, 1, 100000), num(data.km, 0, 20000),
+      p(where?.startLat, 40, 84), p(where?.startLon, -142, -50), p(where?.endLat, 40, 84), p(where?.endLon, -142, -50), route).run();
+  return json({ ok: true }, 201);
 }
 
 // ---------------------------------------------------------------- road reports
@@ -649,6 +678,7 @@ async function cleanUp(env) {
   await env.DB.batch([
     env.DB.prepare("DELETE FROM report_votes WHERE report_id IN (SELECT id FROM reports WHERE expires < ?)").bind(now - DAY),
     env.DB.prepare("DELETE FROM reports WHERE expires < ?").bind(now - DAY),
+    env.DB.prepare("DELETE FROM route_reports WHERE created < ?").bind(now - 180 * DAY),
   ]);
   // Rides never ended are closed 48 h after their last check-in.
   await env.DB.prepare("UPDATE rides SET ended = last_at + ? WHERE ended IS NULL AND last_at < ?").bind(STALE_RIDE, now - STALE_RIDE).run();
