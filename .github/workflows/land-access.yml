@@ -33,31 +33,136 @@ jobs:
           unzip -o -q trq.zip -d trq && find trq -maxdepth 3 | head -20
           G=$(find trq -maxdepth 3 -name '*.gdb' -type d | head -1); echo "TRQ=$G" >> $GITHUB_ENV
           ogrinfo -ro -so "$G" | head -60
-      - name: Inspect
-        if: ${{ inputs.inspect }}
+      - name: Python tools
+        run: pip install --quiet shapely
+      - name: Québec areas
+        if: ${{ !inputs.inspect }}
         run: |
           python3 - <<'PY'
-          import os
-          from osgeo import ogr
-          ds = ogr.Open(os.environ["TRQ"])
-          for i in range(ds.GetLayerCount()):
-              lyr = ds.GetLayerByIndex(i); d = lyr.GetLayerDefn()
-              fields = [d.GetFieldDefn(k).GetName() for k in range(d.GetFieldCount())]
-              print("\n==", lyr.GetName(), lyr.GetFeatureCount(), ogr.GeometryTypeToName(lyr.GetGeomType()))
-              print("fields:", fields)
-              for f in fields:
-                  sql = f'SELECT "{f}", COUNT(*) AS n FROM "{lyr.GetName()}" GROUP BY "{f}" ORDER BY n DESC LIMIT 25'
-                  res = ds.ExecuteSQL(sql)
-                  vals = [(r.GetField(0), r.GetField(1)) for r in res]; ds.ReleaseResultSet(res)
-                  if len(vals) < 25: print("  ", f, vals)
+          import json, os, collections
+          from osgeo import ogr, osr
+          ogr.UseExceptions()
+          # layer -> (kind, access): fee = pay or register to enter; park = park rules (park roads only, fees);
+          # check = special rules, check with the manager; closed = no motor-vehicle access.
+          KINDS = {"Terzec": ("zec", "fee"), "Terrfa": ("wildlife_reserve", "fee"), "Terpnq": ("park", "park"),
+                   "Terpnc": ("park", "park"), "Terpre": ("regional_park", "check"), "Terpde": ("outfitter", "check"),
+                   "Terafc": ("community_wildlife", "check"), "Tertec": ("exclusive_hunting", "check"),
+                   "Terepa": ("first_nations", "check"), "Terfer": ("research_forest", "check"), "Tersfo": ("research_forest", "check"),
+                   "Terrec": ("ecological_reserve", "closed"), "Terref": ("wildlife_refuge", "check"),
+                   "Terrnf": ("national_wildlife_area", "closed"), "Terrom": ("bird_sanctuary", "check")}
+          ds = ogr.Open(os.environ["TRQ"]); wgs = osr.SpatialReference(); wgs.ImportFromEPSG(4326)
+          wgs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+          n = collections.Counter()
+          with open("access-qc.geojsons", "w") as out:
+              for i in range(ds.GetLayerCount()):
+                  lyr = ds.GetLayerByIndex(i); key = lyr.GetName().split("_")[0]
+                  if key not in KINDS: print("skip", lyr.GetName(), lyr.GetFeatureCount()); continue
+                  kind, access = KINDS[key]
+                  tr = osr.CoordinateTransformation(lyr.GetSpatialRef(), wgs)
+                  for f in lyr:
+                      g = f.GetGeometryRef()
+                      if g is None: continue
+                      g = g.Clone(); g.Transform(tr)
+                      name = (f.GetField("TRQ_NM_TER") or "").strip()
+                      props = {"kind": kind, "acc": access, "prov": "QC"}
+                      if name: props["name"] = name
+                      out.write(json.dumps({"type": "Feature", "geometry": json.loads(g.ExportToJson()), "properties": props}) + "\n")
+                      n[kind] += 1
+          print(dict(n))
           PY
-          for U in "LIO_Open03/MapServer/4" "LIO_Open03/MapServer/2" "LIO_Open06/MapServer/5"; do
-            B="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/$U"
-            curl -fsSL "$B?f=json" | python3 -c "import json,sys; d=json.load(sys.stdin); print('\n==', d.get('name'), [f['name'] for f in d.get('fields',[])])"
-            curl -fsSL "$B/query?where=1%3D1&returnCountOnly=true&f=json"; echo
-            curl -fsSL "$B/query?where=1%3D1&outFields=*&returnGeometry=false&resultRecordCount=4&f=json" | python3 -c "import json,sys; [print(f['attributes']) for f in json.load(sys.stdin).get('features',[])]"
-          done
-          B="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open06/MapServer/5"
-          for F in DESIGNATION_ENG POLICY_IDENT LAND_USE_DESIGNATION_ENG; do
-            curl -fsSL "$B/query?where=1%3D1&outFields=$F&returnGeometry=false&returnDistinctValues=true&f=json" | python3 -c "import json,sys; d=json.load(sys.stdin); print('$F', sorted({str(list(f['attributes'].values())[0]) for f in d.get('features',[])})[:60], d.get('error'))"
-          done
+      - name: Ontario areas
+        if: ${{ !inputs.inspect }}
+        run: |
+          python3 - <<'PY'
+          import json, time, urllib.request, urllib.parse, collections
+          B = "https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA"
+          def page(path, offset, n=1000):
+              q = urllib.parse.urlencode({"where": "1=1", "outFields": "*", "outSR": 4326, "f": "geojson", "geometryPrecision": 5,
+                                          "maxAllowableOffset": 0.0003, "resultOffset": offset, "resultRecordCount": n, "orderByFields": "OBJECTID"})
+              for attempt in range(8):
+                  try:
+                      with urllib.request.urlopen(f"{B}/{path}/query?{q}", timeout=180) as r: return json.load(r)
+                  except Exception as e:
+                      print("retry", path, offset, e); time.sleep(15 * (attempt + 1))
+              raise SystemExit(f"gave up {path} at {offset}")
+          def pick(props, *names):
+              for k in names:
+                  for key in props:
+                      if key.upper() == k and props[key]: return str(props[key]).strip()
+              return ""
+          n = collections.Counter()
+          with open("access-on.geojsons", "w") as out:
+              for path, kind, access in [("LIO_Open03/MapServer/4", "park", "park"), ("LIO_Open03/MapServer/2", "conservation_reserve", "check"),
+                                         ("LIO_Open06/MapServer/5", "crown_policy", "crown")]:
+                  off = 0; shown = False
+                  while True:
+                      d = page(path, off); feats = d.get("features", [])
+                      for f in feats:
+                          if not f.get("geometry"): continue
+                          p = f["properties"]
+                          if not shown: print(path, sorted(p.keys())); print(" sample", {k: v for k, v in p.items() if isinstance(v, str)}); shown = True
+                          props = {"kind": kind, "acc": access, "prov": "ON"}
+                          name = pick(p, "PROTECTED_AREA_NAME_ENG", "NAME_ENG", "PARK_NAME", "OFFICIAL_NAME", "NAME", "POLICY_NAME")
+                          if name: props["name"] = name
+                          des = pick(p, "DESIGNATION_ENG", "LAND_USE_DESIGNATION_ENG", "DESIGNATION", "PROTECTED_AREA_DESIGNATION_ENG", "CLASS")
+                          if des: props["des"] = des
+                          out.write(json.dumps({"type": "Feature", "geometry": f["geometry"], "properties": props}) + "\n")
+                          n[(kind, des if kind == "crown_policy" else "")] += 1
+                      off += len(feats)
+                      if len(feats) < 1000 and not d.get("exceededTransferLimit"): break
+                      if not feats: break
+          for k, v in sorted(n.items()): print(k, v)
+          PY
+      - name: Tiles, route-check file and release
+        if: ${{ !inputs.inspect }}
+        run: |
+          cat access-qc.geojsons access-on.geojsons > access.geojsons
+          # Label points at a safe interior spot, so names sit inside each area.
+          python3 - <<'PY'
+          import json
+          from shapely.geometry import shape, mapping
+          with open("access.geojsons") as src, open("access-labels.geojsons", "w") as out:
+              for line in src:
+                  f = json.loads(line); p = f["properties"]
+                  if not p.get("name") or p["kind"] == "crown_policy": continue
+                  try: pt = shape(f["geometry"]).representative_point()
+                  except Exception: continue
+                  out.write(json.dumps({"type": "Feature", "geometry": mapping(pt), "properties": dict(p, label=1)}) + "\n")
+          PY
+          tippecanoe -o access-canada.pmtiles -Z 5 -z 13 --coalesce-densest-as-needed --extend-zooms-if-still-dropping \
+            --simplification=4 --detect-shared-borders --force -y kind -y acc -y name -y des -y prov -y label \
+            --attribution="Territoires récréatifs du Québec, MRNF, CC BY 4.0; contains information licensed under the Open Government Licence – Ontario" \
+            -L access:access.geojsons -L access_labels:access-labels.geojsons
+          # Small polygon file the phone checks routes against offline (fee areas, parks, closed or special-rule areas).
+          python3 - <<'PY'
+          import json, gzip
+          from shapely.geometry import shape
+          areas = []
+          for line in open("access.geojsons"):
+              f = json.loads(line); p = f["properties"]
+              if p["acc"] == "crown": continue
+              try: g = shape(f["geometry"]).buffer(0).simplify(0.0015, preserve_topology=True)
+              except Exception: continue
+              if g.is_empty or g.area < 2e-6: continue
+              polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
+              rings = [[round(c, 4) for xy in poly.exterior.coords for c in xy] for poly in polys if poly.geom_type == "Polygon"]
+              areas.append({"k": p["kind"], "a": p["acc"], "n": p.get("name", ""), "r": p["prov"],
+                            "b": [round(v, 4) for v in g.bounds], "p": rings})
+          with gzip.open("access-areas.json.gz", "wt") as out: json.dump({"v": 1, "areas": areas}, out, separators=(",", ":"))
+          print(len(areas), "areas for route checks")
+          PY
+          ls -la access-canada.pmtiles access-areas.json.gz
+          python3 - <<'PY'
+          import hashlib, json, os, datetime
+          packs = []
+          for f, kind, name, fr in [("access-canada.pmtiles", "access", "Public land: fees, parks and reserves", "Terres publiques : frais, parcs et réserves"),
+                                    ("access-areas.json.gz", "access_areas", "Public land: route checks", "Terres publiques : vérification des itinéraires")]:
+              packs.append({"kind": kind, "id": "canada", "province": "CA", "name": name, "nameFr": fr, "file": f,
+                            "bytes": os.path.getsize(f), "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest()})
+          json.dump({"built": datetime.date.today().isoformat(), "packs": packs}, open("access-catalog.json", "w"), indent=2)
+          print(open("access-catalog.json").read())
+          PY
+          TAG="access-$(date +%Y%m%d)-${{ github.run_number }}-${{ github.run_attempt }}"
+          gh release create "$TAG" --prerelease --title "Public land access $(date +%Y-%m-%d)" \
+            --notes "Fee areas, parks and reserves for the Gravel & Pavement Scout map. Québec: Territoires récréatifs du Québec (MRNF, Données Québec, CC BY 4.0). Ontario: Provincial Park Regulated, Conservation Reserve Regulated and Crown Land Use Policy Areas (contains information licensed under the Open Government Licence – Ontario)." \
+            access-canada.pmtiles access-areas.json.gz access-catalog.json
