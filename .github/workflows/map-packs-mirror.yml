@@ -1,0 +1,64 @@
+name: Map packs to GitHub (Gravel & Pavement Scout)
+# Copies the published map packs (maps.doubleperspective.com, Cloudflare R2) to a GitHub release, where storage
+# and downloads cost nothing, and publishes gps/maps.json pointing at them. Every file is checked against the
+# catalog's sha256. Run it after uploading new packs in the admin page.
+# Map data © OpenStreetMap contributors (ODbL), Protomaps basemap schema.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: map-packs-mirror
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify
+        run: |
+          mkdir packs
+          curl -fsSL --retry 5 --retry-all-errors -o packs/canada.json https://maps.doubleperspective.com/canada.json
+          python3 - <<'EOF'
+          import hashlib, json, os, subprocess
+          c = json.load(open("packs/canada.json"))
+          for p in c["packs"]:
+              path = p.get("path") or ""
+              url = path if path.startswith("https://") else f"https://maps.doubleperspective.com/{path}"
+              name = os.path.basename(path) or p["file"]
+              out = f"packs/{name}"
+              subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-all-errors", "-o", out, url], check=True)
+              h = hashlib.sha256(open(out, "rb").read()).hexdigest()
+              size = os.path.getsize(out)
+              if h != p["sha256"].lower() or size != p["bytes"]:
+                  raise SystemExit(f"{name}: checksum or size does not match the catalog")
+              p["_asset"] = name
+              print(f"{name}: {size} bytes, ok", flush=True)
+          json.dump(c, open("packs/catalog.json", "w"))
+          EOF
+      - name: Release and catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          c = json.load(open("packs/catalog.json"))
+          tag = "map-packs-" + c["sourceSnapshot"]
+          base = f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/releases/download/{tag}/"
+          for p in c["packs"]:
+              p["path"] = base + p.pop("_asset")
+          open("packs/tag", "w").write(tag)
+          json.dump(c, open("gps/maps.json", "w"), ensure_ascii=False, indent=1)
+          EOF
+          TAG=$(cat packs/tag)
+          files=$(python3 -c "import json;print(' '.join('packs/'+p['path'].rsplit('/',1)[1] for p in json.load(open('gps/maps.json'))['packs']))")
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" $files --clobber
+          else
+            gh release create "$TAG" --title "Map packs $TAG" --notes "Offline map packs for Gravel & Pavement Scout. Map data © OpenStreetMap contributors (ODbL)." --prerelease $files
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gps/maps.json
+          git diff --cached --quiet || { git commit -m "Map packs catalog on GitHub releases ($TAG)"; git push; }
+          echo "Published $TAG and gps/maps.json" >> "$GITHUB_STEP_SUMMARY"
