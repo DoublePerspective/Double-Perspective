@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "kind": "routing",
-  "release": "routing-osm-20261210-v3",
+  "release": "routing-osm-20261211-v3",
   "lookupVersion": 11,
   "lookupMinor": 3,
-  "sourceSnapshot": "OSM Canada 20261210; motorcycle roads; lookup 11.3",
+  "sourceSnapshot": "OSM Canada 20261211; motorcycle roads; lookup 11.3",
   "packs": [
     {
       "kind": "route",
@@ -15,8 +15,8 @@
       "nameFr": "Itin\u00e9raires W100_N45",
       "file": "W100_N45.rd5",
       "bytes": 1866931,
-      "sha256": "8cc53f1c393a1c0c9655c81f210bb68bd8ea611d1d75aa6adf69615da35ff49f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N45.rd5",
+      "sha256": "aa4193fde7e7099b57873e99fe443b3e4a9f9ba49493eb9eebd55cb3479bd6ad",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N45.rd5",
       "provinces": [
         "mb",
         "on"
@@ -31,8 +31,8 @@
       "nameFr": "Itin\u00e9raires W100_N50",
       "file": "W100_N50.rd5",
       "bytes": 1287855,
-      "sha256": "43cfef14c13f3a227aebe47e02b148b04ca03b354df1356a5fba4c7600e9adc2",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N50.rd5",
+      "sha256": "32f831d0d3dd67da70a93c9829f2bf611d5b7d0879ae92160cbc3465bf938c71",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N50.rd5",
       "provinces": [
         "mb",
         "on",
@@ -48,8 +48,8 @@
       "nameFr": "Itin\u00e9raires W100_N55",
       "file": "W100_N55.rd5",
       "bytes": 173481,
-      "sha256": "1affeea4caccf7eaf816f314efb5af3bde5c1e9093fa194f9db472d148ec4c75",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N55.rd5",
+      "sha256": "6ac9cd1858dc1b04debc022485d0e89dd8bb563bb738dd53a40fdc9d4030b3fe",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N55.rd5",
       "provinces": [
         "mb",
         "on",
@@ -65,8 +65,8 @@
       "nameFr": "Itin\u00e9raires W100_N60",
       "file": "W100_N60.rd5",
       "bytes": 23031,
-      "sha256": "482616b7f4f96dbb124add50fa47d267ac5821f4a96ce0e8e647b56456614b95",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N60.rd5",
+      "sha256": "13c105d33f0b922306fa62ac9023ee74c02d40115e498a163de3017434afe72f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N60.rd5",
       "provinces": [
         "nu"
       ]
@@ -80,8 +80,8 @@
       "nameFr": "Itin\u00e9raires W100_N65",
       "file": "W100_N65.rd5",
       "bytes": 33742,
-      "sha256": "b0ebf81cd366f6f0be0ee26b88ee1b082a4873119c8e56c186bd6b7f4bc74cf9",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N65.rd5",
+      "sha256": "88034dcaff1231eb35d42fd7f503f0ef32b27611ecf13621150d6c44dd1d33fd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -95,8 +95,8 @@
       "nameFr": "Itin\u00e9raires W100_N70",
       "file": "W100_N70.rd5",
       "bytes": 6440,
-      "sha256": "4190a57982eb5e1c556ef89af5da1e615979898096dad01ffea5b18c6a1efb0f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N70.rd5",
+      "sha256": "fca48e10c29871d9a5c0b1fa66ab92b37d1b1b56bc99123c1059a59c70c1d05e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -110,8 +110,8 @@
       "nameFr": "Itin\u00e9raires W100_N75",
       "file": "W100_N75.rd5",
       "bytes": 5880,
-      "sha256": "59fa99e0c1f2b9e37124c4ddae0acf6548f7e38f5db73d0c4ffda3441aef0782",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W100_N75.rd5",
+      "sha256": "d37fd503ea5551ec42f62db8bfc610e3e8e512c398978dfebd69c21b61240c6f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W100_N75.rd5",
       "provinces": [
         "nu"
       ]
@@ -125,8 +125,8 @@
       "nameFr": "Itin\u00e9raires W105_N45",
       "file": "W105_N45.rd5",
       "bytes": 841224,
-      "sha256": "d812c36be9e8bca9178bba12bcecaebcbba53671a432e950c9fcf5387dedc927",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N45.rd5",
+      "sha256": "b381be7473a98231ea93e1db9975620cee5e5b602c9d6877d4e65e8e7259d5bd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N45.rd5",
       "provinces": [
         "sk",
         "mb"
@@ -140,9 +140,9 @@
       "name": "Routing W105_N50",
       "nameFr": "Itin\u00e9raires W105_N50",
       "file": "W105_N50.rd5",
-      "bytes": 2377703,
-      "sha256": "c68ee84f3d85922b358651844ad15159a1ae420773f9ce65c05ebda819530571",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N50.rd5",
+      "bytes": 2377708,
+      "sha256": "081db27b269e569a5eec866145c0ac5d4325dcda9dece6d69b4dc500a72f0a84",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N50.rd5",
       "provinces": [
         "sk",
         "mb",
@@ -158,8 +158,8 @@
       "nameFr": "Itin\u00e9raires W105_N55",
       "file": "W105_N55.rd5",
       "bytes": 214402,
-      "sha256": "5139e1247abe98a70a86c8148102a55c474b3b34ad400dc5dcf2082709348b73",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N55.rd5",
+      "sha256": "e056ea3d6db6b2846b0fcd0dd3a6ec09a1c0f6aead4dd8155052e598b6bf29cf",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N55.rd5",
       "provinces": [
         "sk",
         "mb",
@@ -175,8 +175,8 @@
       "nameFr": "Itin\u00e9raires W105_N60",
       "file": "W105_N60.rd5",
       "bytes": 4479,
-      "sha256": "f62d9fefd4e526af729e3b83bf642f795be19163094cd87a259ebfd1fbe6b6bc",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N60.rd5",
+      "sha256": "8807bf656b3cb37aeacf85f4a1f1319c40ced7688cc1ed1d65c479a44143c9ca",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N60.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -191,8 +191,8 @@
       "nameFr": "Itin\u00e9raires W105_N65",
       "file": "W105_N65.rd5",
       "bytes": 16051,
-      "sha256": "dc9e130f1bd4626f6ee4705c577046b95691dc6551cd2d95d6af54080a73b59c",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N65.rd5",
+      "sha256": "d99c374240c0aa65950ca1fe265717d7e9556ba3dbc956d85d43a1d014a16a00",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N65.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -207,8 +207,8 @@
       "nameFr": "Itin\u00e9raires W105_N75",
       "file": "W105_N75.rd5",
       "bytes": 5017,
-      "sha256": "f97e5d885c2ba2718e97b108d1908f490ecc7caedeb0eaa5ea0d0e7f91062a3a",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W105_N75.rd5",
+      "sha256": "274e5cc3d74fd32e595a686de7b824cfb5d75ed7472461c90285779a591f6635",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W105_N75.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -222,11 +222,27 @@
       "name": "Routing W110_N45",
       "nameFr": "Itin\u00e9raires W110_N45",
       "file": "W110_N45.rd5",
-      "bytes": 581426,
-      "sha256": "0bd8bf3c3e0951085ab1cd526868fd79e3e48bf9bbcdc03dd747e1464beb81fd",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W110_N45.rd5",
+      "bytes": 581359,
+      "sha256": "20ce16fe06ef5a511b8d8708d28e644cc3aaf7522131bea8c4e7b6fb5d7dc036",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W110_N45.rd5",
       "provinces": [
         "sk"
+      ]
+    },
+    {
+      "kind": "route",
+      "id": "w110_n50",
+      "province": "SK / NU",
+      "pruid": "",
+      "name": "Routing W110_N50",
+      "nameFr": "Itin\u00e9raires W110_N50",
+      "file": "W110_N50.rd5",
+      "bytes": 3241914,
+      "sha256": "8353e44136d475db5fd7ae5e573d3a31d426d0b2d181c29ebaa91bf0012723a3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W110_N50.rd5",
+      "provinces": [
+        "sk",
+        "nu"
       ]
     },
     {
@@ -238,8 +254,8 @@
       "nameFr": "Itin\u00e9raires W110_N55",
       "file": "W110_N55.rd5",
       "bytes": 232543,
-      "sha256": "9a1f01c13dc38ad12a3f7cc97b15b8029384c69a8c538093328f33795dfa9122",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W110_N55.rd5",
+      "sha256": "3be3b2759a490b9049f9aaf0409421ab205f065105c499276601042cd07ecb99",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W110_N55.rd5",
       "provinces": [
         "sk",
         "nu"
@@ -254,8 +270,8 @@
       "nameFr": "Itin\u00e9raires W110_N60",
       "file": "W110_N60.rd5",
       "bytes": 15937,
-      "sha256": "2ebc1675074997e84ff80a187efce8fb8742aebc79892e0bb6723535d962d45a",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W110_N60.rd5",
+      "sha256": "197c1c9dc648e1caf38e05cc32e058b4602b0224f6afb1b03de16dc2a9be9122",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W110_N60.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -270,8 +286,8 @@
       "nameFr": "Itin\u00e9raires W110_N65",
       "file": "W110_N65.rd5",
       "bytes": 41880,
-      "sha256": "0e186fd1f1c4876b99b7b4b83db11442f0675dc647e2604bb43e043c069fb3ae",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W110_N65.rd5",
+      "sha256": "46ad9fb0073fa646318952110bedf1a3ed3d2a5f7c7f0fe7b26606664bdbe379",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W110_N65.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -285,9 +301,9 @@
       "name": "Routing W115_N45",
       "nameFr": "Itin\u00e9raires W115_N45",
       "file": "W115_N45.rd5",
-      "bytes": 1094523,
-      "sha256": "7a9b8bf92389cd6a4b9b486f9764b61d15b96ed983b0e74dec630e363caf525f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W115_N45.rd5",
+      "bytes": 1094521,
+      "sha256": "f2ac21dab7cd0aa1ea58a2d71e63b7f45c818e64776c28d0c25332de702594d1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W115_N45.rd5",
       "provinces": [
         "bc",
         "ab"
@@ -301,9 +317,9 @@
       "name": "Routing W115_N50",
       "nameFr": "Itin\u00e9raires W115_N50",
       "file": "W115_N50.rd5",
-      "bytes": 8715125,
-      "sha256": "091211fa2de55c07f1638ca7b4c259c6299bc37bb03af56e13d048c46bfbfed1",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W115_N50.rd5",
+      "bytes": 8715119,
+      "sha256": "68d1b6208aa6685ce1fca5d2181afa3459272670ea4930603b68f92a392219e2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W115_N50.rd5",
       "provinces": [
         "bc",
         "ab",
@@ -318,9 +334,9 @@
       "name": "Routing W115_N55",
       "nameFr": "Itin\u00e9raires W115_N55",
       "file": "W115_N55.rd5",
-      "bytes": 600388,
-      "sha256": "5fae41b35001aefc696f838218cbd958668fd6552eee5129a23efb707609c178",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W115_N55.rd5",
+      "bytes": 600389,
+      "sha256": "9f7392c945476c8dd56b0bd4450c942a98198d6b8a9b1d41a802ae0c1536c1b8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W115_N55.rd5",
       "provinces": [
         "bc",
         "ab",
@@ -335,9 +351,9 @@
       "name": "Routing W115_N60",
       "nameFr": "Itin\u00e9raires W115_N60",
       "file": "W115_N60.rd5",
-      "bytes": 223193,
-      "sha256": "bff410d8e27181cd035730a79eb4c552884e7c0760c85934308522ec068fbe40",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W115_N60.rd5",
+      "bytes": 223181,
+      "sha256": "a4c77e1e21beab07ca0e1cdbb2008cf0dd8c3aab8ddf709bfd8e9aca152d3eac",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W115_N60.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -352,8 +368,8 @@
       "nameFr": "Itin\u00e9raires W115_N65",
       "file": "W115_N65.rd5",
       "bytes": 37746,
-      "sha256": "aee170af66d9e92a3a13363570d2981657c1ec2f281cd59488d6c07e3092f072",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W115_N65.rd5",
+      "sha256": "85c914796d250c5089d48d462b0c2873fbc1d954a2b0b360646c855f8dc294c4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W115_N65.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -368,8 +384,8 @@
       "nameFr": "Itin\u00e9raires W120_N45",
       "file": "W120_N45.rd5",
       "bytes": 2780500,
-      "sha256": "65b5e9d290c0f832a4f5c0a086a23f6a3d1f7e1c940fbba2fe57e8d1ae166803",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N45.rd5",
+      "sha256": "031eb798be60ed166b710f23c6b441dfadfcfbc353c284e15f7e4a913a578793",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N45.rd5",
       "provinces": [
         "bc",
         "ab"
@@ -383,9 +399,9 @@
       "name": "Routing W120_N50",
       "nameFr": "Itin\u00e9raires W120_N50",
       "file": "W120_N50.rd5",
-      "bytes": 4584762,
-      "sha256": "da9f84ab86d57f03389820e7dff8cfba8d43e07f2a6c9c57e819f24235e257c3",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N50.rd5",
+      "bytes": 4584766,
+      "sha256": "e28e357d736271f6e0968115fb239758e1ef63d6cbe1332a03a08cee62fcaafb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N50.rd5",
       "provinces": [
         "bc",
         "ab",
@@ -401,8 +417,8 @@
       "nameFr": "Itin\u00e9raires W120_N55",
       "file": "W120_N55.rd5",
       "bytes": 1153081,
-      "sha256": "83d80c66882cc32c296035d208685d7251c0e2c2222bbc761212272f0b61762f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N55.rd5",
+      "sha256": "12a5a23c327640cb4a2ae006e28b4774613de1d37155efaf5cc4ee2f7035d13c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N55.rd5",
       "provinces": [
         "bc",
         "ab",
@@ -418,8 +434,8 @@
       "nameFr": "Itin\u00e9raires W120_N60",
       "file": "W120_N60.rd5",
       "bytes": 161277,
-      "sha256": "ab5405889e676830ec970b98804ec4e7c10dbd501d78fd67aa93ac7a2fc82e75",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N60.rd5",
+      "sha256": "5215010751f2d1f348dff3c755c58dcd2ff26c784f4f3c98bbbe966441ce7250",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N60.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -433,9 +449,9 @@
       "name": "Routing W120_N65",
       "nameFr": "Itin\u00e9raires W120_N65",
       "file": "W120_N65.rd5",
-      "bytes": 43007,
-      "sha256": "b5e5de9a45fbe6838d6d299f54ec4b0e3f2067c831ac5d1447d8cb40a8497215",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N65.rd5",
+      "bytes": 43037,
+      "sha256": "559a78ff16c30de35e138910e54e2addb85a27e93b1d83d48271e4304177eacb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N65.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -450,8 +466,8 @@
       "nameFr": "Itin\u00e9raires W120_N70",
       "file": "W120_N70.rd5",
       "bytes": 7331,
-      "sha256": "c00fcb3c45885f2141ef1619c125cd52923dbb9f22db654bbce8a060cbd6a2cf",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N70.rd5",
+      "sha256": "638bd39c422636590e68a12ff75b26fc144636c31792fa36ee2884719e46e2f8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N70.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -466,8 +482,8 @@
       "nameFr": "Itin\u00e9raires W120_N75",
       "file": "W120_N75.rd5",
       "bytes": 4687,
-      "sha256": "91133de6c5ff3eefce13816358f0c84b0607177dbf274d19af555f0fafdffa50",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W120_N75.rd5",
+      "sha256": "289d3f8c93397499e8493b66e6a89838889305e85fdbd63df2a67e56f61acc27",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W120_N75.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -482,8 +498,8 @@
       "nameFr": "Itin\u00e9raires W125_N45",
       "file": "W125_N45.rd5",
       "bytes": 8811894,
-      "sha256": "339368092ce31022c7651c1602e8205131ae31de3e42bfbbcb1ec3d360c7c176",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N45.rd5",
+      "sha256": "5b163e7c44347b7ba5effe2b5b26bf9abea5d34ebdeade309eebe223c429bff3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N45.rd5",
       "provinces": [
         "bc"
       ]
@@ -497,8 +513,8 @@
       "nameFr": "Itin\u00e9raires W125_N50",
       "file": "W125_N50.rd5",
       "bytes": 3828817,
-      "sha256": "b7d02a329c9730b96f8cb19e68654758ab3824724821b2ec0161d91777129df0",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N50.rd5",
+      "sha256": "d9f01e81bbb43481eddabd2a547d250dd98bc5e27aac767818fcdc6643724ad5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N50.rd5",
       "provinces": [
         "bc",
         "nu"
@@ -513,8 +529,8 @@
       "nameFr": "Itin\u00e9raires W125_N55",
       "file": "W125_N55.rd5",
       "bytes": 991053,
-      "sha256": "24c4004929f79910d49232246738eac70f85918a33f8252a1627deb0cf2d9732",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N55.rd5",
+      "sha256": "55e683a4c8842d41599b6fcd50623a647dbe93ce81f32715093c864f5e63fa89",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N55.rd5",
       "provinces": [
         "bc",
         "nu"
@@ -529,8 +545,8 @@
       "nameFr": "Itin\u00e9raires W125_N60",
       "file": "W125_N60.rd5",
       "bytes": 126313,
-      "sha256": "5d9777212787ae3b947fd640909d0e0303466c687e225e4f445a3f258838130e",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N60.rd5",
+      "sha256": "4f190e3115b3af64b09ef5a4c8ed962929ed7fc6be871c24e5e32a9ab2a49dd2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N60.rd5",
       "provinces": [
         "yt",
         "nt",
@@ -546,8 +562,8 @@
       "nameFr": "Itin\u00e9raires W125_N65",
       "file": "W125_N65.rd5",
       "bytes": 37551,
-      "sha256": "a5b0a912605af2945faa95c13d288a4f20b82562b14b663d7602fe2979ccefef",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N65.rd5",
+      "sha256": "464166b30dcb711d7ead7b797ce77b62b216853913227bc8cc1a09a12e4a32ef",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N65.rd5",
       "provinces": [
         "yt",
         "nt",
@@ -563,8 +579,8 @@
       "nameFr": "Itin\u00e9raires W125_N70",
       "file": "W125_N70.rd5",
       "bytes": 9735,
-      "sha256": "a71813f114c8ff4214a56b57c652cf29037e22b041db1222421c55e2b11e84db",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W125_N70.rd5",
+      "sha256": "c2c560cb17e052e4f61fed6d83a2bfbdfbabd1269997d5e92c640d289255c95d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W125_N70.rd5",
       "provinces": [
         "nt",
         "nu"
@@ -579,8 +595,8 @@
       "nameFr": "Itin\u00e9raires W130_N45",
       "file": "W130_N45.rd5",
       "bytes": 1121626,
-      "sha256": "82bf1bc6e76cff08358567fa09f94b146796d9081c3299b02e8f4f63b7ce5434",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N45.rd5",
+      "sha256": "2cb0c3fd4b0f7bc3d953df7c7ba38e97af9c98e39e61fd6a3213352512c8f1ae",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N45.rd5",
       "provinces": [
         "bc"
       ]
@@ -594,8 +610,8 @@
       "nameFr": "Itin\u00e9raires W130_N50",
       "file": "W130_N50.rd5",
       "bytes": 2640404,
-      "sha256": "1a6e54506b194d2e835e332b9a01628c3eeeb9667ad7337c6c56721b01e6d09f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N50.rd5",
+      "sha256": "2d2c73e9906583c91802431bdf368a8d6120830e7f95fd3e40956229d7e4d8b4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N50.rd5",
       "provinces": [
         "bc"
       ]
@@ -609,8 +625,8 @@
       "nameFr": "Itin\u00e9raires W130_N55",
       "file": "W130_N55.rd5",
       "bytes": 652347,
-      "sha256": "be0ef0c2b3c4758aa0fd74ed545517c4272be510f286534fc7ee2440e4223a73",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N55.rd5",
+      "sha256": "2a93bdf9c13cf86d58650df1d5c25d8024fb07a5bd7a866883af5aac0c9c2871",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N55.rd5",
       "provinces": [
         "bc"
       ]
@@ -624,8 +640,8 @@
       "nameFr": "Itin\u00e9raires W130_N60",
       "file": "W130_N60.rd5",
       "bytes": 118141,
-      "sha256": "d6ea82a40bcd8bce5ae58f4814e1150e7f1e8df7aba1d174fd9d3c758c130022",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N60.rd5",
+      "sha256": "b5ec797e60bcf369dd3827f30f17a99cee0ad324aa50fc06fcd64bd7c40e0e7d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N60.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -640,8 +656,8 @@
       "nameFr": "Itin\u00e9raires W130_N65",
       "file": "W130_N65.rd5",
       "bytes": 62199,
-      "sha256": "ce8e1fbb1d0fd1af8ed82bacb1f11f8a715ee121ea172f6ce86bb244bd7a7e64",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N65.rd5",
+      "sha256": "ba6aac5c9d309456ca776f2cf97501c2091128f265e15ff0104a2b655b35e991",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N65.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -656,8 +672,8 @@
       "nameFr": "Itin\u00e9raires W130_N70",
       "file": "W130_N70.rd5",
       "bytes": 15403,
-      "sha256": "4d83e50d3671cf2683e81eff9e60b9c911c58349cbe5403c95ab39839eaefee4",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W130_N70.rd5",
+      "sha256": "29f970aa26cf9901c76204456a48b615c5c3b628ff13732b59703158d39e5dc1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W130_N70.rd5",
       "provinces": [
         "nt"
       ]
@@ -671,8 +687,8 @@
       "nameFr": "Itin\u00e9raires W135_N50",
       "file": "W135_N50.rd5",
       "bytes": 214189,
-      "sha256": "dd705a4f8c4752275a5331e2c7c7406c65800548eac4a881f921af864358d6c8",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W135_N50.rd5",
+      "sha256": "911bf416ad88b48680d257eb8b1b2ada2412650ff6e17fe3247f107941417750",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W135_N50.rd5",
       "provinces": [
         "bc"
       ]
@@ -686,8 +702,8 @@
       "nameFr": "Itin\u00e9raires W135_N55",
       "file": "W135_N55.rd5",
       "bytes": 215342,
-      "sha256": "2634cb878b1d5823a27cb94b67bc7f659c6ef11118bd68d266b6867f38a0655a",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W135_N55.rd5",
+      "sha256": "596e24bb38443a555e235b7f7ae4fe5e8585bebcfcdefecd3eb08d43670551bd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W135_N55.rd5",
       "provinces": [
         "bc"
       ]
@@ -701,8 +717,8 @@
       "nameFr": "Itin\u00e9raires W135_N60",
       "file": "W135_N60.rd5",
       "bytes": 277738,
-      "sha256": "da914d3189dcde50e3217bc1b586e372dbc637b116cfa6c3c232db03ea44dde6",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W135_N60.rd5",
+      "sha256": "690968b60a85842d46bbbb58f5628605a3c6f3032c46046eea73d0b5106fe2d6",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W135_N60.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -717,8 +733,8 @@
       "nameFr": "Itin\u00e9raires W135_N65",
       "file": "W135_N65.rd5",
       "bytes": 105635,
-      "sha256": "b4124f5d47bfec4e7e1a6c1984c8c3447db24874144f384a6402a6717b2cdcca",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W135_N65.rd5",
+      "sha256": "18dfd759ef0a28322eda866ae55fd585f65b7ebc10165013e002051f0b9b8429",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W135_N65.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -733,8 +749,8 @@
       "nameFr": "Itin\u00e9raires W140_N55",
       "file": "W140_N55.rd5",
       "bytes": 50212,
-      "sha256": "7d3bca039a13fd14e31f51e38e85af3cc3050c37b32bd1a20d7860b04eb788a9",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W140_N55.rd5",
+      "sha256": "c670f18c7fbf4fcfd5df570918d7acbc81a59a922f752022a02f92ce7f9ff609",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W140_N55.rd5",
       "provinces": [
         "bc"
       ]
@@ -748,8 +764,8 @@
       "nameFr": "Itin\u00e9raires W140_N60",
       "file": "W140_N60.rd5",
       "bytes": 584060,
-      "sha256": "87f1e3862882d03ecb97cdf63d32b6f5e0b153d5e9e3c72ee0346925c5dc99ee",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W140_N60.rd5",
+      "sha256": "ebb3af5622b251793650fe8c9fabf526bfbd6a2aa4e4f7d28321b9b00de76547",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W140_N60.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -764,8 +780,8 @@
       "nameFr": "Itin\u00e9raires W140_N65",
       "file": "W140_N65.rd5",
       "bytes": 122205,
-      "sha256": "bb89eee109f9bb2667c60a0f32d5c160f98d23add4973ba71f1c2a70e91d2974",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W140_N65.rd5",
+      "sha256": "eda7235d2ed87db9388b1676cb0ac75c666ecfa908a3d44ab14ee1d20ebbb628",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W140_N65.rd5",
       "provinces": [
         "yt",
         "nt"
@@ -780,8 +796,8 @@
       "nameFr": "Itin\u00e9raires W145_N55",
       "file": "W145_N55.rd5",
       "bytes": 25184,
-      "sha256": "635c924945540a147bd79442a6b6c7af7248d5c6383c52ca84336234cede0d96",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W145_N55.rd5",
+      "sha256": "ee4990da370b232dc9334bc139bafbcf3fbacc297aac8d42fbee09c8ab9723af",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W145_N55.rd5",
       "provinces": [
         "bc"
       ]
@@ -795,8 +811,8 @@
       "nameFr": "Itin\u00e9raires W145_N60",
       "file": "W145_N60.rd5",
       "bytes": 60340,
-      "sha256": "b8c3284255b704fdff31661e5de292f604cd6011b601465c8907b15d02703f5a",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W145_N60.rd5",
+      "sha256": "ae7d5b16308854f8bc4b180a90e6dc2b1ac1965dea487bfc91a25fa4f27011b3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W145_N60.rd5",
       "provinces": [
         "yt"
       ]
@@ -810,8 +826,8 @@
       "nameFr": "Itin\u00e9raires W145_N65",
       "file": "W145_N65.rd5",
       "bytes": 31987,
-      "sha256": "15f4da288cfb18f7d9acc6b8094da6a87f194029d3ba7cadd987468ede030234",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W145_N65.rd5",
+      "sha256": "19e49751d4cad044666709600b537d3b09b3b8207035db1d0d3e577be56c9d49",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W145_N65.rd5",
       "provinces": [
         "yt"
       ]
@@ -825,8 +841,8 @@
       "nameFr": "Itin\u00e9raires W55_N45",
       "file": "W55_N45.rd5",
       "bytes": 1404662,
-      "sha256": "b77519324c6d84e18fc6dd6752dfe56abf192bb5201df7a95cb862d30e5a711f",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W55_N45.rd5",
+      "sha256": "269036c477e2fc146b95358a6be80a41e187e62b391a38a25d5ea15384bb406a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W55_N45.rd5",
       "provinces": [
         "nl"
       ]
@@ -840,8 +856,8 @@
       "nameFr": "Itin\u00e9raires W60_N40",
       "file": "W60_N40.rd5",
       "bytes": 4852,
-      "sha256": "1020d70550d884be23a4c25ee80cac0931d984a4a609d5031f5b696a2d574477",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W60_N40.rd5",
+      "sha256": "7a106d5fe97a416f72472f83f67b9bdffb92249a5a8555a269ff2b420d31b975",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W60_N40.rd5",
       "provinces": [
         "ns"
       ]
@@ -855,8 +871,8 @@
       "nameFr": "Itin\u00e9raires W60_N45",
       "file": "W60_N45.rd5",
       "bytes": 1593595,
-      "sha256": "31572ffbdc1faa2835afd76e86bef2a019c7114942227d4cd0ebf4eb02af8a04",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W60_N45.rd5",
+      "sha256": "748af1934890aba6b78e828c57b4d0a2c6215cdf272436e2e61f4e97fdeade65",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W60_N45.rd5",
       "provinces": [
         "qc",
         "ns",
@@ -872,8 +888,8 @@
       "nameFr": "Itin\u00e9raires W60_N50",
       "file": "W60_N50.rd5",
       "bytes": 378492,
-      "sha256": "8844702eaa962c4aa55def679a89499682be966917e8ccf431d4321b43a80031",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W60_N50.rd5",
+      "sha256": "0144285ad308cb556e5ac150a5a6aa4cd9db35f9a3f6d8fe1edb46081542e18f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W60_N50.rd5",
       "provinces": [
         "qc",
         "nl"
@@ -888,8 +904,8 @@
       "nameFr": "Itin\u00e9raires W60_N55",
       "file": "W60_N55.rd5",
       "bytes": 12130,
-      "sha256": "a5cb3deaf79556305d8e7aba1eef3ecdca4d98a54864b5a2479ba9859baef649",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W60_N55.rd5",
+      "sha256": "b29f56888cd45eb17a3d4939e72d7a3fa2c2eeae7a173038730f8f350a77e181",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W60_N55.rd5",
       "provinces": [
         "qc",
         "nl"
@@ -904,8 +920,8 @@
       "nameFr": "Itin\u00e9raires W65_N40",
       "file": "W65_N40.rd5",
       "bytes": 2103117,
-      "sha256": "06b8b33eab8f5d37e76839e1f54f4bb86ea735d09677599e8371e8ce3258dbc7",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N40.rd5",
+      "sha256": "feed5b3277ee453e4d1c14e987f70ad1b53578eab7bd51df946643067aa99e4f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N40.rd5",
       "provinces": [
         "nb",
         "ns"
@@ -919,9 +935,9 @@
       "name": "Routing W65_N45",
       "nameFr": "Itin\u00e9raires W65_N45",
       "file": "W65_N45.rd5",
-      "bytes": 4863982,
-      "sha256": "68760d1482272cbd444425a8346ee9ee258a51fd71f86c7bff4cf0accae09e06",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N45.rd5",
+      "bytes": 4863975,
+      "sha256": "152dc93602a23a830512f4391b4f1c1093603bb42de981d444f74fea49793a98",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N45.rd5",
       "provinces": [
         "qc",
         "nb",
@@ -939,8 +955,8 @@
       "nameFr": "Itin\u00e9raires W65_N50",
       "file": "W65_N50.rd5",
       "bytes": 264401,
-      "sha256": "08e1022db11564c2a481d00b0e3fb20c1718832008b943d5861dc9cc3a7f5daf",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N50.rd5",
+      "sha256": "2dd3db2ccfa3832c31f56c3b7dde5d0ea41b1e802c0ca899b9b4200c44485aee",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N50.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -956,8 +972,8 @@
       "nameFr": "Itin\u00e9raires W65_N55",
       "file": "W65_N55.rd5",
       "bytes": 39913,
-      "sha256": "54d51c45372fd41aa41326435f19f84f0f5e288c9cec6674c6715fef19e421a5",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N55.rd5",
+      "sha256": "9d54c03f7e0b4bb3cff4ccc631bcd66b67962461ffc3cfc158a8247d9ed714dd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N55.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -973,8 +989,8 @@
       "nameFr": "Itin\u00e9raires W65_N60",
       "file": "W65_N60.rd5",
       "bytes": 14260,
-      "sha256": "77d84646c3cd7b5722599c41847f345302b4e266ee3a1b13579247073ff2d8ee",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N60.rd5",
+      "sha256": "ac8595c087bbb80c0e9521e95e258072da2153411a3be4911f39dee75e95f421",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N60.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -990,8 +1006,8 @@
       "nameFr": "Itin\u00e9raires W65_N80",
       "file": "W65_N80.rd5",
       "bytes": 18719,
-      "sha256": "72214dada468b27d659d2a2ddcfb6f69a4961aa7b984b2df4bc6ba10362de2ac",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W65_N80.rd5",
+      "sha256": "708ff5627951ab6ef52f46aa72044d9c97e736b35ecfb41c3425a73f81c4e409",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W65_N80.rd5",
       "provinces": [
         "nu"
       ]
@@ -1005,8 +1021,8 @@
       "nameFr": "Itin\u00e9raires W70_N40",
       "file": "W70_N40.rd5",
       "bytes": 986646,
-      "sha256": "f96c69ae410be08943cba38ab12bf6173db4b4449adf1fa08c7263ab2b18b0a6",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N40.rd5",
+      "sha256": "314d682ba4af88297e99f2293554d7ec20f5ce4dcb21d92eb42266b7991df384",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N40.rd5",
       "provinces": [
         "nb",
         "ns"
@@ -1020,9 +1036,9 @@
       "name": "Routing W70_N45",
       "nameFr": "Itin\u00e9raires W70_N45",
       "file": "W70_N45.rd5",
-      "bytes": 5180708,
-      "sha256": "376739cd44e4fbe6af4c1961d19cf1d7cff0f35162a9199a9800931236bcc36c",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N45.rd5",
+      "bytes": 5180720,
+      "sha256": "640aa6f99e244e1cdb55b1a0c1ec8e47253d7f0edddd859410f5198afd164a3d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N45.rd5",
       "provinces": [
         "qc",
         "nb",
@@ -1039,8 +1055,8 @@
       "nameFr": "Itin\u00e9raires W70_N50",
       "file": "W70_N50.rd5",
       "bytes": 444211,
-      "sha256": "a4cfad8c23fa367445e9b6593c1fb0f64bdf1e3febbf3801519dcaa327a66ac7",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N50.rd5",
+      "sha256": "0615c501e82738cacb142721e62ca84dc83c29fada3a5e2d9f8384baf76fe6f3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N50.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -1055,9 +1071,9 @@
       "name": "Routing W70_N55",
       "nameFr": "Itin\u00e9raires W70_N55",
       "file": "W70_N55.rd5",
-      "bytes": 46863,
-      "sha256": "129bd352db09730d3950778e62e55c1bab330a07fffe2648ae8076e9d321975b",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N55.rd5",
+      "bytes": 46866,
+      "sha256": "fd43bc51e8a5b41fbcb7248c3f9f5a6f5ffeaede8f2696f45b2ce6cf101b3b8b",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N55.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -1072,9 +1088,9 @@
       "name": "Routing W70_N60",
       "nameFr": "Itin\u00e9raires W70_N60",
       "file": "W70_N60.rd5",
-      "bytes": 37679,
-      "sha256": "76db23d0d802bb1e308d4cce1161c7b82f14a13e7ccde81bbf482c7c6f3de344",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N60.rd5",
+      "bytes": 37680,
+      "sha256": "281e1de6c39e38b2f2b37a8fb962254722a2bf2fa38ee6b49476aa6a41f52d60",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N60.rd5",
       "provinces": [
         "qc",
         "nl",
@@ -1090,8 +1106,8 @@
       "nameFr": "Itin\u00e9raires W70_N65",
       "file": "W70_N65.rd5",
       "bytes": 11581,
-      "sha256": "34b0cf73268ae8d6049bec35699edf3b5e7f4fe816c00927566bca273122e6cc",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N65.rd5",
+      "sha256": "09aa47957dab6d3e3a68d680507970fdba0074796d407b7b45551abf97bac3ba",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1105,8 +1121,8 @@
       "nameFr": "Itin\u00e9raires W70_N70",
       "file": "W70_N70.rd5",
       "bytes": 7783,
-      "sha256": "1317e0e790940d5a4e559dc0177b30127e8a8e0a02f9617a2af207b522fa0d72",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W70_N70.rd5",
+      "sha256": "aa1507a10c1e6fb3a8de5ae1135cef297c9d5232c9a1bae2ce5539b866a00ce6",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W70_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -1120,8 +1136,8 @@
       "nameFr": "Itin\u00e9raires W75_N40",
       "file": "W75_N40.rd5",
       "bytes": 36379,
-      "sha256": "bb369bcdf41c7a23b126f85093b5228e679f46eae28c28498caecc2100c00b06",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N40.rd5",
+      "sha256": "fea653b62300ba1a588d91dad3c69fa016d1c7f07c6175920128765cd86f18bd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N40.rd5",
       "provinces": [
         "on"
       ]
@@ -1134,9 +1150,9 @@
       "name": "Routing W75_N45",
       "nameFr": "Itin\u00e9raires W75_N45",
       "file": "W75_N45.rd5",
-      "bytes": 16617716,
-      "sha256": "cfaf15bd4b4052fbb638d1dc134c412ead297e0b3290119c2d220b9086955617",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N45.rd5",
+      "bytes": 16617722,
+      "sha256": "e5acdd353c6e8e12b90c9ee1749820600ddd28595be20b9f068c09ded4e04543",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N45.rd5",
       "provinces": [
         "on",
         "qc"
@@ -1151,8 +1167,8 @@
       "nameFr": "Itin\u00e9raires W75_N50",
       "file": "W75_N50.rd5",
       "bytes": 322382,
-      "sha256": "1371bf7536548bf352038fc9cf263d7719cf9c4f11806b52dbc083520243a1d0",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N50.rd5",
+      "sha256": "c2340600848123601eb780fc518055344e6bb3c25d8bc2f4a192e2de0e25a5b3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N50.rd5",
       "provinces": [
         "on",
         "qc",
@@ -1168,8 +1184,8 @@
       "nameFr": "Itin\u00e9raires W75_N55",
       "file": "W75_N55.rd5",
       "bytes": 14891,
-      "sha256": "4793cece9c30f983fc8e1a44f206471b4038ce08f77bf12e7793839b8d889a5d",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N55.rd5",
+      "sha256": "653998f70e65df029170f1b62b5bcb5ab0f848f779beb62c404adfd39af04d8a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N55.rd5",
       "provinces": [
         "on",
         "qc",
@@ -1185,8 +1201,8 @@
       "nameFr": "Itin\u00e9raires W75_N60",
       "file": "W75_N60.rd5",
       "bytes": 47767,
-      "sha256": "275e140a991a1f8fde950aadf31c292e63226e18868af2199b48e25b39640de9",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N60.rd5",
+      "sha256": "b0d28cc99d78c93d0f08e84ff629088a8b6a47f299b795e5e4a43e0ce27729d2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N60.rd5",
       "provinces": [
         "qc",
         "nu"
@@ -1201,8 +1217,8 @@
       "nameFr": "Itin\u00e9raires W75_N65",
       "file": "W75_N65.rd5",
       "bytes": 9310,
-      "sha256": "bde2eecfcbb0ada561c3567a9287b5c5ef09f39a6b808160d9771666b91b5fdd",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W75_N65.rd5",
+      "sha256": "1700f1d16e792d5d1cb21cb9c541f68d6cc0193839497c118b10bd2336007c12",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W75_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1216,8 +1232,8 @@
       "nameFr": "Itin\u00e9raires W80_N40",
       "file": "W80_N40.rd5",
       "bytes": 10225493,
-      "sha256": "5b29c22ad7ecca95e4c716f2f7a47c991eaeea0a255dcf0e18a70028dcad07ef",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N40.rd5",
+      "sha256": "bb4913ea40fffc50623b25842722d296b3adf13403b13f2025ee44f3de5c2d23",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N40.rd5",
       "provinces": [
         "on"
       ]
@@ -1230,9 +1246,9 @@
       "name": "Routing W80_N45",
       "nameFr": "Itin\u00e9raires W80_N45",
       "file": "W80_N45.rd5",
-      "bytes": 9770415,
-      "sha256": "f57e92ea38913a6b56633ee1ca98f72d7058d0b6ede01d700c3330d262af7731",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N45.rd5",
+      "bytes": 9770422,
+      "sha256": "8efe872a5f15a2678bf1142d1209846a41cf66371e2b924f644853f45717f35c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N45.rd5",
       "provinces": [
         "on",
         "qc"
@@ -1246,9 +1262,9 @@
       "name": "Routing W80_N50",
       "nameFr": "Itin\u00e9raires W80_N50",
       "file": "W80_N50.rd5",
-      "bytes": 430615,
-      "sha256": "d32e149520700f949f5c6bfeddfc2b5a6a47ee00af759af2c07b84d52723c0a8",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N50.rd5",
+      "bytes": 430598,
+      "sha256": "d5ef59e7ab66a9acbe61954c03343d69afd41684ce6bd6f4ec288675affd8a71",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N50.rd5",
       "provinces": [
         "on",
         "qc",
@@ -1263,9 +1279,9 @@
       "name": "Routing W80_N55",
       "nameFr": "Itin\u00e9raires W80_N55",
       "file": "W80_N55.rd5",
-      "bytes": 42413,
-      "sha256": "d07f7465d7c04c666dc2bbc0a57fe5f5ec72da36d518c6d38e3090051ba23ba8",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N55.rd5",
+      "bytes": 42417,
+      "sha256": "3c6152562301b0b19280ee140d7b7a116836f87229793ada3a1fc3094d1f7bf3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N55.rd5",
       "provinces": [
         "on",
         "qc",
@@ -1280,9 +1296,9 @@
       "name": "Routing W80_N60",
       "nameFr": "Itin\u00e9raires W80_N60",
       "file": "W80_N60.rd5",
-      "bytes": 35819,
-      "sha256": "b3f05b2d30a512f38923bed90750352aa7b1bf3c955c5fcedb88946f47a0bbf5",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N60.rd5",
+      "bytes": 35832,
+      "sha256": "ed54c9ab81521fe299e5040eae9be451b71f7dcfc9164dc4fe87915f84e3ec00",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N60.rd5",
       "provinces": [
         "qc",
         "nu"
@@ -1297,8 +1313,8 @@
       "nameFr": "Itin\u00e9raires W80_N65",
       "file": "W80_N65.rd5",
       "bytes": 20720,
-      "sha256": "47c27a507bd7dbc8b5f8c0c0b123e8187e65b0e1fdf2f824653b1a92750a8cf1",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N65.rd5",
+      "sha256": "6b8ba0f10b509c32d69e3e7a98c33a57e6ba43393d1f3c20eac11c62da945e68",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1312,8 +1328,8 @@
       "nameFr": "Itin\u00e9raires W80_N70",
       "file": "W80_N70.rd5",
       "bytes": 22166,
-      "sha256": "cd8692968dde26890e1cdc56ff7514e25612049d22ae4ba7628ac3fbff2f30ef",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W80_N70.rd5",
+      "sha256": "b5ad701a395f61e74d0ad6bc8d21a4a34ab867bb3a8bb477b666b630c0229058",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W80_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -1327,8 +1343,8 @@
       "nameFr": "Itin\u00e9raires W85_N40",
       "file": "W85_N40.rd5",
       "bytes": 4763343,
-      "sha256": "ff936559b9659fff728505bd44d0e69dafedb89bfef23bf7e428fc92cfba33b2",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N40.rd5",
+      "sha256": "8487cf321e87685fb790089a6a4b83b0537e2dc672a575910971de70f27f711d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N40.rd5",
       "provinces": [
         "on"
       ]
@@ -1342,8 +1358,8 @@
       "nameFr": "Itin\u00e9raires W85_N45",
       "file": "W85_N45.rd5",
       "bytes": 4106424,
-      "sha256": "a6c2daa919935c78463b0cc1ee9c589c9c163c01cc1af322039875e393e37174",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N45.rd5",
+      "sha256": "2ca91e35dd669732bd6d59b0d514d59bbb348e920522865270871a94375c1add",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N45.rd5",
       "provinces": [
         "on"
       ]
@@ -1357,8 +1373,8 @@
       "nameFr": "Itin\u00e9raires W85_N50",
       "file": "W85_N50.rd5",
       "bytes": 107753,
-      "sha256": "a51bdeed26be99644e4fb561ca340d114b6d39755802cd2e9e55015130066acc",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N50.rd5",
+      "sha256": "baeb8992f5cb7607a3f5c707ee417fe7e1b83d219a181c39851d58822bf7c8f9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N50.rd5",
       "provinces": [
         "on",
         "nu"
@@ -1373,8 +1389,8 @@
       "nameFr": "Itin\u00e9raires W85_N60",
       "file": "W85_N60.rd5",
       "bytes": 28456,
-      "sha256": "b5ef98ee0d9232be49600c86f0f3a1c033a4dd83231d656fe2fc92e4a6d9005b",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N60.rd5",
+      "sha256": "04d8f2eef61933c565e8e9933a6208444145a9b49643eea5cbc3f9903e72e800",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N60.rd5",
       "provinces": [
         "nu"
       ]
@@ -1388,8 +1404,8 @@
       "nameFr": "Itin\u00e9raires W85_N65",
       "file": "W85_N65.rd5",
       "bytes": 22533,
-      "sha256": "56a62eeca84b06070d500d44eec9916096742503ca357e84fd9abf2d621b7e70",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N65.rd5",
+      "sha256": "42ee8fb1ce249114c7f443fcda0cf47fffa38cba519b2677332539b736e4e803",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1403,8 +1419,8 @@
       "nameFr": "Itin\u00e9raires W85_N70",
       "file": "W85_N70.rd5",
       "bytes": 22872,
-      "sha256": "4e68f38a1f7c43615d1aea1c49b0d243500e7c0c23e373538b670fa7117d9326",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N70.rd5",
+      "sha256": "b15a6257ae0edb0f622685e3f44d8718e74b4e657633e3efa89b5e4cdd93be19",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -1418,8 +1434,8 @@
       "nameFr": "Itin\u00e9raires W85_N75",
       "file": "W85_N75.rd5",
       "bytes": 5880,
-      "sha256": "b691849ef7a4256574c1ba4af2fd3f85a78321583458b9cd98d147e466aeb7be",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W85_N75.rd5",
+      "sha256": "c72c8966a4ce7df40ecb8334e318e255a6a08437627c760665567a283b3a56fb",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W85_N75.rd5",
       "provinces": [
         "nu"
       ]
@@ -1433,8 +1449,8 @@
       "nameFr": "Itin\u00e9raires W90_N45",
       "file": "W90_N45.rd5",
       "bytes": 843972,
-      "sha256": "d55afb44c92200d8de6586ce78a6d9061b2dbdfc56d5400d4cd3858e2bc882e4",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N45.rd5",
+      "sha256": "bf17d679ad0a20430a877ffaa8f29177943c9706c9c8e776a0e806293b94666c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N45.rd5",
       "provinces": [
         "mb",
         "on"
@@ -1449,8 +1465,8 @@
       "nameFr": "Itin\u00e9raires W90_N50",
       "file": "W90_N50.rd5",
       "bytes": 314854,
-      "sha256": "ae7f2d4d8b391a8380c7a6afde92bf92d1cc851c752ab43fcc546d4fcea61752",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N50.rd5",
+      "sha256": "46533d4d692357e5beea1a1aa292d0f8667d3d9a562e87a95d533e8a8fe6e21d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N50.rd5",
       "provinces": [
         "mb",
         "on",
@@ -1466,8 +1482,8 @@
       "nameFr": "Itin\u00e9raires W90_N55",
       "file": "W90_N55.rd5",
       "bytes": 62299,
-      "sha256": "90e8f82008285bddaf4a6524e55a7614cbf255d984d02a53c32899fd6afa9070",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N55.rd5",
+      "sha256": "1eb44d46b697f787bd72db1d63a5cbd22330a5d369eb8d9fae24728ec84e0b2a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N55.rd5",
       "provinces": [
         "mb",
         "on",
@@ -1483,8 +1499,8 @@
       "nameFr": "Itin\u00e9raires W90_N65",
       "file": "W90_N65.rd5",
       "bytes": 24529,
-      "sha256": "1fdd2c85b53718315b5343eb67b3bd32e8184f83c3c8cbc0d68a3f2c5870f4c3",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N65.rd5",
+      "sha256": "2358d8cebc656670c669e5aa06d5b1ffd02e67243ac5850eb01df29d733f4716",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1498,8 +1514,8 @@
       "nameFr": "Itin\u00e9raires W90_N70",
       "file": "W90_N70.rd5",
       "bytes": 12586,
-      "sha256": "dd0f6178bcdfd5448ce20b6b333a829aaaa5681f822fb49ea8eb9f8c01028df0",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N70.rd5",
+      "sha256": "c4b719eaadbeb457c0719f2fa43cb743f6c7e01fc35e10552cca9f2ed98d8266",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -1513,8 +1529,8 @@
       "nameFr": "Itin\u00e9raires W90_N75",
       "file": "W90_N75.rd5",
       "bytes": 15376,
-      "sha256": "3fa03e138ca5d427d39c3c1a2cede2cf2344058b1692aee32ba27642b9965055",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N75.rd5",
+      "sha256": "e4e77e751ae3160319e322e493e8bd23f1219368ba651b82a2178a875d0e746b",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N75.rd5",
       "provinces": [
         "nu"
       ]
@@ -1528,8 +1544,8 @@
       "nameFr": "Itin\u00e9raires W90_N80",
       "file": "W90_N80.rd5",
       "bytes": 5631,
-      "sha256": "f908345890a6b3a44bfaf02f7a801f412a542834cf9cee65f013d556cac022b4",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W90_N80.rd5",
+      "sha256": "67f4163982043f4a0c429c315caf315f9d0d92c8e784cc319812aa970b01362c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W90_N80.rd5",
       "provinces": [
         "nu"
       ]
@@ -1543,8 +1559,8 @@
       "nameFr": "Itin\u00e9raires W95_N45",
       "file": "W95_N45.rd5",
       "bytes": 1262694,
-      "sha256": "f3d37f95a0530063a25d415f8a49e97fa2160b089d04e88f09d922a1abbbff51",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N45.rd5",
+      "sha256": "b09c72dfcb2b1258c62c2b9f2bdf36545c12d05c8fb0ec45aa6350e8f1fb272f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N45.rd5",
       "provinces": [
         "mb",
         "on"
@@ -1559,8 +1575,8 @@
       "nameFr": "Itin\u00e9raires W95_N50",
       "file": "W95_N50.rd5",
       "bytes": 744533,
-      "sha256": "13cbd1944dc09f468b62c9c7f4588364edae7001a9e10704542613353ac8a300",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N50.rd5",
+      "sha256": "1affacb3987ea7a0fcff54ed6f37814fdac79f7f651c744f142f916d39f5de6d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N50.rd5",
       "provinces": [
         "mb",
         "on",
@@ -1575,9 +1591,9 @@
       "name": "Routing W95_N55",
       "nameFr": "Itin\u00e9raires W95_N55",
       "file": "W95_N55.rd5",
-      "bytes": 83123,
-      "sha256": "bbe1cbfcd66c9602a60f17b433151a38da21dbbbd612b94b645b6513b7729728",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N55.rd5",
+      "bytes": 83149,
+      "sha256": "8788d0379c37c93363d8f8e67514ae0cdee466e16c0351400fb3d235ad86c962",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N55.rd5",
       "provinces": [
         "mb",
         "on",
@@ -1593,8 +1609,8 @@
       "nameFr": "Itin\u00e9raires W95_N60",
       "file": "W95_N60.rd5",
       "bytes": 54209,
-      "sha256": "11d1718a0da336d221b06a69a2600b536ba77ee330756733eed7527959cef730",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N60.rd5",
+      "sha256": "a2010b9fc679c0491caaa1cbbf5e9af0004999043e2cca2bf7298f24433c6ea7",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N60.rd5",
       "provinces": [
         "nu"
       ]
@@ -1608,8 +1624,8 @@
       "nameFr": "Itin\u00e9raires W95_N65",
       "file": "W95_N65.rd5",
       "bytes": 23305,
-      "sha256": "29aa0eed00c25ac975aded1e3a917b75c63902fe3b81253bf9f5f125f79f6d4b",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N65.rd5",
+      "sha256": "d3eb9c0fec214ad8c9a02b051c9f2c874f91b9b544f8614fd72f4f20e4a0feee",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N65.rd5",
       "provinces": [
         "nu"
       ]
@@ -1623,8 +1639,8 @@
       "nameFr": "Itin\u00e9raires W95_N70",
       "file": "W95_N70.rd5",
       "bytes": 14719,
-      "sha256": "30149becbcb4618ca5a89d79411ed6acfb75eac9e6b18c4bf3a15bf1263619a0",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N70.rd5",
+      "sha256": "d175d0571c107c07a2798850a49cd0909875cea16c447f7c28afc4ef8acd53f1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N70.rd5",
       "provinces": [
         "nu"
       ]
@@ -1638,8 +1654,8 @@
       "nameFr": "Itin\u00e9raires W95_N75",
       "file": "W95_N75.rd5",
       "bytes": 4513,
-      "sha256": "cecc39c1428cbebc12dbfe6e89b0d4fb0223e302ef37e2dd6ba62228a84fb234",
-      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261210-v3/W95_N75.rd5",
+      "sha256": "d70bdf6473d44e01b7ce0fd38d6724e387b80f58da9f442434bf74dcd2c6d20e",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/routing-osm-20261211-v3/W95_N75.rd5",
       "provinces": [
         "nu"
       ]
