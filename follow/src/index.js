@@ -250,7 +250,7 @@ async function verifyPro(env, rider, data) {
 
 async function registerRider(env, data) {
   const name = cleanText(data.name, 40) || "Rider";
-  const lang = data.lang === "fr" ? "fr" : "en";
+  const lang = ["en", "fr", "es"].includes(data.lang) ? data.lang : "en";
   const token = randomToken();
   const now = Date.now();
   const row = await env.DB.prepare("INSERT INTO riders (token_hash, name, lang, created, seen) VALUES (?, ?, ?, ?, ?) RETURNING id")
@@ -271,7 +271,7 @@ async function authRider(env, request) {
 
 async function updateRider(env, rider, data) {
   const name = data.name !== undefined ? cleanText(data.name, 40) || rider.name : rider.name;
-  const lang = data.lang === "fr" || data.lang === "en" ? data.lang : rider.lang;
+  const lang = ["en", "fr", "es"].includes(data.lang) ? data.lang : rider.lang;
   const fcm = data.fcmToken !== undefined ? cleanText(data.fcmToken, 4096) || null : rider.fcm_token;
   await env.DB.prepare("UPDATE riders SET name = ?, lang = ?, fcm_token = ? WHERE id = ?").bind(name, lang, fcm, rider.id).run();
   return json({ ok: true, limits: await limitsFor(env, rider) });
@@ -969,3 +969,4 @@ function asset(value, type, extra = {}) {
 }
 
 export { timings, rideState, validPoint }; // for tests
+
