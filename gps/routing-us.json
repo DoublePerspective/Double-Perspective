@@ -1,0 +1,1468 @@
+{
+  "schemaVersion": 1,
+  "kind": "routing",
+  "release": "us-coverage-20261212-v1",
+  "lookupVersion": 11,
+  "lookupMinor": 3,
+  "sourceSnapshot": "OpenStreetMap North America; locally built 2026-12-12; motorcycle roads; lookup 11.3",
+  "packs": [
+    {
+      "id": "e170_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing E170_N50",
+      "nameFr": "Itinéraires E170_N50",
+      "file": "E170_N50.rd5",
+      "bytes": 18388,
+      "sha256": "7f3d72b30b199a3ceb25ba3ab1d389cab32b24695fa298a2809f726d6e8c5f50",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/E170_N50.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w100_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W100_N25",
+      "nameFr": "Itinéraires W100_N25",
+      "file": "W100_N25.rd5",
+      "bytes": 23900432,
+      "sha256": "24d4553dca0bf28680eda90b9825cf2de9904f60118dab94b4bd36ef18704dc0",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W100_N25.rd5",
+      "provinces": [
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w100_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W100_N30",
+      "nameFr": "Itinéraires W100_N30",
+      "file": "W100_N30.rd5",
+      "bytes": 42858523,
+      "sha256": "02be9a25f9dc7975a8890c7e3d951e81dc263f12b49ba76a1c85424819d453c2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W100_N30.rd5",
+      "provinces": [
+        "us-ok",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w100_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W100_N35",
+      "nameFr": "Itinéraires W100_N35",
+      "file": "W100_N35.rd5",
+      "bytes": 23745338,
+      "sha256": "3cdd1ca70102ab180a8e25bf2703dfa6e8e9f87c22735b0872b655e4f7937074",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W100_N35.rd5",
+      "provinces": [
+        "us-ks",
+        "us-mo",
+        "us-ne",
+        "us-ok",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w100_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W100_N40",
+      "nameFr": "Itinéraires W100_N40",
+      "file": "W100_N40.rd5",
+      "bytes": 14287565,
+      "sha256": "f6f6afde377f9bbb78a01247393ceb2e2a4f9f5321b92f9cd56ebfb209dde690",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W100_N40.rd5",
+      "provinces": [
+        "us-ia",
+        "us-ks",
+        "us-mn",
+        "us-mo",
+        "us-ne",
+        "us-sd"
+      ]
+    },
+    {
+      "id": "w100_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W100_N45",
+      "nameFr": "Itinéraires W100_N45",
+      "file": "W100_N45.rd5",
+      "bytes": 9613834,
+      "sha256": "4baafceace82b18a77f2aaed2b217be385a69ce5a4d8350362189f832b8e2e0b",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W100_N45.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "us-mn",
+        "us-nd",
+        "us-sd"
+      ]
+    },
+    {
+      "id": "w105_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W105_N25",
+      "nameFr": "Itinéraires W105_N25",
+      "file": "W105_N25.rd5",
+      "bytes": 8719826,
+      "sha256": "f0ec9be9bb43ce7ea2c4643e8cc00ac54f3f3ac4e7aa5b97034db797881d0ad5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W105_N25.rd5",
+      "provinces": [
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w105_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W105_N30",
+      "nameFr": "Itinéraires W105_N30",
+      "file": "W105_N30.rd5",
+      "bytes": 15650361,
+      "sha256": "c28b1529211713af980eb5966adf20a75f5a2e01b3a0c86a2e4ef055344a2181",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W105_N30.rd5",
+      "provinces": [
+        "us-nm",
+        "us-ok",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w105_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W105_N35",
+      "nameFr": "Itinéraires W105_N35",
+      "file": "W105_N35.rd5",
+      "bytes": 13461297,
+      "sha256": "01dc32cffb8294f63872ba538904346e92b5a3802d3d4f42e26808e4bd2b16b4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W105_N35.rd5",
+      "provinces": [
+        "us-co",
+        "us-ks",
+        "us-nm",
+        "us-ok",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w105_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W105_N40",
+      "nameFr": "Itinéraires W105_N40",
+      "file": "W105_N40.rd5",
+      "bytes": 9614567,
+      "sha256": "26cbfcc0901b68fb370ffeb2d2aa0a358e64ec252f0115880b08ad349bd2bf06",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W105_N40.rd5",
+      "provinces": [
+        "us-co",
+        "us-ks",
+        "us-mt",
+        "us-ne",
+        "us-sd",
+        "us-wy"
+      ]
+    },
+    {
+      "id": "w105_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W105_N45",
+      "nameFr": "Itinéraires W105_N45",
+      "file": "W105_N45.rd5",
+      "bytes": 9339618,
+      "sha256": "8e013bdb61bda5e53211d6ff9ebe37b47f67db21bc131bdf4dd55c5da5e501dc",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W105_N45.rd5",
+      "provinces": [
+        "mb",
+        "sk",
+        "us-mt",
+        "us-nd",
+        "us-sd"
+      ]
+    },
+    {
+      "id": "w110_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W110_N30",
+      "nameFr": "Itinéraires W110_N30",
+      "file": "W110_N30.rd5",
+      "bytes": 11583191,
+      "sha256": "ba83b155a69199bc0f1b58e686e6f74f74ef6f88ff250708eb6c684d0933d953",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W110_N30.rd5",
+      "provinces": [
+        "us-az",
+        "us-nm",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w110_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W110_N35",
+      "nameFr": "Itinéraires W110_N35",
+      "file": "W110_N35.rd5",
+      "bytes": 20536790,
+      "sha256": "5fe135793afc5a716f681dac8a3582f1bfc58939359cc57b411921e3f53fdd37",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W110_N35.rd5",
+      "provinces": [
+        "us-az",
+        "us-co",
+        "us-nm",
+        "us-ut"
+      ]
+    },
+    {
+      "id": "w110_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W110_N40",
+      "nameFr": "Itinéraires W110_N40",
+      "file": "W110_N40.rd5",
+      "bytes": 13751423,
+      "sha256": "498a0d27b166bbe55871201c87a6c8ece3a07ad2d200ec2de7c975a8f2ccee68",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W110_N40.rd5",
+      "provinces": [
+        "us-co",
+        "us-mt",
+        "us-ut",
+        "us-wy"
+      ]
+    },
+    {
+      "id": "w110_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W110_N45",
+      "nameFr": "Itinéraires W110_N45",
+      "file": "W110_N45.rd5",
+      "bytes": 5227606,
+      "sha256": "cc0d9c97fce2cd1e15ca5a5c5c21736f8774cf8d9571fb9413ab347f94ec71f1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W110_N45.rd5",
+      "provinces": [
+        "sk",
+        "us-mt",
+        "us-wy"
+      ]
+    },
+    {
+      "id": "w115_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W115_N30",
+      "nameFr": "Itinéraires W115_N30",
+      "file": "W115_N30.rd5",
+      "bytes": 20881468,
+      "sha256": "669cf741acbe0d22442160357e0c2c88dfee36485badd70f290bcfae5390f8f4",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W115_N30.rd5",
+      "provinces": [
+        "us-az",
+        "us-ca"
+      ]
+    },
+    {
+      "id": "w115_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W115_N35",
+      "nameFr": "Itinéraires W115_N35",
+      "file": "W115_N35.rd5",
+      "bytes": 11675748,
+      "sha256": "d0dee89ed64eda93b2d67e44e02109971ef51103f5dbe6419dd11b3c6e3662ad",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W115_N35.rd5",
+      "provinces": [
+        "us-az",
+        "us-ca",
+        "us-nv",
+        "us-ut"
+      ]
+    },
+    {
+      "id": "w115_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W115_N40",
+      "nameFr": "Itinéraires W115_N40",
+      "file": "W115_N40.rd5",
+      "bytes": 17298534,
+      "sha256": "80a58d20f99f970a009d94b86bce4e4e5fb0bf14a16de3f9c9d0fe511d603986",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W115_N40.rd5",
+      "provinces": [
+        "us-id",
+        "us-mt",
+        "us-nv",
+        "us-ut",
+        "us-wy"
+      ]
+    },
+    {
+      "id": "w115_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W115_N45",
+      "nameFr": "Itinéraires W115_N45",
+      "file": "W115_N45.rd5",
+      "bytes": 10148255,
+      "sha256": "7e4a22b32ce0c9f4256f1d0a2bbf476d5f641dbec0a0ecf9855758e1ad5fdf76",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W115_N45.rd5",
+      "provinces": [
+        "ab",
+        "bc",
+        "us-id",
+        "us-mt",
+        "us-wy"
+      ]
+    },
+    {
+      "id": "w120_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W120_N30",
+      "nameFr": "Itinéraires W120_N30",
+      "file": "W120_N30.rd5",
+      "bytes": 32485781,
+      "sha256": "1f5e4fcf845151f71967faf2a97aa6974058fb9d9d28905e55b0ba3e0f9e9d84",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W120_N30.rd5",
+      "provinces": [
+        "us-ca"
+      ]
+    },
+    {
+      "id": "w120_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W120_N35",
+      "nameFr": "Itinéraires W120_N35",
+      "file": "W120_N35.rd5",
+      "bytes": 20278530,
+      "sha256": "346b956c80c67d375fb477df5518fb7ae29f15d8cab8f78be52539b27fcf1239",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W120_N35.rd5",
+      "provinces": [
+        "us-ca",
+        "us-nv"
+      ]
+    },
+    {
+      "id": "w120_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W120_N40",
+      "nameFr": "Itinéraires W120_N40",
+      "file": "W120_N40.rd5",
+      "bytes": 14468931,
+      "sha256": "a6ee5fc6c9185dc40f21f5fdb59b911fe8d13298c4207a3c39868312909c0a99",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W120_N40.rd5",
+      "provinces": [
+        "us-ca",
+        "us-id",
+        "us-nv",
+        "us-or"
+      ]
+    },
+    {
+      "id": "w120_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W120_N45",
+      "nameFr": "Itinéraires W120_N45",
+      "file": "W120_N45.rd5",
+      "bytes": 18989346,
+      "sha256": "7b254a133705edff3c100aa60e932edcb5a0b3162e841d1718f34a182cf3411c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W120_N45.rd5",
+      "provinces": [
+        "ab",
+        "bc",
+        "us-id",
+        "us-mt",
+        "us-or",
+        "us-wa"
+      ]
+    },
+    {
+      "id": "w125_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W125_N30",
+      "nameFr": "Itinéraires W125_N30",
+      "file": "W125_N30.rd5",
+      "bytes": 763399,
+      "sha256": "67a6a8f04a5fe63e8c0023785de322cc186c985e1f1e96cd72a7d7d82c67cdbc",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W125_N30.rd5",
+      "provinces": [
+        "us-ca"
+      ]
+    },
+    {
+      "id": "w125_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W125_N35",
+      "nameFr": "Itinéraires W125_N35",
+      "file": "W125_N35.rd5",
+      "bytes": 34877374,
+      "sha256": "a4e9320d568c74eed2f5fc3049d00b10cda6fb2001b457657c56fbeb469247b6",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W125_N35.rd5",
+      "provinces": [
+        "us-ca",
+        "us-nv"
+      ]
+    },
+    {
+      "id": "w125_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W125_N40",
+      "nameFr": "Itinéraires W125_N40",
+      "file": "W125_N40.rd5",
+      "bytes": 26639267,
+      "sha256": "43347feccbdf471ebe4f803d73136f9480573cfc8e6f23244575a7708d4d7dad",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W125_N40.rd5",
+      "provinces": [
+        "us-ca",
+        "us-nv",
+        "us-or"
+      ]
+    },
+    {
+      "id": "w125_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W125_N45",
+      "nameFr": "Itinéraires W125_N45",
+      "file": "W125_N45.rd5",
+      "bytes": 38183719,
+      "sha256": "08e55e79056eaa79cc735b0a6ff022796fa21afcd05d285890e34ede01ec7939",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W125_N45.rd5",
+      "provinces": [
+        "bc",
+        "us-or",
+        "us-wa"
+      ]
+    },
+    {
+      "id": "w130_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W130_N55",
+      "nameFr": "Itinéraires W130_N55",
+      "file": "W130_N55.rd5",
+      "bytes": 572469,
+      "sha256": "4883b29a26f767fcabeb77b66b18c89e5d88ffb2e642471cabc533e6882669db",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W130_N55.rd5",
+      "provinces": [
+        "bc",
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w135_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W135_N50",
+      "nameFr": "Itinéraires W135_N50",
+      "file": "W135_N50.rd5",
+      "bytes": 210771,
+      "sha256": "0683f2a6ce228a21f524b0d6bb2b93b2bb988bad04b27a9c372eca4e136852ab",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W135_N50.rd5",
+      "provinces": [
+        "bc",
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w135_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W135_N55",
+      "nameFr": "Itinéraires W135_N55",
+      "file": "W135_N55.rd5",
+      "bytes": 693646,
+      "sha256": "55a66991ca995446a120d512387260957a7dea2d62ba0c56a7f313ae898be5d8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W135_N55.rd5",
+      "provinces": [
+        "bc",
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w140_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W140_N55",
+      "nameFr": "Itinéraires W140_N55",
+      "file": "W140_N55.rd5",
+      "bytes": 165718,
+      "sha256": "78e7ff4542b54de93a8557d3b8ca18ed45b5791f1bc007ee1b7d13530bfbab8b",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W140_N55.rd5",
+      "provinces": [
+        "bc",
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w140_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W140_N60",
+      "nameFr": "Itinéraires W140_N60",
+      "file": "W140_N60.rd5",
+      "bytes": 522729,
+      "sha256": "1c8196a1eb546264ab96d074c49bc8e8879afdcfaf0c41c8bb8bdcd0e4d2b0c3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W140_N60.rd5",
+      "provinces": [
+        "nt",
+        "us-ak",
+        "yt"
+      ]
+    },
+    {
+      "id": "w145_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W145_N55",
+      "nameFr": "Itinéraires W145_N55",
+      "file": "W145_N55.rd5",
+      "bytes": 31668,
+      "sha256": "171949b9a2a3ce7c3cbbe752579c49644497de7b530dec7cbb9c844fb246f71a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W145_N55.rd5",
+      "provinces": [
+        "bc",
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w145_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W145_N60",
+      "nameFr": "Itinéraires W145_N60",
+      "file": "W145_N60.rd5",
+      "bytes": 252293,
+      "sha256": "52a563e51b8bbcfe58b52390be20ed908381a2d1958e2978f3db488440d11682",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W145_N60.rd5",
+      "provinces": [
+        "us-ak",
+        "yt"
+      ]
+    },
+    {
+      "id": "w145_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W145_N65",
+      "nameFr": "Itinéraires W145_N65",
+      "file": "W145_N65.rd5",
+      "bytes": 110638,
+      "sha256": "28d047935f3e66ee5ef0c54a80b70ee7f314ef07f2ec42f42f897a97fbc266b5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W145_N65.rd5",
+      "provinces": [
+        "us-ak",
+        "yt"
+      ]
+    },
+    {
+      "id": "w145_n70",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W145_N70",
+      "nameFr": "Itinéraires W145_N70",
+      "file": "W145_N70.rd5",
+      "bytes": 6360,
+      "sha256": "61c1ae2579787d6ac7ddd4bc3cb429ffd750152764a03439ee816c12d8e7242c",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W145_N70.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w150_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W150_N55",
+      "nameFr": "Itinéraires W150_N55",
+      "file": "W150_N55.rd5",
+      "bytes": 14082,
+      "sha256": "f3a1f6edb7c395ac1963de067e3e1f0df64da76ac43b0fe268668a273f77ec49",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W150_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w150_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W150_N60",
+      "nameFr": "Itinéraires W150_N60",
+      "file": "W150_N60.rd5",
+      "bytes": 1781406,
+      "sha256": "f0af610c59c2a449a668d75e9213ad94df0116a75db1db319d617589221298fa",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W150_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w150_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W150_N65",
+      "nameFr": "Itinéraires W150_N65",
+      "file": "W150_N65.rd5",
+      "bytes": 244491,
+      "sha256": "7090e82634c2469def6484307ff3b7c1ffa3355b99bf168a8e780d1ed8d0bf29",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W150_N65.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w150_n70",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W150_N70",
+      "nameFr": "Itinéraires W150_N70",
+      "file": "W150_N70.rd5",
+      "bytes": 52297,
+      "sha256": "b32af8cf19e3ff4def3ff8acb130b1557a4896eea6e49c697e1d8d2c7c232548",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W150_N70.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w155_n15",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W155_N15",
+      "nameFr": "Itinéraires W155_N15",
+      "file": "W155_N15.rd5",
+      "bytes": 42241,
+      "sha256": "e6463c9aa2439075bb1fcff4e92c6cc8e842f6c36c1d3e08b1a47ec5c7011ffe",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W155_N15.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w155_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W155_N55",
+      "nameFr": "Itinéraires W155_N55",
+      "file": "W155_N55.rd5",
+      "bytes": 245923,
+      "sha256": "6b728cb6fed2f77e7c324a820050000b3bd40fe799c4aa7fa21270ce36b9ea37",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W155_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w155_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W155_N60",
+      "nameFr": "Itinéraires W155_N60",
+      "file": "W155_N60.rd5",
+      "bytes": 303727,
+      "sha256": "8897685b362722060d4d42f272feb837a60d87fc0aa1e62d4c10bfb78478eb13",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W155_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w155_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W155_N65",
+      "nameFr": "Itinéraires W155_N65",
+      "file": "W155_N65.rd5",
+      "bytes": 167255,
+      "sha256": "c0bed266c95d58518ed7e7a890caf3dbc59e65316f4eadde2fa952288bbef5c5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W155_N65.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w155_n70",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W155_N70",
+      "nameFr": "Itinéraires W155_N70",
+      "file": "W155_N70.rd5",
+      "bytes": 35136,
+      "sha256": "1af896d008ab070e808b1607bb116e31046bbdecfb6c54c3413830861d49ea8d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W155_N70.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w160_n15",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N15",
+      "nameFr": "Itinéraires W160_N15",
+      "file": "W160_N15.rd5",
+      "bytes": 480165,
+      "sha256": "0f1f12ae0d933abf7ff7853e8a47fd74815d83f8cfabedcaf290995f35111c06",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N15.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w160_n20",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N20",
+      "nameFr": "Itinéraires W160_N20",
+      "file": "W160_N20.rd5",
+      "bytes": 1633376,
+      "sha256": "34727dc44332946c2733175f42a5f586ed83110c264ec1f1898d26bd65455112",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N20.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w160_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N55",
+      "nameFr": "Itinéraires W160_N55",
+      "file": "W160_N55.rd5",
+      "bytes": 165179,
+      "sha256": "b5daafbd54dc2226b6f758586224fd5743c82987aac7682afbf181f1b62a74a2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w160_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N60",
+      "nameFr": "Itinéraires W160_N60",
+      "file": "W160_N60.rd5",
+      "bytes": 145295,
+      "sha256": "420123fe11318cc80e7fef6ecc671ae40c3adbf545a8741b12e76a07e132df97",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w160_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N65",
+      "nameFr": "Itinéraires W160_N65",
+      "file": "W160_N65.rd5",
+      "bytes": 69770,
+      "sha256": "658899f458f8e893708acd4c75c657416b823ff97e5b00ffbddb1437978a8269",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N65.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w160_n70",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W160_N70",
+      "nameFr": "Itinéraires W160_N70",
+      "file": "W160_N70.rd5",
+      "bytes": 57288,
+      "sha256": "b17b0aa8d392666605ba0dd819cc64d596a2432ec2f4a68227e0495012067771",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W160_N70.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w165_n20",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N20",
+      "nameFr": "Itinéraires W165_N20",
+      "file": "W165_N20.rd5",
+      "bytes": 19788,
+      "sha256": "3996e59c79251573e7711010526d49a5e4b8ad1b2e0c7a6734f582501f9ee27b",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N20.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w165_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N50",
+      "nameFr": "Itinéraires W165_N50",
+      "file": "W165_N50.rd5",
+      "bytes": 29758,
+      "sha256": "9a7df1c3209a248a1af9141f0c885a7380615c9841c771c5a062e9f6609608df",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N50.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w165_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N55",
+      "nameFr": "Itinéraires W165_N55",
+      "file": "W165_N55.rd5",
+      "bytes": 151688,
+      "sha256": "ad4eadf9fb973cfbb394ed5b38aab534ab566a36d4340026eb3af597496032bd",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w165_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N60",
+      "nameFr": "Itinéraires W165_N60",
+      "file": "W165_N60.rd5",
+      "bytes": 155459,
+      "sha256": "bae568827bbaebcf1bb510f2706bf0041f04ebb25f5b3fd08c2804b2fabf259d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w165_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N65",
+      "nameFr": "Itinéraires W165_N65",
+      "file": "W165_N65.rd5",
+      "bytes": 107241,
+      "sha256": "3135918a7276e348dccfd555a6f50b10454800dfe359615cbc4ef3cc57d9e972",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N65.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w165_n70",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W165_N70",
+      "nameFr": "Itinéraires W165_N70",
+      "file": "W165_N70.rd5",
+      "bytes": 10506,
+      "sha256": "0fc36f9c9f3e25f2269cceb315b308f933158d264becb192f89f7ac9739263d0",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W165_N70.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w170_n20",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W170_N20",
+      "nameFr": "Itinéraires W170_N20",
+      "file": "W170_N20.rd5",
+      "bytes": 4449,
+      "sha256": "4076c7eb1ab6f19776c7d4625ef24810400ef9ea377f07595bd23f3c11922954",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W170_N20.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w170_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W170_N50",
+      "nameFr": "Itinéraires W170_N50",
+      "file": "W170_N50.rd5",
+      "bytes": 59877,
+      "sha256": "b6ca9c2f8394c53518208a66ba1d7da351b9b3c0f874c3173f36b9b4077fbe1a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W170_N50.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w170_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W170_N55",
+      "nameFr": "Itinéraires W170_N55",
+      "file": "W170_N55.rd5",
+      "bytes": 11374,
+      "sha256": "9298ca0e92b796a67b65b85984dd056b60fef1b88267f8a0f9ea067d0916c988",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W170_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w170_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W170_N60",
+      "nameFr": "Itinéraires W170_N60",
+      "file": "W170_N60.rd5",
+      "bytes": 91613,
+      "sha256": "901ae600d87f1d5e74a6f8f95c46fc00ff1240f62822b74885de7f19c1671bd3",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W170_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w170_n65",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W170_N65",
+      "nameFr": "Itinéraires W170_N65",
+      "file": "W170_N65.rd5",
+      "bytes": 68144,
+      "sha256": "72bed269cb183121a10d3ac8e709a90eab6e0d53bb1739029426defc8acb3664",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W170_N65.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w175_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W175_N50",
+      "nameFr": "Itinéraires W175_N50",
+      "file": "W175_N50.rd5",
+      "bytes": 9944,
+      "sha256": "05b675be7032ad1b122f7dfc29f84388f926ddb3c6665b59883a0d1ce7148ca9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W175_N50.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w175_n55",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W175_N55",
+      "nameFr": "Itinéraires W175_N55",
+      "file": "W175_N55.rd5",
+      "bytes": 13769,
+      "sha256": "2ef4cf2f7b02fc5ee739708db0fbec805c1d3f1152081b60b87eb6a011062d19",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W175_N55.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w175_n60",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W175_N60",
+      "nameFr": "Itinéraires W175_N60",
+      "file": "W175_N60.rd5",
+      "bytes": 63629,
+      "sha256": "cb821cfa217f5545c7aba1387bd751c028589f6f4a5f362a130330d17995231a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W175_N60.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w180_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W180_N25",
+      "nameFr": "Itinéraires W180_N25",
+      "file": "W180_N25.rd5",
+      "bytes": 5465,
+      "sha256": "890d34542034b4150425411464b93fc040788226a60711ea0abd7a7a94e49c02",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W180_N25.rd5",
+      "provinces": [
+        "us-hi"
+      ]
+    },
+    {
+      "id": "w180_n50",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W180_N50",
+      "nameFr": "Itinéraires W180_N50",
+      "file": "W180_N50.rd5",
+      "bytes": 27619,
+      "sha256": "624156f9c93a9f725951b0e41cee0b53c1f1515233cb5602f4c29fa721fce225",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W180_N50.rd5",
+      "provinces": [
+        "us-ak"
+      ]
+    },
+    {
+      "id": "w70_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W70_N40",
+      "nameFr": "Itinéraires W70_N40",
+      "file": "W70_N40.rd5",
+      "bytes": 3349369,
+      "sha256": "f3c6965e968186c7912edcab0ad5eae7f7ef2f01339fc3865db1e0d42c92cae8",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W70_N40.rd5",
+      "provinces": [
+        "nb",
+        "ns",
+        "us-ma",
+        "us-me"
+      ]
+    },
+    {
+      "id": "w70_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W70_N45",
+      "nameFr": "Itinéraires W70_N45",
+      "file": "W70_N45.rd5",
+      "bytes": 7202019,
+      "sha256": "3d44ab1ddb398653a085d838fee76ee63902af066de1ea52428105bbb598bace",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W70_N45.rd5",
+      "provinces": [
+        "nb",
+        "nl",
+        "ns",
+        "qc",
+        "us-me"
+      ]
+    },
+    {
+      "id": "w75_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W75_N35",
+      "nameFr": "Itinéraires W75_N35",
+      "file": "W75_N35.rd5",
+      "bytes": 2305516,
+      "sha256": "48b569388bd76c567a1425b8e143b970030d2a776b97ce4f2274cb6dd0bdff33",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W75_N35.rd5",
+      "provinces": [
+        "us-de",
+        "us-md",
+        "us-nj"
+      ]
+    },
+    {
+      "id": "w75_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W75_N40",
+      "nameFr": "Itinéraires W75_N40",
+      "file": "W75_N40.rd5",
+      "bytes": 71095150,
+      "sha256": "6f621ae2b566c1460634b688a152f627ad84e49229d78b4da8cdb655e0a71994",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W75_N40.rd5",
+      "provinces": [
+        "on",
+        "us-ct",
+        "us-ma",
+        "us-me",
+        "us-nh",
+        "us-nj",
+        "us-ny",
+        "us-pa",
+        "us-ri",
+        "us-vt"
+      ]
+    },
+    {
+      "id": "w75_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W75_N45",
+      "nameFr": "Itinéraires W75_N45",
+      "file": "W75_N45.rd5",
+      "bytes": 15703594,
+      "sha256": "fc4dd5540b4db9ab4a114e13636670cdb1727a47f848cd2adcec0423d9be6588",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W75_N45.rd5",
+      "provinces": [
+        "on",
+        "qc",
+        "us-me",
+        "us-nh",
+        "us-ny",
+        "us-vt"
+      ]
+    },
+    {
+      "id": "w80_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W80_N25",
+      "nameFr": "Itinéraires W80_N25",
+      "file": "W80_N25.rd5",
+      "bytes": 13087,
+      "sha256": "4b3325785a2c6c1f2fec63eb744ef966d5290f67a6cadef81122e24e1df00010",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W80_N25.rd5",
+      "provinces": [
+        "us-fl"
+      ]
+    },
+    {
+      "id": "w80_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W80_N30",
+      "nameFr": "Itinéraires W80_N30",
+      "file": "W80_N30.rd5",
+      "bytes": 6295832,
+      "sha256": "18b33c22b2ae537f7b7578a3c5a9f71163085b714e8dbe0563adbca40fa3a36d",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W80_N30.rd5",
+      "provinces": [
+        "us-nc",
+        "us-sc"
+      ]
+    },
+    {
+      "id": "w80_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W80_N35",
+      "nameFr": "Itinéraires W80_N35",
+      "file": "W80_N35.rd5",
+      "bytes": 78839548,
+      "sha256": "7f579338fa191d64e62e4830f61d6824b223a0f591c8c45cb7e1881b259c17ec",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W80_N35.rd5",
+      "provinces": [
+        "us-dc",
+        "us-de",
+        "us-md",
+        "us-nc",
+        "us-nj",
+        "us-pa",
+        "us-va",
+        "us-wv"
+      ]
+    },
+    {
+      "id": "w80_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W80_N40",
+      "nameFr": "Itinéraires W80_N40",
+      "file": "W80_N40.rd5",
+      "bytes": 48312078,
+      "sha256": "2c5401c9a31c366251e9d0687dab1212faf11cf863afe78b9d7efe12ea484def",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W80_N40.rd5",
+      "provinces": [
+        "on",
+        "us-nj",
+        "us-ny",
+        "us-pa"
+      ]
+    },
+    {
+      "id": "w85_n20",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N20",
+      "nameFr": "Itinéraires W85_N20",
+      "file": "W85_N20.rd5",
+      "bytes": 127200,
+      "sha256": "f76ef0fe1a924fcf3a2143ba1a8156c9c2437a61b8b810a53c5249fc6d469828",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N20.rd5",
+      "provinces": [
+        "us-fl"
+      ]
+    },
+    {
+      "id": "w85_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N25",
+      "nameFr": "Itinéraires W85_N25",
+      "file": "W85_N25.rd5",
+      "bytes": 32905759,
+      "sha256": "fc3bebbdc7095b8eda66c3f2f67acec09bb01a4df597a01376597a34856c593a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N25.rd5",
+      "provinces": [
+        "us-fl"
+      ]
+    },
+    {
+      "id": "w85_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N30",
+      "nameFr": "Itinéraires W85_N30",
+      "file": "W85_N30.rd5",
+      "bytes": 49547594,
+      "sha256": "9db1088987f411c3190c5a421b387d6eebe0835cf7590539e07b798c6d73d16a",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N30.rd5",
+      "provinces": [
+        "us-al",
+        "us-fl",
+        "us-ga",
+        "us-nc",
+        "us-sc",
+        "us-tn"
+      ]
+    },
+    {
+      "id": "w85_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N35",
+      "nameFr": "Itinéraires W85_N35",
+      "file": "W85_N35.rd5",
+      "bytes": 71551162,
+      "sha256": "a7984915b9cc43a4cec338f560038ec862db2477d514a73964806facf2914b68",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N35.rd5",
+      "provinces": [
+        "us-in",
+        "us-ky",
+        "us-nc",
+        "us-oh",
+        "us-pa",
+        "us-sc",
+        "us-tn",
+        "us-va",
+        "us-wv"
+      ]
+    },
+    {
+      "id": "w85_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N40",
+      "nameFr": "Itinéraires W85_N40",
+      "file": "W85_N40.rd5",
+      "bytes": 46294234,
+      "sha256": "a8d1e7234702e62af9e80298f5730251d2693cbcee51882fc8099956220da3c2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N40.rd5",
+      "provinces": [
+        "on",
+        "us-in",
+        "us-mi",
+        "us-oh",
+        "us-pa",
+        "us-wv"
+      ]
+    },
+    {
+      "id": "w85_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W85_N45",
+      "nameFr": "Itinéraires W85_N45",
+      "file": "W85_N45.rd5",
+      "bytes": 5330426,
+      "sha256": "2d85d534c8a667d6b8343cb8b4d32a780e97f89b92e2484197e33f80a58fa8b5",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W85_N45.rd5",
+      "provinces": [
+        "on",
+        "us-mi"
+      ]
+    },
+    {
+      "id": "w90_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W90_N25",
+      "nameFr": "Itinéraires W90_N25",
+      "file": "W90_N25.rd5",
+      "bytes": 249059,
+      "sha256": "932802487f8179647da5990073187332ff722c2d9d3a77c38ff428ecd35117bc",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W90_N25.rd5",
+      "provinces": [
+        "us-fl",
+        "us-la"
+      ]
+    },
+    {
+      "id": "w90_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W90_N30",
+      "nameFr": "Itinéraires W90_N30",
+      "file": "W90_N30.rd5",
+      "bytes": 35453137,
+      "sha256": "572a863fce104bdf0b549cf5ffea2ca426f46ffbf6207cc583247b2d96a2abd9",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W90_N30.rd5",
+      "provinces": [
+        "us-al",
+        "us-fl",
+        "us-ga",
+        "us-la",
+        "us-ms",
+        "us-tn"
+      ]
+    },
+    {
+      "id": "w90_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W90_N35",
+      "nameFr": "Itinéraires W90_N35",
+      "file": "W90_N35.rd5",
+      "bytes": 43699331,
+      "sha256": "16c0a756b27076adba4691517c5ae8030e4bf182ac5bf922c659e9c3ceb068b0",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W90_N35.rd5",
+      "provinces": [
+        "us-al",
+        "us-ar",
+        "us-il",
+        "us-in",
+        "us-ky",
+        "us-mo",
+        "us-tn"
+      ]
+    },
+    {
+      "id": "w90_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W90_N40",
+      "nameFr": "Itinéraires W90_N40",
+      "file": "W90_N40.rd5",
+      "bytes": 47680119,
+      "sha256": "a42a39fd83cf360e0c3adbf88a46eefe43e3b2c5cd264d7a5e8a21162c25e342",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W90_N40.rd5",
+      "provinces": [
+        "us-il",
+        "us-in",
+        "us-mi",
+        "us-wi"
+      ]
+    },
+    {
+      "id": "w90_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W90_N45",
+      "nameFr": "Itinéraires W90_N45",
+      "file": "W90_N45.rd5",
+      "bytes": 6896404,
+      "sha256": "02e6a6ab2c59121b7a414ec5b950860b7934f16a1a58392db1bdfcc729389e11",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W90_N45.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "us-mi",
+        "us-mn",
+        "us-wi"
+      ]
+    },
+    {
+      "id": "w95_n25",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W95_N25",
+      "nameFr": "Itinéraires W95_N25",
+      "file": "W95_N25.rd5",
+      "bytes": 2048973,
+      "sha256": "912a9b09871e04f57d4326811a5baee469f47c30fd0eee404008d720693cc93f",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W95_N25.rd5",
+      "provinces": [
+        "us-la",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w95_n30",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W95_N30",
+      "nameFr": "Itinéraires W95_N30",
+      "file": "W95_N30.rd5",
+      "bytes": 25045835,
+      "sha256": "9db29f3f4ddc5d074296d7948db1940b169f9eddad73084c7835c0f3fc1c38ba",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W95_N30.rd5",
+      "provinces": [
+        "us-ar",
+        "us-la",
+        "us-ms",
+        "us-ok",
+        "us-tx"
+      ]
+    },
+    {
+      "id": "w95_n35",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W95_N35",
+      "nameFr": "Itinéraires W95_N35",
+      "file": "W95_N35.rd5",
+      "bytes": 39229321,
+      "sha256": "8832b7f14d72f633f2d43e04bd2c8de95da401c7e714a68f4b3d6639e80c6800",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W95_N35.rd5",
+      "provinces": [
+        "us-ar",
+        "us-il",
+        "us-ks",
+        "us-mo",
+        "us-ok",
+        "us-tn"
+      ]
+    },
+    {
+      "id": "w95_n40",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W95_N40",
+      "nameFr": "Itinéraires W95_N40",
+      "file": "W95_N40.rd5",
+      "bytes": 24527890,
+      "sha256": "c009976248ab0cbc56f6d1ad45847b6f1d7971ca34e76194227f620cc9d99fb1",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W95_N40.rd5",
+      "provinces": [
+        "us-ia",
+        "us-il",
+        "us-mn",
+        "us-mo",
+        "us-wi"
+      ]
+    },
+    {
+      "id": "w95_n45",
+      "kind": "route",
+      "country": "US",
+      "name": "Routing W95_N45",
+      "nameFr": "Itinéraires W95_N45",
+      "file": "W95_N45.rd5",
+      "bytes": 12251401,
+      "sha256": "37b16bfeae58410cae6d7264a7686e297272968962b1520c9caf53419f5a10e2",
+      "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-coverage-20261212-v1/W95_N45.rd5",
+      "provinces": [
+        "mb",
+        "on",
+        "us-mi",
+        "us-mn",
+        "us-wi"
+      ]
+    }
+  ],
+  "country": "US",
+  "coverageCountries": [
+    "CA",
+    "US"
+  ],
+  "source": "OpenStreetMap North America; complete border tiles; ODbL 1.0"
+}
