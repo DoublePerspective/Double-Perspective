@@ -40,6 +40,7 @@ export const GONE_HTML = `<!doctype html>
 <body><main><p class="brand">Gravel &amp; Pavement Scout</p>
 <h1>This link has expired.</h1><p class="muted">The rider ended sharing, or the ride finished more than 12 hours ago.</p>
 <h1 lang="fr">Ce lien a expiré.</h1><p class="muted" lang="fr">Le motard a arrêté le partage, ou la sortie s’est terminée il y a plus de 12 heures.</p>
+<h1 lang="es">Este enlace ha caducado.</h1><p class="muted" lang="es">El motorista dejó de compartir su ubicación o el recorrido terminó hace más de 12 horas.</p>
 </main></body></html>`;
 
 export const PAGE_CSS = `
@@ -71,8 +72,24 @@ export const PAGE_JS = `
 "use strict";
 const token = location.pathname.split("/").pop();
 const fr = (navigator.language || "en").toLowerCase().startsWith("fr");
-document.documentElement.lang = fr ? "fr" : "en";
-const T = fr ? {
+const es = (navigator.language || "en").toLowerCase().startsWith("es");
+document.documentElement.lang = es ? "es" : fr ? "fr" : "en";
+const T = es ? {
+  title: (n) => "Recorrido de " + n, idle: "No hay ningún recorrido en curso", riding: "En marcha", paused: "En una pausa", ended: "Llegó a casa · recorrido terminado",
+  no_news: "Sin noticias desde hace un rato", alarm: "Sin noticias — alerta", no_answer: "No respondió a «¿Todo bien?»", help: "Pidió ayuda",
+  since: "Últimas noticias", next: "Próximo aviso de seguimiento previsto hacia las", back: "Regreso previsto hacia las", until: "hasta aproximadamente las",
+  noSignal: "Probablemente no tiene cobertura móvil.", call: "Intenta llamarle. Si te preocupa su seguridad, llama al 911 e indica la última ubicación.",
+  last: "Última ubicación", battery: "Batería", events: "Paradas y eventos", none: "Todavía no hay eventos.",
+  plan: "Línea azul discontinua: ruta prevista.",
+  kinds: { start:"Salida", stop:"Parada", fuel:"Repostaje", restaurant:"Comida", camp:"Acampada nocturna", pause:"Pausa", ok:"Todo bien", end:"Llegada", no_answer:"Sin respuesta a «¿Todo bien?»", help:"Petición de ayuda", battery:"Batería baja" },
+  alertsOn: "Recibir alertas en este dispositivo", alertsDone: "Alertas activadas en este dispositivo", alertsOff: "Desactivar alertas",
+  iosNote: "En iPhone: toca Compartir y luego «Añadir a pantalla de inicio», abre la página desde el icono y activa las alertas.",
+  noPush: "Este navegador no admite alertas. La página se actualiza automáticamente.",
+  openApp: "Seguir en la aplicación", appNote: "Con la aplicación Gravel & Pavement Scout, las alertas suenan como una alarma.",
+  blocked: "Las notificaciones están bloqueadas para este sitio. Permítelas en los ajustes del navegador y vuelve a intentarlo.",
+  footer: "Enlace privado compartido por el motorista. Las ubicaciones se eliminan 7 días después del recorrido. Los avisos de seguimiento requieren cobertura móvil; no es un servicio de emergencia.",
+  ago: (m) => m < 1 ? "ahora mismo" : m < 60 ? "hace " + m + " min" : "hace " + Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0"),
+} : fr ? {
   title: (n) => "Sortie de " + n, idle: "Aucune sortie en cours", riding: "En route", paused: "En pause", ended: "Rentré · sortie terminée",
   no_news: "Pas de nouvelles depuis un moment", alarm: "Pas de nouvelles — alerte", no_answer: "N’a pas répondu à « Tout va bien? »", help: "A demandé de l’aide",
   since: "Dernière nouvelle", next: "Prochaine nouvelle attendue vers", back: "Retour prévu vers", until: "jusqu’à environ",
@@ -104,8 +121,8 @@ const T = fr ? {
   ago: (m) => m < 1 ? "just now" : m < 60 ? m + " min ago" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0") + " ago",
 };
 const $ = (id) => document.getElementById(id);
-const time = (t) => new Date(t).toLocaleTimeString(fr ? "fr-CA" : "en-CA", { hour: "numeric", minute: "2-digit" });
-const day = (t) => new Date(t).toLocaleDateString(fr ? "fr-CA" : "en-CA", { weekday: "short", month: "short", day: "numeric" });
+const time = (t) => new Date(t).toLocaleTimeString(es ? "es-US" : fr ? "fr-CA" : "en-CA", { hour: "numeric", minute: "2-digit" });
+const day = (t) => new Date(t).toLocaleDateString(es ? "es-US" : fr ? "fr-CA" : "en-CA", { weekday: "short", month: "short", day: "numeric" });
 
 async function load() {
   const res = await fetch("/api/f/" + token, { cache: "no-store" });
@@ -308,7 +325,12 @@ export const SW_JS = `
 "use strict";
 const token = new URL(self.location).searchParams.get("t");
 const fr = (self.navigator.language || "en").toLowerCase().startsWith("fr");
-const TEXT = fr ? {
+const es = (self.navigator.language || "en").toLowerCase().startsWith("es");
+const TEXT = es ? {
+  riding: (n) => n + " está en marcha", paused: (n) => n + " está en una pausa", ended: (n) => n + " llegó a casa",
+  no_news: (n) => "Sin noticias de " + n, alarm: (n) => "Alerta: sin noticias de " + n,
+  no_answer: (n) => n + " no respondió a «¿Todo bien?»", help: (n) => n + " pide ayuda", body: "Toca para ver la última ubicación.",
+} : fr ? {
   riding: (n) => n + " est en route", paused: (n) => n + " est en pause", ended: (n) => n + " est rentré",
   no_news: (n) => "Pas de nouvelles de " + n, alarm: (n) => "Alerte : pas de nouvelles de " + n,
   no_answer: (n) => n + " n’a pas répondu à « Tout va bien? »", help: (n) => n + " demande de l’aide", body: "Touchez pour voir la dernière position.",
@@ -337,3 +359,4 @@ self.addEventListener("notificationclick", (event) => {
   }));
 });
 `;
+
