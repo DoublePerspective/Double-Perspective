@@ -3,8 +3,8 @@
 for Gravel & Pavement Scout (© OpenStreetMap contributors, ODbL 1.0).
 
 Output columns (tab separated): lat, lon (5 decimals), kind letter, name, opening_hours.
-Kinds: r restaurant, c cafe, f fast food, p pub/bar, g grocery (supermarket), v convenience store (dépanneur),
-m motorcycle shop or repair. Unnamed places are left out: they can't be searched for or recognised on the road.
+Kinds (letters match the app's place list; c, g, m, h and k are taken by places to sleep): r restaurant, e cafe,
+f fast food, p pub/bar, s grocery (supermarket), v convenience store (dépanneur), b motorcycle shop or repair. Unnamed places are left out: they can't be searched for or recognised on the road.
 Places drawn as areas are reduced to the centre of their outline.
 """
 import gzip
@@ -12,8 +12,8 @@ import sys
 
 import osmium
 
-AMENITY = {"restaurant": "r", "cafe": "c", "fast_food": "f", "pub": "p", "bar": "p"}
-SHOP = {"supermarket": "g", "convenience": "v", "motorcycle": "m", "motorcycle_repair": "m"}
+AMENITY = {"restaurant": "r", "cafe": "e", "fast_food": "f", "pub": "p", "bar": "p"}
+SHOP = {"supermarket": "s", "convenience": "v", "motorcycle": "b", "motorcycle_repair": "b"}
 
 
 def clean(value):
@@ -30,7 +30,7 @@ class Places(osmium.SimpleHandler):
             return
         kind = AMENITY.get(tags.get("amenity", "")) or SHOP.get(tags.get("shop", ""))
         if not kind and tags.get("craft") == "motorcycle_repair":
-            kind = "m"
+            kind = "b"
         if not kind:
             return
         name = clean(tags.get("name") or tags.get("brand"))
