@@ -1,0 +1,37 @@
+name: food-shops-pack
+# Restaurants, cafés, pubs, groceries, dépanneurs and motorcycle shops across Canada, with opening hours,
+# for Gravel & Pavement Scout, from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0).
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+      - name: Download Canada extract
+        run: |
+          curl -sfL --retry 6 --retry-all-errors --retry-delay 20 -o canada.osm.pbf https://download.geofabrik.de/north-america/canada-latest.osm.pbf
+          ls -la canada.osm.pbf
+      - name: Places
+        run: |
+          osmium tags-filter -o places.osm.pbf canada.osm.pbf \
+            nw/amenity=restaurant,cafe,fast_food,pub,bar nw/shop=supermarket,convenience,motorcycle,motorcycle_repair nw/craft=motorcycle_repair
+          rm canada.osm.pbf
+          python3 tools/places/extract_food_shops.py places.osm.pbf canada-food.tsv.gz
+          zcat canada-food.tsv.gz | head -5
+          ls -la canada-food.tsv.gz
+      - name: Release
+        run: |
+          TAG="food-shops-$(date +%Y%m%d)-${{ github.run_number }}"
+          gh release create "$TAG" --prerelease --title "Food and shops $(date +%Y-%m-%d)" \
+            --notes "Restaurants, cafés, pubs, groceries, convenience stores and motorcycle shops with opening hours, from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)." \
+            canada-food.tsv.gz
