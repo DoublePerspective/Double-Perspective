@@ -2,8 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://doubleperspective.com/</loc></url>
 <url><loc>https://doubleperspective.com/fr/</loc></url>
-<url><loc>https://doubleperspective.com/lirecho.html</loc></url>
-<url><loc>https://doubleperspective.com/fr/lirecho.html</loc></url>
+<url><loc>https://doubleperspective.com/lirecho</loc></url>
+<url><loc>https://doubleperspective.com/fr/lirecho</loc></url>
 <url><loc>https://doubleperspective.com/support.html</loc></url>
 <url><loc>https://doubleperspective.com/fr/support.html</loc></url>
 <url><loc>https://doubleperspective.com/privacy.html</loc></url>
@@ -12,10 +12,10 @@
 <url><loc>https://doubleperspective.com/fr/zenith-zero.html</loc></url>
 <url><loc>https://doubleperspective.com/umbral-purge.html</loc></url>
 <url><loc>https://doubleperspective.com/fr/umbral-purge.html</loc></url>
-<url><loc>https://doubleperspective.com/lirecho-epub-read-aloud.html</loc></url>
-<url><loc>https://doubleperspective.com/fr/lirecho-epub-read-aloud.html</loc></url>
-<url><loc>https://doubleperspective.com/lirecho-calibre.html</loc></url>
-<url><loc>https://doubleperspective.com/fr/lirecho-calibre.html</loc></url>
-<url><loc>https://doubleperspective.com/lirecho-librivox.html</loc></url>
-<url><loc>https://doubleperspective.com/fr/lirecho-librivox.html</loc></url>
+<url><loc>https://doubleperspective.com/lirecho-epub-read-aloud</loc></url>
+<url><loc>https://doubleperspective.com/fr/lirecho-epub-read-aloud</loc></url>
+<url><loc>https://doubleperspective.com/lirecho-calibre</loc></url>
+<url><loc>https://doubleperspective.com/fr/lirecho-calibre</loc></url>
+<url><loc>https://doubleperspective.com/lirecho-librivox</loc></url>
+<url><loc>https://doubleperspective.com/fr/lirecho-librivox</loc></url>
 </urlset>

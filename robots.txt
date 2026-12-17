@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://doubleperspective.com/sitemap.xml
+Sitemap: https://doubleperspective.com/video-sitemap.xml
