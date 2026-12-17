@@ -24,7 +24,7 @@ jobs:
       - name: Places
         run: |
           osmium tags-filter -o places.osm.pbf canada.osm.pbf \
-            nw/amenity=restaurant,cafe,fast_food,pub,bar nw/shop=supermarket,convenience,motorcycle,motorcycle_repair nw/craft=motorcycle_repair
+            nw/amenity=restaurant,cafe,fast_food,pub,bar,pharmacy nw/shop nw/craft=motorcycle_repair
           rm canada.osm.pbf
           python3 tools/places/extract_food_shops.py places.osm.pbf canada-food.tsv.gz
           zcat canada-food.tsv.gz | head -5

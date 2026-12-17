@@ -4,7 +4,8 @@ for Gravel & Pavement Scout (© OpenStreetMap contributors, ODbL 1.0).
 
 Output columns (tab separated): lat, lon (5 decimals), kind letter, name, opening_hours.
 Kinds (letters match the app's place list; c, g, m, h and k are taken by places to sleep): r restaurant, e cafe,
-f fast food, p pub/bar, s grocery (supermarket), v convenience store (dépanneur), b motorcycle shop or repair. Unnamed places are left out: they can't be searched for or recognised on the road.
+f fast food, p pub/bar, s grocery (supermarket), v convenience store (dépanneur), b motorcycle shop or repair,
+o any other named store or pharmacy. Unnamed places are left out: they can't be searched for or recognised on the road.
 Places drawn as areas are reduced to the centre of their outline.
 """
 import gzip
@@ -29,6 +30,8 @@ class Places(osmium.SimpleHandler):
         if tags.get("disused") or tags.get("abandoned"):
             return
         kind = AMENITY.get(tags.get("amenity", "")) or SHOP.get(tags.get("shop", ""))
+        if not kind and tags.get("shop") not in (None, "", "no", "vacant", "yes") or tags.get("amenity") == "pharmacy":
+            kind = "o"  # any other named store: hardware (Rona, Home Hardware), pharmacy, outdoor, auto parts…
         if not kind and tags.get("craft") == "motorcycle_repair":
             kind = "b"
         if not kind:
