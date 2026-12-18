@@ -1,0 +1,126 @@
+name: us-places
+# Places to sleep, eat and shop (with opening hours) and gas stations for every U.S. state, for Gravel & Pavement
+# Scout, from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). Catalog: doubleperspective.com/gps/places.json
+on:
+  schedule:
+    - cron: '23 8 6 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { state: alabama, code: al }
+          - { state: alaska, code: ak }
+          - { state: arizona, code: az }
+          - { state: arkansas, code: ar }
+          - { state: california, code: ca }
+          - { state: colorado, code: co }
+          - { state: connecticut, code: ct }
+          - { state: delaware, code: de }
+          - { state: district-of-columbia, code: dc }
+          - { state: florida, code: fl }
+          - { state: georgia, code: ga }
+          - { state: hawaii, code: hi }
+          - { state: idaho, code: id }
+          - { state: illinois, code: il }
+          - { state: indiana, code: in }
+          - { state: iowa, code: ia }
+          - { state: kansas, code: ks }
+          - { state: kentucky, code: ky }
+          - { state: louisiana, code: la }
+          - { state: maine, code: me }
+          - { state: maryland, code: md }
+          - { state: massachusetts, code: ma }
+          - { state: michigan, code: mi }
+          - { state: minnesota, code: mn }
+          - { state: mississippi, code: ms }
+          - { state: missouri, code: mo }
+          - { state: montana, code: mt }
+          - { state: nebraska, code: ne }
+          - { state: nevada, code: nv }
+          - { state: new-hampshire, code: nh }
+          - { state: new-jersey, code: nj }
+          - { state: new-mexico, code: nm }
+          - { state: new-york, code: ny }
+          - { state: north-carolina, code: nc }
+          - { state: north-dakota, code: nd }
+          - { state: ohio, code: oh }
+          - { state: oklahoma, code: ok }
+          - { state: oregon, code: or }
+          - { state: pennsylvania, code: pa }
+          - { state: rhode-island, code: ri }
+          - { state: south-carolina, code: sc }
+          - { state: south-dakota, code: sd }
+          - { state: tennessee, code: tn }
+          - { state: texas, code: tx }
+          - { state: utah, code: ut }
+          - { state: vermont, code: vt }
+          - { state: virginia, code: va }
+          - { state: washington, code: wa }
+          - { state: west-virginia, code: wv }
+          - { state: wisconsin, code: wi }
+          - { state: wyoming, code: wy }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get install -y -qq osmium-tool >/dev/null
+          pip install -q osmium
+      - name: ${{ matrix.state }}
+        run: |
+          s=${{ matrix.state }}
+          ok=""
+          for i in $(seq 1 6); do
+            curl -fL --retry 5 --retry-all-errors --speed-limit 100000 --speed-time 90 -o state.osm.pbf \
+              "https://download.openstreetmap.fr/extracts/north-america/us/$(echo $s | tr - _)-latest.osm.pbf" && osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
+            curl -fL --retry 3 --retry-all-errors -o state.osm.pbf "https://download.geofabrik.de/north-america/us/$s-latest.osm.pbf" && \
+              osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
+            sleep 60
+          done
+          [ -n "$ok" ]
+          osmium tags-filter -o wanted.osm.pbf state.osm.pbf \
+            nw/amenity=restaurant,cafe,fast_food,pub,bar,pharmacy,fuel nw/shop nw/craft=motorcycle_repair \
+            nw/tourism=camp_site,caravan_site,motel,hotel,guest_house,hostel,chalet,alpine_hut,wilderness_hut
+          rm state.osm.pbf
+          mkdir -p out
+          python3 tools/places/extract_places_fuel.py wanted.osm.pbf out/places-us-${{ matrix.code }}.tsv.gz out/fuel-us-${{ matrix.code }}.tsv.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: places-${{ matrix.code }}
+          path: out/*.tsv.gz
+          compression-level: 0
+  publish:
+    needs: state
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: places-*
+          path: out
+          merge-multiple: true
+      - name: Release and catalog
+        run: |
+          cd out
+          n=$(ls places-us-*.tsv.gz | wc -l); echo "$n states"
+          [ "$n" -ge 48 ] || { echo "::error::only $n states built"; exit 1; }
+          zcat fuel-us-*.tsv.gz | sort -u | gzip -9 > fuel-us.tsv.gz
+          TAG="us-places-$(date -u +%Y%m%d)-${{ github.run_number }}"
+          gh release create "$TAG" --title "U.S. places and gas stations $(date -u +%Y-%m-%d)" \
+            --notes "Places to sleep, eat and shop with opening hours, and gas stations, per U.S. state, from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)." \
+            places-us-*.tsv.gz fuel-us.tsv.gz
+          python3 ../tools/places/make_places_catalog.py "$TAG" . ../gps/places.json
+          cd ..
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add gps/places.json && git commit -m "U.S. places $TAG" && git push
