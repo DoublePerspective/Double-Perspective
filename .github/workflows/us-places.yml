@@ -45,13 +45,12 @@ jobs:
             sleep $((60 * i))
           done
           [ -n "$ok" ]
-          curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o index.json https://download.geofabrik.de/index-v1.json
           osmium tags-filter -o wanted.osm.pbf region.osm.pbf \
             nw/amenity=restaurant,cafe,fast_food,pub,bar,pharmacy,fuel nw/shop nw/craft=motorcycle_repair \
             nw/tourism=camp_site,caravan_site,motel,hotel,guest_house,hostel,chalet,alpine_hut,wilderness_hut
           rm region.osm.pbf
           python3 tools/places/extract_places_fuel.py wanted.osm.pbf places.tsv.gz fuel.tsv.gz
-          python3 tools/places/split_states.py index.json places.tsv.gz fuel.tsv.gz out ${{ matrix.states }}
+          python3 tools/places/split_states.py tools/places/us-states.geojson places.tsv.gz fuel.tsv.gz out ${{ matrix.states }}
       - uses: actions/upload-artifact@v4
         with:
           name: places-${{ matrix.region }}
