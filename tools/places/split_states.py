@@ -42,9 +42,12 @@ def main(index, places, fuel, out, keep):
     os.makedirs(out, exist_ok=True)
     for src, prefix in ((places, "places-us-"), (fuel, "fuel-us-")):
         rows = {}
-        for line in gzip.open(src, "rt", encoding="utf-8"):
+        for line in gzip.open(src, "rt", encoding="utf-8", newline="\n"):
             parts = line.split("\t", 2)
-            code = state_of(float(parts[0]), float(parts[1]))
+            try:
+                code = state_of(float(parts[0]), float(parts[1]))
+            except (ValueError, IndexError):
+                continue
             if code in keep:
                 rows.setdefault(code, []).append(line)
         for code, lines in rows.items():

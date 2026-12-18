@@ -22,7 +22,8 @@ SLEEP = {"camp_site": "c", "caravan_site": "c", "motel": "m", "hotel": "h", "gue
 
 
 def clean(value):
-    return (value or "").replace("\t", " ").replace("\n", " ").strip()
+    # Any line break (\r, \u2028…) would split a row in the app's reader.
+    return " ".join((value or "").replace("\t", " ").split())
 
 
 class Handler(osmium.SimpleHandler):
