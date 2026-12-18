@@ -76,10 +76,17 @@ jobs:
       - name: ${{ matrix.state }}
         run: |
           s=${{ matrix.state }}
+          # The OpenStreetMap France mirror (fast) files states under the census regions; Geofabrik is the fallback.
+          case "$s" in
+            connecticut|maine|massachusetts|new-hampshire|rhode-island|vermont|new-jersey|new-york|pennsylvania) region=us-northeast;;
+            illinois|indiana|michigan|ohio|wisconsin|iowa|kansas|minnesota|missouri|nebraska|north-dakota|south-dakota) region=us-midwest;;
+            arizona|colorado|idaho|montana|nevada|new-mexico|utah|wyoming|alaska|california|hawaii|oregon|washington) region=us-west;;
+            *) region=us-south;;
+          esac
           ok=""
           for i in $(seq 1 6); do
-            curl -fL --retry 5 --retry-all-errors --speed-limit 100000 --speed-time 90 -o state.osm.pbf \
-              "https://download.openstreetmap.fr/extracts/north-america/us/$(echo $s | tr - _)-latest.osm.pbf" && osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
+            curl -fL --retry 2 --retry-all-errors --speed-limit 100000 --speed-time 90 -o state.osm.pbf \
+              "https://download.openstreetmap.fr/extracts/north-america/$region/$(echo $s | tr - _)-latest.osm.pbf" && osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
             curl -fL --retry 3 --retry-all-errors -o state.osm.pbf "https://download.geofabrik.de/north-america/us/$s-latest.osm.pbf" && \
               osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
             sleep $((60 * i))
