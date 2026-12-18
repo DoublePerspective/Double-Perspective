@@ -18,7 +18,7 @@ SHOP = {"supermarket": "s", "convenience": "v", "motorcycle": "b", "motorcycle_r
 
 
 def clean(value):
-    return (value or "").replace("\t", " ").replace("\n", " ").strip()
+    return " ".join((value or "").replace("\t", " ").split())  # no line break of any kind
 
 
 class Places(osmium.SimpleHandler):
