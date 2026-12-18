@@ -1,6 +1,8 @@
 name: us-places
 # Places to sleep, eat and shop (with opening hours) and gas stations for every U.S. state, for Gravel & Pavement
 # Scout, from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). Catalog: doubleperspective.com/gps/places.json
+# Downloads whole census regions from the OpenStreetMap France mirror (Geofabrik throttles runners), then splits
+# them by state outline.
 on:
   schedule:
     - cron: '23 8 6 * *'
@@ -8,103 +10,55 @@ on:
 permissions:
   contents: write
 jobs:
-  state:
+  region:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 4
       matrix:
         include:
-          - { state: alabama, code: al }
-          - { state: alaska, code: ak }
-          - { state: arizona, code: az }
-          - { state: arkansas, code: ar }
-          - { state: california, code: ca }
-          - { state: colorado, code: co }
-          - { state: connecticut, code: ct }
-          - { state: delaware, code: de }
-          - { state: district-of-columbia, code: dc }
-          - { state: florida, code: fl }
-          - { state: georgia, code: ga }
-          - { state: hawaii, code: hi }
-          - { state: idaho, code: id }
-          - { state: illinois, code: il }
-          - { state: indiana, code: in }
-          - { state: iowa, code: ia }
-          - { state: kansas, code: ks }
-          - { state: kentucky, code: ky }
-          - { state: louisiana, code: la }
-          - { state: maine, code: me }
-          - { state: maryland, code: md }
-          - { state: massachusetts, code: ma }
-          - { state: michigan, code: mi }
-          - { state: minnesota, code: mn }
-          - { state: mississippi, code: ms }
-          - { state: missouri, code: mo }
-          - { state: montana, code: mt }
-          - { state: nebraska, code: ne }
-          - { state: nevada, code: nv }
-          - { state: new-hampshire, code: nh }
-          - { state: new-jersey, code: nj }
-          - { state: new-mexico, code: nm }
-          - { state: new-york, code: ny }
-          - { state: north-carolina, code: nc }
-          - { state: north-dakota, code: nd }
-          - { state: ohio, code: oh }
-          - { state: oklahoma, code: ok }
-          - { state: oregon, code: or }
-          - { state: pennsylvania, code: pa }
-          - { state: rhode-island, code: ri }
-          - { state: south-carolina, code: sc }
-          - { state: south-dakota, code: sd }
-          - { state: tennessee, code: tn }
-          - { state: texas, code: tx }
-          - { state: utah, code: ut }
-          - { state: vermont, code: vt }
-          - { state: virginia, code: va }
-          - { state: washington, code: wa }
-          - { state: west-virginia, code: wv }
-          - { state: wisconsin, code: wi }
-          - { state: wyoming, code: wy }
+          - { region: us-northeast, states: 'ct,me,ma,nh,ri,vt,nj,ny,pa' }
+          - { region: us-midwest, states: 'il,in,mi,oh,wi,ia,ks,mn,mo,ne,nd,sd' }
+          - { region: us-south, states: 'de,dc,fl,ga,md,nc,sc,va,wv,al,ky,ms,tn,ar,la,ok,tx' }
+          - { region: us-west, states: 'az,co,id,mt,nv,nm,ut,wy,ca,or,wa' }
+          - { region: alaska, states: 'ak' }
+          - { region: hawaii, states: 'hi' }
     steps:
       - uses: actions/checkout@v4
       - name: Tools
         run: |
           sudo apt-get install -y -qq osmium-tool >/dev/null
-          pip install -q osmium
-      - name: ${{ matrix.state }}
+          pip install -q osmium shapely
+      - name: ${{ matrix.region }}
         run: |
-          s=${{ matrix.state }}
-          # The OpenStreetMap France mirror (fast) files states under the census regions; Geofabrik is the fallback.
-          case "$s" in
-            connecticut|maine|massachusetts|new-hampshire|rhode-island|vermont|new-jersey|new-york|pennsylvania) region=us-northeast;;
-            illinois|indiana|michigan|ohio|wisconsin|iowa|kansas|minnesota|missouri|nebraska|north-dakota|south-dakota) region=us-midwest;;
-            arizona|colorado|idaho|montana|nevada|new-mexico|utah|wyoming|alaska|california|hawaii|oregon|washington) region=us-west;;
-            *) region=us-south;;
+          r=${{ matrix.region }}
+          case "$r" in
+            us-*) urls="https://download.openstreetmap.fr/extracts/north-america/$r-latest.osm.pbf https://download.geofabrik.de/north-america/$r-latest.osm.pbf";;
+            *) urls="https://download.geofabrik.de/north-america/us/$r-latest.osm.pbf";;
           esac
           ok=""
           for i in $(seq 1 6); do
-            curl -fL --retry 2 --retry-all-errors --speed-limit 100000 --speed-time 90 -o state.osm.pbf \
-              "https://download.openstreetmap.fr/extracts/north-america/$region/$(echo $s | tr - _)-latest.osm.pbf" && osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
-            curl -fL --retry 3 --retry-all-errors -o state.osm.pbf "https://download.geofabrik.de/north-america/us/$s-latest.osm.pbf" && \
-              osmium fileinfo -e state.osm.pbf >/dev/null && { ok=1; break; }
+            for u in $urls; do
+              curl -fL --retry 2 --retry-all-errors --speed-limit 100000 --speed-time 120 -o region.osm.pbf "$u" && \
+                osmium fileinfo -e region.osm.pbf >/dev/null && { ok=1; break 2; }
+            done
             sleep $((60 * i))
           done
           [ -n "$ok" ]
-          osmium tags-filter -o wanted.osm.pbf state.osm.pbf \
+          curl -fsSL --retry 6 --retry-all-errors --retry-delay 30 -o index.json https://download.geofabrik.de/index-v1.json
+          osmium tags-filter -o wanted.osm.pbf region.osm.pbf \
             nw/amenity=restaurant,cafe,fast_food,pub,bar,pharmacy,fuel nw/shop nw/craft=motorcycle_repair \
             nw/tourism=camp_site,caravan_site,motel,hotel,guest_house,hostel,chalet,alpine_hut,wilderness_hut
-          rm state.osm.pbf
-          mkdir -p out
-          python3 tools/places/extract_places_fuel.py wanted.osm.pbf out/places-us-${{ matrix.code }}.tsv.gz out/fuel-us-${{ matrix.code }}.tsv.gz
+          rm region.osm.pbf
+          python3 tools/places/extract_places_fuel.py wanted.osm.pbf places.tsv.gz fuel.tsv.gz
+          python3 tools/places/split_states.py index.json places.tsv.gz fuel.tsv.gz out ${{ matrix.states }}
       - uses: actions/upload-artifact@v4
         with:
-          name: places-${{ matrix.code }}
+          name: places-${{ matrix.region }}
           path: out/*.tsv.gz
           compression-level: 0
   publish:
-    needs: state
+    needs: region
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     env:
