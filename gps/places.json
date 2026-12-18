@@ -1,0 +1,771 @@
+{
+ "schemaVersion": 1,
+ "kind": "places",
+ "release": "us-places-20261218-1",
+ "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)",
+ "packs": [
+  {
+   "id": "us-ak",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Alaska",
+   "nameFr": "Lieux, Alaska",
+   "provinces": [
+    "us-ak"
+   ],
+   "file": "places-us-ak.tsv.gz",
+   "bytes": 75688,
+   "sha256": "1f9ec92fcd28e9ad5313edafaafcd2f3ff5f6ace591d5be12b7f6c8250b86f2f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ak.tsv.gz"
+  },
+  {
+   "id": "us-al",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Alabama",
+   "nameFr": "Lieux, Alabama",
+   "provinces": [
+    "us-al"
+   ],
+   "file": "places-us-al.tsv.gz",
+   "bytes": 241376,
+   "sha256": "063a94c659ca458f2dd18d0d35c77be2fa1d5b69cd270245932dd74dfa983aac",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-al.tsv.gz"
+  },
+  {
+   "id": "us-ar",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Arkansas",
+   "nameFr": "Lieux, Arkansas",
+   "provinces": [
+    "us-ar"
+   ],
+   "file": "places-us-ar.tsv.gz",
+   "bytes": 148905,
+   "sha256": "7e5918b669d7e4bc25eceb6e622237a1585992b7d49b753d8aa898fc6f2c0a9f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ar.tsv.gz"
+  },
+  {
+   "id": "us-ca",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, California",
+   "nameFr": "Lieux, California",
+   "provinces": [
+    "us-ca"
+   ],
+   "file": "places-us-ca.tsv.gz",
+   "bytes": 2303366,
+   "sha256": "8edebcf7a345e15a8941dea4808f0a849d802d9a49aefcaa848de2c6ac772320",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ca.tsv.gz"
+  },
+  {
+   "id": "us-co",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Colorado",
+   "nameFr": "Lieux, Colorado",
+   "provinces": [
+    "us-co"
+   ],
+   "file": "places-us-co.tsv.gz",
+   "bytes": 543949,
+   "sha256": "862c9f6bb85522baf26a67bfb25c73ff72a05a88929dc1676e3fb11d8199c953",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-co.tsv.gz"
+  },
+  {
+   "id": "us-ct",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Connecticut",
+   "nameFr": "Lieux, Connecticut",
+   "provinces": [
+    "us-ct"
+   ],
+   "file": "places-us-ct.tsv.gz",
+   "bytes": 214400,
+   "sha256": "5543848049b4e63ab8e3923b219bacfa31ee4bfcf6f2c9e4d4cbe69d5843602b",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ct.tsv.gz"
+  },
+  {
+   "id": "us-dc",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, District of Columbia",
+   "nameFr": "Lieux, District of Columbia",
+   "provinces": [
+    "us-dc"
+   ],
+   "file": "places-us-dc.tsv.gz",
+   "bytes": 79931,
+   "sha256": "d67687dc745c6644299546042f37c26cc6551d5d6c2349079506b6e885b40e1d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-dc.tsv.gz"
+  },
+  {
+   "id": "us-de",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Delaware",
+   "nameFr": "Lieux, Delaware",
+   "provinces": [
+    "us-de"
+   ],
+   "file": "places-us-de.tsv.gz",
+   "bytes": 66286,
+   "sha256": "a68dcade2c150f394923ca9df4b1b8babd48724bbb7197f71966f447563c55b3",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-de.tsv.gz"
+  },
+  {
+   "id": "us-fl",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Florida",
+   "nameFr": "Lieux, Florida",
+   "provinces": [
+    "us-fl"
+   ],
+   "file": "places-us-fl.tsv.gz",
+   "bytes": 981435,
+   "sha256": "196964f242f29e4120add7ba1258adb18b64828473d82d5b4dd9768748d68f04",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-fl.tsv.gz"
+  },
+  {
+   "id": "us-ga",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Georgia",
+   "nameFr": "Lieux, Georgia",
+   "provinces": [
+    "us-ga"
+   ],
+   "file": "places-us-ga.tsv.gz",
+   "bytes": 567909,
+   "sha256": "8682580c61dde4c350fa6c89ef1f54a098e0e4d510542a2410c9d443187b9a13",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ga.tsv.gz"
+  },
+  {
+   "id": "us-hi",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Hawaii",
+   "nameFr": "Lieux, Hawaii",
+   "provinces": [
+    "us-hi"
+   ],
+   "file": "places-us-hi.tsv.gz",
+   "bytes": 104467,
+   "sha256": "df33fa3cb89a14af3a9c86256895d22a79b3e5ec054ca474a046bf9451887852",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-hi.tsv.gz"
+  },
+  {
+   "id": "us-ia",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Iowa",
+   "nameFr": "Lieux, Iowa",
+   "provinces": [
+    "us-ia"
+   ],
+   "file": "places-us-ia.tsv.gz",
+   "bytes": 204653,
+   "sha256": "35e1a36124e04262e9c4527b74e35f49f1be6b91f846a729c73f2a3ff4c59f3f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ia.tsv.gz"
+  },
+  {
+   "id": "us-id",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Idaho",
+   "nameFr": "Lieux, Idaho",
+   "provinces": [
+    "us-id"
+   ],
+   "file": "places-us-id.tsv.gz",
+   "bytes": 154557,
+   "sha256": "3042ec038784e391e0673a27b01ae7a7accc2449f5adb47270fcd685245e7dc1",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-id.tsv.gz"
+  },
+  {
+   "id": "us-il",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Illinois",
+   "nameFr": "Lieux, Illinois",
+   "provinces": [
+    "us-il"
+   ],
+   "file": "places-us-il.tsv.gz",
+   "bytes": 728319,
+   "sha256": "c0286e0aed43f69f6617a9431bcbfadd0a513c898a06339525e5d24b0dfe7cb9",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-il.tsv.gz"
+  },
+  {
+   "id": "us-in",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Indiana",
+   "nameFr": "Lieux, Indiana",
+   "provinces": [
+    "us-in"
+   ],
+   "file": "places-us-in.tsv.gz",
+   "bytes": 329659,
+   "sha256": "e15b2bb28f9c9fcf46e4a1361f57b89e34841ea7e741bba6addde965834d77c0",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-in.tsv.gz"
+  },
+  {
+   "id": "us-ks",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Kansas",
+   "nameFr": "Lieux, Kansas",
+   "provinces": [
+    "us-ks"
+   ],
+   "file": "places-us-ks.tsv.gz",
+   "bytes": 176711,
+   "sha256": "740e9cc4c2dadc6841ac01b2ac37861726c4649cacb982717267b065fedac7cb",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ks.tsv.gz"
+  },
+  {
+   "id": "us-ky",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Kentucky",
+   "nameFr": "Lieux, Kentucky",
+   "provinces": [
+    "us-ky"
+   ],
+   "file": "places-us-ky.tsv.gz",
+   "bytes": 212713,
+   "sha256": "e0bc5676c767daeb14944693f8d3a7058cb57de02157de505283e556d347c7e8",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ky.tsv.gz"
+  },
+  {
+   "id": "us-la",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Louisiana",
+   "nameFr": "Lieux, Louisiana",
+   "provinces": [
+    "us-la"
+   ],
+   "file": "places-us-la.tsv.gz",
+   "bytes": 203549,
+   "sha256": "95687f4af790257cba6319fbd7ebb12efa2c99d803c83f9a19429442ec94bf1b",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-la.tsv.gz"
+  },
+  {
+   "id": "us-ma",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Massachusetts",
+   "nameFr": "Lieux, Massachusetts",
+   "provinces": [
+    "us-ma"
+   ],
+   "file": "places-us-ma.tsv.gz",
+   "bytes": 419766,
+   "sha256": "877dd68a7c771daf1705a4f7f38320a0451e9ba178e9f73407f55aeee10bb114",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ma.tsv.gz"
+  },
+  {
+   "id": "us-md",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Maryland",
+   "nameFr": "Lieux, Maryland",
+   "provinces": [
+    "us-md"
+   ],
+   "file": "places-us-md.tsv.gz",
+   "bytes": 407856,
+   "sha256": "d01624433d28a2ec4ba3799b8b975167db924073c8672602af7384c64bf3cbc6",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-md.tsv.gz"
+  },
+  {
+   "id": "us-me",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Maine",
+   "nameFr": "Lieux, Maine",
+   "provinces": [
+    "us-me"
+   ],
+   "file": "places-us-me.tsv.gz",
+   "bytes": 127151,
+   "sha256": "1ab5f97523f5e22a54ab92753cd5591d3d36573a0dc09301b92c94c6af080340",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-me.tsv.gz"
+  },
+  {
+   "id": "us-mi",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Michigan",
+   "nameFr": "Lieux, Michigan",
+   "provinces": [
+    "us-mi"
+   ],
+   "file": "places-us-mi.tsv.gz",
+   "bytes": 664172,
+   "sha256": "cb34d5f33ca87db534404da9d077e01b8ec55c2d39586ec16f05a391403b7ae9",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mi.tsv.gz"
+  },
+  {
+   "id": "us-mn",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Minnesota",
+   "nameFr": "Lieux, Minnesota",
+   "provinces": [
+    "us-mn"
+   ],
+   "file": "places-us-mn.tsv.gz",
+   "bytes": 392075,
+   "sha256": "46300f55eb12bc1a94663e05fb2158401ff2350c04b7cf5f946cedcc5428d563",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mn.tsv.gz"
+  },
+  {
+   "id": "us-mo",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Missouri",
+   "nameFr": "Lieux, Missouri",
+   "provinces": [
+    "us-mo"
+   ],
+   "file": "places-us-mo.tsv.gz",
+   "bytes": 328707,
+   "sha256": "2f019149444563dad422a46d3e9920cc52b3b30cdc39aad554fdb227ea55db3e",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mo.tsv.gz"
+  },
+  {
+   "id": "us-ms",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Mississippi",
+   "nameFr": "Lieux, Mississippi",
+   "provinces": [
+    "us-ms"
+   ],
+   "file": "places-us-ms.tsv.gz",
+   "bytes": 108980,
+   "sha256": "b4b4b992d064b93c4676f8c3e3ec2156c856623aeef3f87b4374c135139684c2",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ms.tsv.gz"
+  },
+  {
+   "id": "us-mt",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Montana",
+   "nameFr": "Lieux, Montana",
+   "provinces": [
+    "us-mt"
+   ],
+   "file": "places-us-mt.tsv.gz",
+   "bytes": 144644,
+   "sha256": "f5e836315c16ce5b23b9d3dd1547f8a7888120321db72c813c671bf25695c992",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mt.tsv.gz"
+  },
+  {
+   "id": "us-nc",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, North Carolina",
+   "nameFr": "Lieux, North Carolina",
+   "provinces": [
+    "us-nc"
+   ],
+   "file": "places-us-nc.tsv.gz",
+   "bytes": 694249,
+   "sha256": "d4f43a96ee6fcaa136fb8dc9292e66b0b7b95273d394b4606683bf06b366f4ce",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nc.tsv.gz"
+  },
+  {
+   "id": "us-nd",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, North Dakota",
+   "nameFr": "Lieux, North Dakota",
+   "provinces": [
+    "us-nd"
+   ],
+   "file": "places-us-nd.tsv.gz",
+   "bytes": 44492,
+   "sha256": "8a9ed84e5c6e9be476fea726831670b68df72352671089000542d471659a2650",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nd.tsv.gz"
+  },
+  {
+   "id": "us-ne",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Nebraska",
+   "nameFr": "Lieux, Nebraska",
+   "provinces": [
+    "us-ne"
+   ],
+   "file": "places-us-ne.tsv.gz",
+   "bytes": 116895,
+   "sha256": "ae8624aa665ed5deeb9aeda9e4c3cf60dedb46f253f714c86f4d25c821d78dbe",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ne.tsv.gz"
+  },
+  {
+   "id": "us-nh",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, New Hampshire",
+   "nameFr": "Lieux, New Hampshire",
+   "provinces": [
+    "us-nh"
+   ],
+   "file": "places-us-nh.tsv.gz",
+   "bytes": 166056,
+   "sha256": "a6fa18acbea95a3db9e1f8a169cc8e80e3de454928af7428e8ff5a78bdd91a3a",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nh.tsv.gz"
+  },
+  {
+   "id": "us-nj",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, New Jersey",
+   "nameFr": "Lieux, New Jersey",
+   "provinces": [
+    "us-nj"
+   ],
+   "file": "places-us-nj.tsv.gz",
+   "bytes": 470550,
+   "sha256": "f336d5e6982268b0fad31223526410c2aebf57ffc85fe57d8ba248e75ffdae4d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nj.tsv.gz"
+  },
+  {
+   "id": "us-nm",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, New Mexico",
+   "nameFr": "Lieux, New Mexico",
+   "provinces": [
+    "us-nm"
+   ],
+   "file": "places-us-nm.tsv.gz",
+   "bytes": 170427,
+   "sha256": "e01f40ac3e29de3a4ca16c62806ecea52c01da01773db534e3edb9cdc01d2122",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nm.tsv.gz"
+  },
+  {
+   "id": "us-nv",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Nevada",
+   "nameFr": "Lieux, Nevada",
+   "provinces": [
+    "us-nv"
+   ],
+   "file": "places-us-nv.tsv.gz",
+   "bytes": 182441,
+   "sha256": "3f9d29e57026784dbc6c730f8c9ac3a449594a9a623b3968d28bf41d2d424ca9",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nv.tsv.gz"
+  },
+  {
+   "id": "us-ny",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, New York",
+   "nameFr": "Lieux, New York",
+   "provinces": [
+    "us-ny"
+   ],
+   "file": "places-us-ny.tsv.gz",
+   "bytes": 1364101,
+   "sha256": "e3438f9b5de70a8b02d361d87c8ec699bfbc3793494de4883470f43c6d206e33",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ny.tsv.gz"
+  },
+  {
+   "id": "us-oh",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Ohio",
+   "nameFr": "Lieux, Ohio",
+   "provinces": [
+    "us-oh"
+   ],
+   "file": "places-us-oh.tsv.gz",
+   "bytes": 712850,
+   "sha256": "95035045b46e219b9e157e59cd80df173bbe424454ae638f17cfd0ae144e89ae",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-oh.tsv.gz"
+  },
+  {
+   "id": "us-ok",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Oklahoma",
+   "nameFr": "Lieux, Oklahoma",
+   "provinces": [
+    "us-ok"
+   ],
+   "file": "places-us-ok.tsv.gz",
+   "bytes": 227144,
+   "sha256": "590fc9f3cecf7af4ec1bfbc59b41e629569cdd2b86105a92de0d75dfad9ce30e",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ok.tsv.gz"
+  },
+  {
+   "id": "us-or",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Oregon",
+   "nameFr": "Lieux, Oregon",
+   "provinces": [
+    "us-or"
+   ],
+   "file": "places-us-or.tsv.gz",
+   "bytes": 492123,
+   "sha256": "31540f76e609d1b71815196908507a302ec878ec04ad6beb04a564fdbfc44e4c",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-or.tsv.gz"
+  },
+  {
+   "id": "us-pa",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Pennsylvania",
+   "nameFr": "Lieux, Pennsylvania",
+   "provinces": [
+    "us-pa"
+   ],
+   "file": "places-us-pa.tsv.gz",
+   "bytes": 913976,
+   "sha256": "5f77c6eff2208fd1f1a80248ae205b6599dcfcfe6f932cb680f78be5f2ede9b1",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-pa.tsv.gz"
+  },
+  {
+   "id": "us-ri",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Rhode Island",
+   "nameFr": "Lieux, Rhode Island",
+   "provinces": [
+    "us-ri"
+   ],
+   "file": "places-us-ri.tsv.gz",
+   "bytes": 54820,
+   "sha256": "f63c1ac6da02926958bef5fe481d318900aecb7860db2d438067899e7f938c07",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ri.tsv.gz"
+  },
+  {
+   "id": "us-sc",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, South Carolina",
+   "nameFr": "Lieux, South Carolina",
+   "provinces": [
+    "us-sc"
+   ],
+   "file": "places-us-sc.tsv.gz",
+   "bytes": 370407,
+   "sha256": "a9dd993b4816afeebd389a4b8b4657eb24ab2502fcf143231eca7b7804c79935",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-sc.tsv.gz"
+  },
+  {
+   "id": "us-sd",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, South Dakota",
+   "nameFr": "Lieux, South Dakota",
+   "provinces": [
+    "us-sd"
+   ],
+   "file": "places-us-sd.tsv.gz",
+   "bytes": 82011,
+   "sha256": "453945215885ac74a004342266017c11e73370d946f5fcf1eafd096b21de2178",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-sd.tsv.gz"
+  },
+  {
+   "id": "us-tn",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Tennessee",
+   "nameFr": "Lieux, Tennessee",
+   "provinces": [
+    "us-tn"
+   ],
+   "file": "places-us-tn.tsv.gz",
+   "bytes": 359630,
+   "sha256": "5e12b37c3c2ec0c2e63988caa883cf0dbe628fa4cf20643191e071bf974b7e73",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-tn.tsv.gz"
+  },
+  {
+   "id": "us-tx",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Texas",
+   "nameFr": "Lieux, Texas",
+   "provinces": [
+    "us-tx"
+   ],
+   "file": "places-us-tx.tsv.gz",
+   "bytes": 1494125,
+   "sha256": "6a7d6fa63152162b06700134b040cb8fe73972c803e6904b4a60ebe429ebd174",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-tx.tsv.gz"
+  },
+  {
+   "id": "us-ut",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Utah",
+   "nameFr": "Lieux, Utah",
+   "provinces": [
+    "us-ut"
+   ],
+   "file": "places-us-ut.tsv.gz",
+   "bytes": 284224,
+   "sha256": "b9d79d34ce897c3dda24c92776e05c867165451ba2318531151bea14db37370c",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ut.tsv.gz"
+  },
+  {
+   "id": "us-va",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Virginia",
+   "nameFr": "Lieux, Virginia",
+   "provinces": [
+    "us-va"
+   ],
+   "file": "places-us-va.tsv.gz",
+   "bytes": 693712,
+   "sha256": "56308d45a667fd95e4949cc563fee690a9249eb771fa7e60b56cc1cc9634298a",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-va.tsv.gz"
+  },
+  {
+   "id": "us-vt",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Vermont",
+   "nameFr": "Lieux, Vermont",
+   "provinces": [
+    "us-vt"
+   ],
+   "file": "places-us-vt.tsv.gz",
+   "bytes": 73401,
+   "sha256": "8a1bc65e82920c8b88cdd97ba3eef3c3ce726c9361a7687b96bff713d8db9c11",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-vt.tsv.gz"
+  },
+  {
+   "id": "us-wa",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Washington",
+   "nameFr": "Lieux, Washington",
+   "provinces": [
+    "us-wa"
+   ],
+   "file": "places-us-wa.tsv.gz",
+   "bytes": 813675,
+   "sha256": "55c9988a476c5886a5692499dd264920f23c32fc66b7e14def0bb4150e9cd478",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wa.tsv.gz"
+  },
+  {
+   "id": "us-wi",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Wisconsin",
+   "nameFr": "Lieux, Wisconsin",
+   "provinces": [
+    "us-wi"
+   ],
+   "file": "places-us-wi.tsv.gz",
+   "bytes": 443335,
+   "sha256": "dd76c05ada19b1590bbacd3e22064176c45877f1e1c16737050471d49bf35540",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wi.tsv.gz"
+  },
+  {
+   "id": "us-wv",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, West Virginia",
+   "nameFr": "Lieux, West Virginia",
+   "provinces": [
+    "us-wv"
+   ],
+   "file": "places-us-wv.tsv.gz",
+   "bytes": 109422,
+   "sha256": "299cefc53a461ebb45db488f01908c3c9b1989c697b55f5ffb1bd79639c534ce",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wv.tsv.gz"
+  },
+  {
+   "id": "us-wy",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Wyoming",
+   "nameFr": "Lieux, Wyoming",
+   "provinces": [
+    "us-wy"
+   ],
+   "file": "places-us-wy.tsv.gz",
+   "bytes": 60750,
+   "sha256": "f605f18a4814a815ce6734b5a63c607bd0d208f35caa2f7ec89242749fb94d5c",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wy.tsv.gz"
+  },
+  {
+   "id": "us",
+   "kind": "fuel",
+   "country": "US",
+   "name": "U.S. gas stations",
+   "nameFr": "Stations-service des États-Unis",
+   "provinces": [
+    "us-ak",
+    "us-al",
+    "us-ar",
+    "us-ca",
+    "us-co",
+    "us-ct",
+    "us-dc",
+    "us-de",
+    "us-fl",
+    "us-ga",
+    "us-hi",
+    "us-ia",
+    "us-id",
+    "us-il",
+    "us-in",
+    "us-ks",
+    "us-ky",
+    "us-la",
+    "us-ma",
+    "us-md",
+    "us-me",
+    "us-mi",
+    "us-mn",
+    "us-mo",
+    "us-ms",
+    "us-mt",
+    "us-nc",
+    "us-nd",
+    "us-ne",
+    "us-nh",
+    "us-nj",
+    "us-nm",
+    "us-nv",
+    "us-ny",
+    "us-oh",
+    "us-ok",
+    "us-or",
+    "us-pa",
+    "us-ri",
+    "us-sc",
+    "us-sd",
+    "us-tn",
+    "us-tx",
+    "us-ut",
+    "us-va",
+    "us-vt",
+    "us-wa",
+    "us-wi",
+    "us-wv",
+    "us-wy"
+   ],
+   "file": "fuel-us.tsv.gz",
+   "bytes": 1061058,
+   "sha256": "3cf6094f1496316465670b2fc577d2d1fd6a71b6db809953da4cae339c18d008",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/fuel-us.tsv.gz"
+  }
+ ]
+}
