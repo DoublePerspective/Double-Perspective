@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "kind": "places",
- "release": "us-places-20261218-1",
+ "release": "us-places-20261218-5",
  "source": "OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0)",
  "packs": [
   {
@@ -14,9 +14,9 @@
     "us-ak"
    ],
    "file": "places-us-ak.tsv.gz",
-   "bytes": 75688,
-   "sha256": "1f9ec92fcd28e9ad5313edafaafcd2f3ff5f6ace591d5be12b7f6c8250b86f2f",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ak.tsv.gz"
+   "bytes": 75501,
+   "sha256": "29fa26fae2975693b31527bc4b5fe77e5078bb383b5164792b81ead65d87244f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ak.tsv.gz"
   },
   {
    "id": "us-al",
@@ -28,9 +28,9 @@
     "us-al"
    ],
    "file": "places-us-al.tsv.gz",
-   "bytes": 241376,
-   "sha256": "063a94c659ca458f2dd18d0d35c77be2fa1d5b69cd270245932dd74dfa983aac",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-al.tsv.gz"
+   "bytes": 241188,
+   "sha256": "1b547a39be5abb660e27388422e48e28f11eedcc6fc520a3324f0340378e87f0",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-al.tsv.gz"
   },
   {
    "id": "us-ar",
@@ -42,9 +42,23 @@
     "us-ar"
    ],
    "file": "places-us-ar.tsv.gz",
-   "bytes": 148905,
-   "sha256": "7e5918b669d7e4bc25eceb6e622237a1585992b7d49b753d8aa898fc6f2c0a9f",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ar.tsv.gz"
+   "bytes": 147950,
+   "sha256": "2d96eb58c546a4154196a9955c3b4b81a8339494b55d080941b2e1e59b13c790",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ar.tsv.gz"
+  },
+  {
+   "id": "us-az",
+   "kind": "places",
+   "country": "US",
+   "name": "Places, Arizona",
+   "nameFr": "Lieux, Arizona",
+   "provinces": [
+    "us-az"
+   ],
+   "file": "places-us-az.tsv.gz",
+   "bytes": 514018,
+   "sha256": "e3c80091f62a8175cb99ab92440b7182d96b65d0b03077f02494380f7f265dd0",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-az.tsv.gz"
   },
   {
    "id": "us-ca",
@@ -56,9 +70,9 @@
     "us-ca"
    ],
    "file": "places-us-ca.tsv.gz",
-   "bytes": 2303366,
-   "sha256": "8edebcf7a345e15a8941dea4808f0a849d802d9a49aefcaa848de2c6ac772320",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ca.tsv.gz"
+   "bytes": 2304266,
+   "sha256": "51bf065693abae7f54e7bdf20442cbde23d8db05e420df9d504fb4cdaeba2d03",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ca.tsv.gz"
   },
   {
    "id": "us-co",
@@ -70,9 +84,9 @@
     "us-co"
    ],
    "file": "places-us-co.tsv.gz",
-   "bytes": 543949,
-   "sha256": "862c9f6bb85522baf26a67bfb25c73ff72a05a88929dc1676e3fb11d8199c953",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-co.tsv.gz"
+   "bytes": 543961,
+   "sha256": "dea47fa4cc049d5d4d8c6128fee1fafb030669bcafb55ea0c1e68870ca4e34a7",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-co.tsv.gz"
   },
   {
    "id": "us-ct",
@@ -84,9 +98,9 @@
     "us-ct"
    ],
    "file": "places-us-ct.tsv.gz",
-   "bytes": 214400,
-   "sha256": "5543848049b4e63ab8e3923b219bacfa31ee4bfcf6f2c9e4d4cbe69d5843602b",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ct.tsv.gz"
+   "bytes": 213725,
+   "sha256": "6426152acefb642402e6c328766500ea1ad924421ce042273a099f73fc197438",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ct.tsv.gz"
   },
   {
    "id": "us-dc",
@@ -98,9 +112,9 @@
     "us-dc"
    ],
    "file": "places-us-dc.tsv.gz",
-   "bytes": 79931,
-   "sha256": "d67687dc745c6644299546042f37c26cc6551d5d6c2349079506b6e885b40e1d",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-dc.tsv.gz"
+   "bytes": 79539,
+   "sha256": "d5ed0899ff3bc74612fa005e670b5507d2562bfd0c36f8bc097b90b560fbaa51",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-dc.tsv.gz"
   },
   {
    "id": "us-de",
@@ -112,9 +126,9 @@
     "us-de"
    ],
    "file": "places-us-de.tsv.gz",
-   "bytes": 66286,
-   "sha256": "a68dcade2c150f394923ca9df4b1b8babd48724bbb7197f71966f447563c55b3",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-de.tsv.gz"
+   "bytes": 65278,
+   "sha256": "6f27aa13a102ab7acd8b8d4499a0d5249e60fa5b96819fe390f3f7e4210a0dd4",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-de.tsv.gz"
   },
   {
    "id": "us-fl",
@@ -126,9 +140,9 @@
     "us-fl"
    ],
    "file": "places-us-fl.tsv.gz",
-   "bytes": 981435,
-   "sha256": "196964f242f29e4120add7ba1258adb18b64828473d82d5b4dd9768748d68f04",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-fl.tsv.gz"
+   "bytes": 980961,
+   "sha256": "539ce9836b3a77aa456f4a7bbcccca4e96771b828b575fc77fcbd481501ec23d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-fl.tsv.gz"
   },
   {
    "id": "us-ga",
@@ -140,9 +154,9 @@
     "us-ga"
    ],
    "file": "places-us-ga.tsv.gz",
-   "bytes": 567909,
-   "sha256": "8682580c61dde4c350fa6c89ef1f54a098e0e4d510542a2410c9d443187b9a13",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ga.tsv.gz"
+   "bytes": 567376,
+   "sha256": "f13f007bba68207d854e8e7e8b1f6edd9b44dfa08d71c6b915cb63ebe0f43a97",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ga.tsv.gz"
   },
   {
    "id": "us-hi",
@@ -154,9 +168,9 @@
     "us-hi"
    ],
    "file": "places-us-hi.tsv.gz",
-   "bytes": 104467,
-   "sha256": "df33fa3cb89a14af3a9c86256895d22a79b3e5ec054ca474a046bf9451887852",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-hi.tsv.gz"
+   "bytes": 104442,
+   "sha256": "e1290c8dbb60d423cf8863d432ae11ce6277efa2100d77999e3909972aaadb1a",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-hi.tsv.gz"
   },
   {
    "id": "us-ia",
@@ -168,9 +182,9 @@
     "us-ia"
    ],
    "file": "places-us-ia.tsv.gz",
-   "bytes": 204653,
-   "sha256": "35e1a36124e04262e9c4527b74e35f49f1be6b91f846a729c73f2a3ff4c59f3f",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ia.tsv.gz"
+   "bytes": 203957,
+   "sha256": "e4285c08c2250f12ae4b927c04b7f5d1ac55935669461ae7781394546b28985e",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ia.tsv.gz"
   },
   {
    "id": "us-id",
@@ -182,9 +196,9 @@
     "us-id"
    ],
    "file": "places-us-id.tsv.gz",
-   "bytes": 154557,
-   "sha256": "3042ec038784e391e0673a27b01ae7a7accc2449f5adb47270fcd685245e7dc1",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-id.tsv.gz"
+   "bytes": 153383,
+   "sha256": "d833cea11dd3792de9a3cbf915e5666ffba7ad471d1f13ca438fd1752cdb63be",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-id.tsv.gz"
   },
   {
    "id": "us-il",
@@ -196,9 +210,9 @@
     "us-il"
    ],
    "file": "places-us-il.tsv.gz",
-   "bytes": 728319,
-   "sha256": "c0286e0aed43f69f6617a9431bcbfadd0a513c898a06339525e5d24b0dfe7cb9",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-il.tsv.gz"
+   "bytes": 725251,
+   "sha256": "0c631ec15250dae41b746dcba346d767e46ed6eb78edb43484f0e750b6c5e687",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-il.tsv.gz"
   },
   {
    "id": "us-in",
@@ -210,9 +224,9 @@
     "us-in"
    ],
    "file": "places-us-in.tsv.gz",
-   "bytes": 329659,
-   "sha256": "e15b2bb28f9c9fcf46e4a1361f57b89e34841ea7e741bba6addde965834d77c0",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-in.tsv.gz"
+   "bytes": 327970,
+   "sha256": "dce02b6fa97c7909589e8e005543e88440cc6a7b337177fddd18c3b6425d299f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-in.tsv.gz"
   },
   {
    "id": "us-ks",
@@ -224,9 +238,9 @@
     "us-ks"
    ],
    "file": "places-us-ks.tsv.gz",
-   "bytes": 176711,
-   "sha256": "740e9cc4c2dadc6841ac01b2ac37861726c4649cacb982717267b065fedac7cb",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ks.tsv.gz"
+   "bytes": 175129,
+   "sha256": "bf149b9086881fc66b916dfde44bf3480418890729d1b3ca02fa46de6c487f8f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ks.tsv.gz"
   },
   {
    "id": "us-ky",
@@ -238,9 +252,9 @@
     "us-ky"
    ],
    "file": "places-us-ky.tsv.gz",
-   "bytes": 212713,
-   "sha256": "e0bc5676c767daeb14944693f8d3a7058cb57de02157de505283e556d347c7e8",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ky.tsv.gz"
+   "bytes": 209717,
+   "sha256": "4343aea8aa180fbcf9d29557706f370ef14f2f869ad202e28d10f7fbfa2a4b5e",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ky.tsv.gz"
   },
   {
    "id": "us-la",
@@ -252,9 +266,9 @@
     "us-la"
    ],
    "file": "places-us-la.tsv.gz",
-   "bytes": 203549,
-   "sha256": "95687f4af790257cba6319fbd7ebb12efa2c99d803c83f9a19429442ec94bf1b",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-la.tsv.gz"
+   "bytes": 203497,
+   "sha256": "27cc6c9c7d4f024d2755a3de87e91b4a3b95bfcdfe880fd0fa7a08cfe31dd6cd",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-la.tsv.gz"
   },
   {
    "id": "us-ma",
@@ -266,9 +280,9 @@
     "us-ma"
    ],
    "file": "places-us-ma.tsv.gz",
-   "bytes": 419766,
-   "sha256": "877dd68a7c771daf1705a4f7f38320a0451e9ba178e9f73407f55aeee10bb114",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ma.tsv.gz"
+   "bytes": 416463,
+   "sha256": "e8291ba84f139b32358506bd5123498ed167eeec340cde30cd2884d11627773f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ma.tsv.gz"
   },
   {
    "id": "us-md",
@@ -280,9 +294,9 @@
     "us-md"
    ],
    "file": "places-us-md.tsv.gz",
-   "bytes": 407856,
-   "sha256": "d01624433d28a2ec4ba3799b8b975167db924073c8672602af7384c64bf3cbc6",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-md.tsv.gz"
+   "bytes": 406816,
+   "sha256": "44ed59a6688d8526f39e37c9d1396cf0a3045367493416f340bb1aa6b745eb2a",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-md.tsv.gz"
   },
   {
    "id": "us-me",
@@ -294,9 +308,9 @@
     "us-me"
    ],
    "file": "places-us-me.tsv.gz",
-   "bytes": 127151,
-   "sha256": "1ab5f97523f5e22a54ab92753cd5591d3d36573a0dc09301b92c94c6af080340",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-me.tsv.gz"
+   "bytes": 127038,
+   "sha256": "e1f9295f058de31672dc2c9e301b2646343cd769870a564d1e6e80b256f0ef88",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-me.tsv.gz"
   },
   {
    "id": "us-mi",
@@ -308,9 +322,9 @@
     "us-mi"
    ],
    "file": "places-us-mi.tsv.gz",
-   "bytes": 664172,
-   "sha256": "cb34d5f33ca87db534404da9d077e01b8ec55c2d39586ec16f05a391403b7ae9",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mi.tsv.gz"
+   "bytes": 661364,
+   "sha256": "8b084985b49b9340987cc05b1145a8b7f049c792aaef633ba71315950a6106ac",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-mi.tsv.gz"
   },
   {
    "id": "us-mn",
@@ -322,9 +336,9 @@
     "us-mn"
    ],
    "file": "places-us-mn.tsv.gz",
-   "bytes": 392075,
-   "sha256": "46300f55eb12bc1a94663e05fb2158401ff2350c04b7cf5f946cedcc5428d563",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mn.tsv.gz"
+   "bytes": 390341,
+   "sha256": "4a95e0fc238ff703f9f5182a5d1a9ba8ea767a443030082ee8b21d694e203a72",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-mn.tsv.gz"
   },
   {
    "id": "us-mo",
@@ -336,9 +350,9 @@
     "us-mo"
    ],
    "file": "places-us-mo.tsv.gz",
-   "bytes": 328707,
-   "sha256": "2f019149444563dad422a46d3e9920cc52b3b30cdc39aad554fdb227ea55db3e",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mo.tsv.gz"
+   "bytes": 326772,
+   "sha256": "d8d038e089b911609810e2b9f2ea54c615339c998d6162d75e34fc545752320d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-mo.tsv.gz"
   },
   {
    "id": "us-ms",
@@ -350,9 +364,9 @@
     "us-ms"
    ],
    "file": "places-us-ms.tsv.gz",
-   "bytes": 108980,
-   "sha256": "b4b4b992d064b93c4676f8c3e3ec2156c856623aeef3f87b4374c135139684c2",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ms.tsv.gz"
+   "bytes": 108929,
+   "sha256": "ef4b2875b0df8f648b65d26293d6ee01a940442ec3304bd32334dc583d913800",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ms.tsv.gz"
   },
   {
    "id": "us-mt",
@@ -364,9 +378,9 @@
     "us-mt"
    ],
    "file": "places-us-mt.tsv.gz",
-   "bytes": 144644,
-   "sha256": "f5e836315c16ce5b23b9d3dd1547f8a7888120321db72c813c671bf25695c992",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-mt.tsv.gz"
+   "bytes": 144464,
+   "sha256": "0ea9aca7ae7f47540d97830fd6c8f06713c1be1172bcdd7af1e115a65e327b22",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-mt.tsv.gz"
   },
   {
    "id": "us-nc",
@@ -378,9 +392,9 @@
     "us-nc"
    ],
    "file": "places-us-nc.tsv.gz",
-   "bytes": 694249,
-   "sha256": "d4f43a96ee6fcaa136fb8dc9292e66b0b7b95273d394b4606683bf06b366f4ce",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nc.tsv.gz"
+   "bytes": 693399,
+   "sha256": "0bd7f7d03f88b481faa864e2eef33d238aa276058e5f2793d8ac97d74dd4c43d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nc.tsv.gz"
   },
   {
    "id": "us-nd",
@@ -392,9 +406,9 @@
     "us-nd"
    ],
    "file": "places-us-nd.tsv.gz",
-   "bytes": 44492,
-   "sha256": "8a9ed84e5c6e9be476fea726831670b68df72352671089000542d471659a2650",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nd.tsv.gz"
+   "bytes": 44343,
+   "sha256": "fb7ed55b08754b31a7256be9ed460af611808af8c7da2664aec5e7b4ae8584a7",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nd.tsv.gz"
   },
   {
    "id": "us-ne",
@@ -406,9 +420,9 @@
     "us-ne"
    ],
    "file": "places-us-ne.tsv.gz",
-   "bytes": 116895,
-   "sha256": "ae8624aa665ed5deeb9aeda9e4c3cf60dedb46f253f714c86f4d25c821d78dbe",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ne.tsv.gz"
+   "bytes": 116321,
+   "sha256": "a8d082d670305c2217228a63cde6d334ab286b3ec3e27263e45d75a58ec78420",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ne.tsv.gz"
   },
   {
    "id": "us-nh",
@@ -420,9 +434,9 @@
     "us-nh"
    ],
    "file": "places-us-nh.tsv.gz",
-   "bytes": 166056,
-   "sha256": "a6fa18acbea95a3db9e1f8a169cc8e80e3de454928af7428e8ff5a78bdd91a3a",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nh.tsv.gz"
+   "bytes": 164835,
+   "sha256": "42f5d299af8b9bc6e7e9a0f63ed955d3ce20ef403ba81392ebd8c523e62d8960",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nh.tsv.gz"
   },
   {
    "id": "us-nj",
@@ -434,9 +448,9 @@
     "us-nj"
    ],
    "file": "places-us-nj.tsv.gz",
-   "bytes": 470550,
-   "sha256": "f336d5e6982268b0fad31223526410c2aebf57ffc85fe57d8ba248e75ffdae4d",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nj.tsv.gz"
+   "bytes": 470629,
+   "sha256": "cef9d26f6f8fbf577e99ad80feb235005a9b43b63002cc2a4353ca474c7191cb",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nj.tsv.gz"
   },
   {
    "id": "us-nm",
@@ -448,9 +462,9 @@
     "us-nm"
    ],
    "file": "places-us-nm.tsv.gz",
-   "bytes": 170427,
-   "sha256": "e01f40ac3e29de3a4ca16c62806ecea52c01da01773db534e3edb9cdc01d2122",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nm.tsv.gz"
+   "bytes": 169997,
+   "sha256": "a65faa9f4677591cf11cc0428ab7296536392902876a0c247d82abfe3796c86e",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nm.tsv.gz"
   },
   {
    "id": "us-nv",
@@ -462,9 +476,9 @@
     "us-nv"
    ],
    "file": "places-us-nv.tsv.gz",
-   "bytes": 182441,
-   "sha256": "3f9d29e57026784dbc6c730f8c9ac3a449594a9a623b3968d28bf41d2d424ca9",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-nv.tsv.gz"
+   "bytes": 181078,
+   "sha256": "1ffc34c5e41e1a954674b851bdd71509676c0114ee0f3df2c322f0c94c9693fb",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-nv.tsv.gz"
   },
   {
    "id": "us-ny",
@@ -476,9 +490,9 @@
     "us-ny"
    ],
    "file": "places-us-ny.tsv.gz",
-   "bytes": 1364101,
-   "sha256": "e3438f9b5de70a8b02d361d87c8ec699bfbc3793494de4883470f43c6d206e33",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ny.tsv.gz"
+   "bytes": 1360982,
+   "sha256": "1de83dce3b83a566ff7251eb8a7f7dfa7774c2e4cd6d206acdc757588e0bb2f1",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ny.tsv.gz"
   },
   {
    "id": "us-oh",
@@ -490,9 +504,9 @@
     "us-oh"
    ],
    "file": "places-us-oh.tsv.gz",
-   "bytes": 712850,
-   "sha256": "95035045b46e219b9e157e59cd80df173bbe424454ae638f17cfd0ae144e89ae",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-oh.tsv.gz"
+   "bytes": 707522,
+   "sha256": "69389cdda9cafebf600820456581d6e6a7acdbe3ca42c2f4e745bc6efd8f48ee",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-oh.tsv.gz"
   },
   {
    "id": "us-ok",
@@ -504,9 +518,9 @@
     "us-ok"
    ],
    "file": "places-us-ok.tsv.gz",
-   "bytes": 227144,
-   "sha256": "590fc9f3cecf7af4ec1bfbc59b41e629569cdd2b86105a92de0d75dfad9ce30e",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ok.tsv.gz"
+   "bytes": 227069,
+   "sha256": "4f024e298e6fa656a14b40493070e803e23279007e426f6c7934c57b9e81687c",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ok.tsv.gz"
   },
   {
    "id": "us-or",
@@ -518,9 +532,9 @@
     "us-or"
    ],
    "file": "places-us-or.tsv.gz",
-   "bytes": 492123,
-   "sha256": "31540f76e609d1b71815196908507a302ec878ec04ad6beb04a564fdbfc44e4c",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-or.tsv.gz"
+   "bytes": 490795,
+   "sha256": "ff471dfa41e791df4bb0a37720df0124b730ac2543f0e8102cd324a37a4941e7",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-or.tsv.gz"
   },
   {
    "id": "us-pa",
@@ -532,9 +546,9 @@
     "us-pa"
    ],
    "file": "places-us-pa.tsv.gz",
-   "bytes": 913976,
-   "sha256": "5f77c6eff2208fd1f1a80248ae205b6599dcfcfe6f932cb680f78be5f2ede9b1",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-pa.tsv.gz"
+   "bytes": 911623,
+   "sha256": "e413ae0d6afe2212b601764bc740d9ca995c579ac74ea82ec75e77718e87b180",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-pa.tsv.gz"
   },
   {
    "id": "us-ri",
@@ -546,9 +560,9 @@
     "us-ri"
    ],
    "file": "places-us-ri.tsv.gz",
-   "bytes": 54820,
-   "sha256": "f63c1ac6da02926958bef5fe481d318900aecb7860db2d438067899e7f938c07",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ri.tsv.gz"
+   "bytes": 55037,
+   "sha256": "354fc58c4abebcd631ab70024c21ac708952c527725b00c644ac43e31c098b45",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ri.tsv.gz"
   },
   {
    "id": "us-sc",
@@ -560,9 +574,9 @@
     "us-sc"
    ],
    "file": "places-us-sc.tsv.gz",
-   "bytes": 370407,
-   "sha256": "a9dd993b4816afeebd389a4b8b4657eb24ab2502fcf143231eca7b7804c79935",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-sc.tsv.gz"
+   "bytes": 369689,
+   "sha256": "0f731f0cc4924afd3d36db3e7cbc86cf0bced4aedf350c28893c1b2fb2450624",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-sc.tsv.gz"
   },
   {
    "id": "us-sd",
@@ -574,9 +588,9 @@
     "us-sd"
    ],
    "file": "places-us-sd.tsv.gz",
-   "bytes": 82011,
-   "sha256": "453945215885ac74a004342266017c11e73370d946f5fcf1eafd096b21de2178",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-sd.tsv.gz"
+   "bytes": 81765,
+   "sha256": "eb5aec1b1c540e6f7335ebb0f04aa9244ec588867103bdd96f245551eed79b08",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-sd.tsv.gz"
   },
   {
    "id": "us-tn",
@@ -588,9 +602,9 @@
     "us-tn"
    ],
    "file": "places-us-tn.tsv.gz",
-   "bytes": 359630,
-   "sha256": "5e12b37c3c2ec0c2e63988caa883cf0dbe628fa4cf20643191e071bf974b7e73",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-tn.tsv.gz"
+   "bytes": 358576,
+   "sha256": "71727a366366aa915bddf40aa1222d08a6846d5a23f8aecb815f1c7af50f5fa1",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-tn.tsv.gz"
   },
   {
    "id": "us-tx",
@@ -602,9 +616,9 @@
     "us-tx"
    ],
    "file": "places-us-tx.tsv.gz",
-   "bytes": 1494125,
-   "sha256": "6a7d6fa63152162b06700134b040cb8fe73972c803e6904b4a60ebe429ebd174",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-tx.tsv.gz"
+   "bytes": 1493307,
+   "sha256": "fee8c9ab84ad6076958546f67a0f5125d723a6551cc5dee120c9ae034a9a186d",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-tx.tsv.gz"
   },
   {
    "id": "us-ut",
@@ -616,9 +630,9 @@
     "us-ut"
    ],
    "file": "places-us-ut.tsv.gz",
-   "bytes": 284224,
-   "sha256": "b9d79d34ce897c3dda24c92776e05c867165451ba2318531151bea14db37370c",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-ut.tsv.gz"
+   "bytes": 283995,
+   "sha256": "5b3b03e54667873d73452b1b16191ae3abaeb866b0d1dfd53eecdcad1a59fa9f",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-ut.tsv.gz"
   },
   {
    "id": "us-va",
@@ -630,9 +644,9 @@
     "us-va"
    ],
    "file": "places-us-va.tsv.gz",
-   "bytes": 693712,
-   "sha256": "56308d45a667fd95e4949cc563fee690a9249eb771fa7e60b56cc1cc9634298a",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-va.tsv.gz"
+   "bytes": 692182,
+   "sha256": "542c96101ebddac25596f59cafacba4255e523b898c24858b498480bf9b2d1a6",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-va.tsv.gz"
   },
   {
    "id": "us-vt",
@@ -644,9 +658,9 @@
     "us-vt"
    ],
    "file": "places-us-vt.tsv.gz",
-   "bytes": 73401,
-   "sha256": "8a1bc65e82920c8b88cdd97ba3eef3c3ce726c9361a7687b96bff713d8db9c11",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-vt.tsv.gz"
+   "bytes": 71431,
+   "sha256": "5a822d2af376b49044d5928ad785cd2949bfbe223ba7186f455da0c3fd7b499b",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-vt.tsv.gz"
   },
   {
    "id": "us-wa",
@@ -658,9 +672,9 @@
     "us-wa"
    ],
    "file": "places-us-wa.tsv.gz",
-   "bytes": 813675,
-   "sha256": "55c9988a476c5886a5692499dd264920f23c32fc66b7e14def0bb4150e9cd478",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wa.tsv.gz"
+   "bytes": 813891,
+   "sha256": "1078ad0b6676b7b6c6cb5bf5156cea8ee9bf8a35f635df23679ca6beb9b40725",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-wa.tsv.gz"
   },
   {
    "id": "us-wi",
@@ -672,9 +686,9 @@
     "us-wi"
    ],
    "file": "places-us-wi.tsv.gz",
-   "bytes": 443335,
-   "sha256": "dd76c05ada19b1590bbacd3e22064176c45877f1e1c16737050471d49bf35540",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wi.tsv.gz"
+   "bytes": 440217,
+   "sha256": "f948fcd77f0f63a918910647bc5838d9371e4969a5d083cba66fb2c3848011c1",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-wi.tsv.gz"
   },
   {
    "id": "us-wv",
@@ -686,9 +700,9 @@
     "us-wv"
    ],
    "file": "places-us-wv.tsv.gz",
-   "bytes": 109422,
-   "sha256": "299cefc53a461ebb45db488f01908c3c9b1989c697b55f5ffb1bd79639c534ce",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wv.tsv.gz"
+   "bytes": 106594,
+   "sha256": "805f136b92d3329b888a1432e086d736fa04a3c70e96624a1d4e4825d8c557ca",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-wv.tsv.gz"
   },
   {
    "id": "us-wy",
@@ -700,9 +714,9 @@
     "us-wy"
    ],
    "file": "places-us-wy.tsv.gz",
-   "bytes": 60750,
-   "sha256": "f605f18a4814a815ce6734b5a63c607bd0d208f35caa2f7ec89242749fb94d5c",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/places-us-wy.tsv.gz"
+   "bytes": 60788,
+   "sha256": "b8ad380df02825e9005f2a9243cf689a5972ea2aa673690fd8670f00872cfece",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/places-us-wy.tsv.gz"
   },
   {
    "id": "us",
@@ -714,6 +728,7 @@
     "us-ak",
     "us-al",
     "us-ar",
+    "us-az",
     "us-ca",
     "us-co",
     "us-ct",
@@ -763,9 +778,9 @@
     "us-wy"
    ],
    "file": "fuel-us.tsv.gz",
-   "bytes": 1061058,
-   "sha256": "3cf6094f1496316465670b2fc577d2d1fd6a71b6db809953da4cae339c18d008",
-   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-1/fuel-us.tsv.gz"
+   "bytes": 1081109,
+   "sha256": "3251f95e4b18b973009c02c6a4ab2eddf74f681357f00be88cae7d3465865cb7",
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/fuel-us.tsv.gz"
   }
  ]
 }
