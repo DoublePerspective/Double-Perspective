@@ -781,6 +781,784 @@
    "bytes": 1081109,
    "sha256": "3251f95e4b18b973009c02c6a4ab2eddf74f681357f00be88cae7d3465865cb7",
    "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-places-20261218-5/fuel-us.tsv.gz"
+  },
+  {
+   "id": "us-ak",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Alaska",
+   "nameFr": "Adresses, Alaska",
+   "provinces": [
+    "us-ak"
+   ],
+   "file": "place-addresses-us-ak.tsv.gz",
+   "bytes": 11089,
+   "sha256": "eb10b520cc890b25a5603a35d78f79a5db43bd428358b2ad05f51ad0b1804936",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ak.tsv.gz"
+  },
+  {
+   "id": "us-al",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Alabama",
+   "nameFr": "Adresses, Alabama",
+   "provinces": [
+    "us-al"
+   ],
+   "file": "place-addresses-us-al.tsv.gz",
+   "bytes": 60107,
+   "sha256": "ac4916e3b52b4642e5c35464f6e4fe9079508cb7bf95948f2b4e4270a750691c",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-al.tsv.gz"
+  },
+  {
+   "id": "us-ar",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Arkansas",
+   "nameFr": "Adresses, Arkansas",
+   "provinces": [
+    "us-ar"
+   ],
+   "file": "place-addresses-us-ar.tsv.gz",
+   "bytes": 26873,
+   "sha256": "a0720b8c175277eef1d082c596f43e2c52483ae89ea32e2559683fd80a172d36",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ar.tsv.gz"
+  },
+  {
+   "id": "us-az",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Arizona",
+   "nameFr": "Adresses, Arizona",
+   "provinces": [
+    "us-az"
+   ],
+   "file": "place-addresses-us-az.tsv.gz",
+   "bytes": 104532,
+   "sha256": "0459991d6ef8ad4ba24f30b55947a5f7b81fec50fb539e088faea1c325643b6b",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-az.tsv.gz"
+  },
+  {
+   "id": "us-ca",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, California",
+   "nameFr": "Adresses, California",
+   "provinces": [
+    "us-ca"
+   ],
+   "file": "place-addresses-us-ca.tsv.gz",
+   "bytes": 702519,
+   "sha256": "0ca439c891bb04867d4e4afa6ddfc5587238518e10ee1213cc6c7fc5a478f9b4",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ca.tsv.gz"
+  },
+  {
+   "id": "us-co",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Colorado",
+   "nameFr": "Adresses, Colorado",
+   "provinces": [
+    "us-co"
+   ],
+   "file": "place-addresses-us-co.tsv.gz",
+   "bytes": 155967,
+   "sha256": "861f1dabff73b34666dd35d851857d7c6d1886880d7cb9439a695ab0e7add141",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-co.tsv.gz"
+  },
+  {
+   "id": "us-ct",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Connecticut",
+   "nameFr": "Adresses, Connecticut",
+   "provinces": [
+    "us-ct"
+   ],
+   "file": "place-addresses-us-ct.tsv.gz",
+   "bytes": 92401,
+   "sha256": "645ed789005abea5cba9cc71894931edd274d0fcc87b9c8babb6948311031e24",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ct.tsv.gz"
+  },
+  {
+   "id": "us-dc",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, District of Columbia",
+   "nameFr": "Adresses, District of Columbia",
+   "provinces": [
+    "us-dc"
+   ],
+   "file": "place-addresses-us-dc.tsv.gz",
+   "bytes": 35705,
+   "sha256": "ddace3f156f20d95f812f713b7d6941266b8ba9de580da014642c74c9533e67a",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-dc.tsv.gz"
+  },
+  {
+   "id": "us-de",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Delaware",
+   "nameFr": "Adresses, Delaware",
+   "provinces": [
+    "us-de"
+   ],
+   "file": "place-addresses-us-de.tsv.gz",
+   "bytes": 18754,
+   "sha256": "9e560001d9fd7dee963f8d0d68deacb7a7f45e46c94e1935805830e279fce0ff",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-de.tsv.gz"
+  },
+  {
+   "id": "us-fl",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Florida",
+   "nameFr": "Adresses, Florida",
+   "provinces": [
+    "us-fl"
+   ],
+   "file": "place-addresses-us-fl.tsv.gz",
+   "bytes": 287564,
+   "sha256": "fa9b122aa820ce05f06d03cbd5fd7da341ce7b9056dfc1f4dbd46d66c09b310d",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-fl.tsv.gz"
+  },
+  {
+   "id": "us-fuel",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, U.S. gas stations",
+   "nameFr": "Adresses, stations-service des États-Unis",
+   "provinces": [
+    "us-ak",
+    "us-al",
+    "us-ar",
+    "us-az",
+    "us-ca",
+    "us-co",
+    "us-ct",
+    "us-dc",
+    "us-de",
+    "us-fl",
+    "us-ga",
+    "us-hi",
+    "us-ia",
+    "us-id",
+    "us-il",
+    "us-in",
+    "us-ks",
+    "us-ky",
+    "us-la",
+    "us-ma",
+    "us-md",
+    "us-me",
+    "us-mi",
+    "us-mn",
+    "us-mo",
+    "us-ms",
+    "us-mt",
+    "us-nc",
+    "us-nd",
+    "us-ne",
+    "us-nh",
+    "us-nj",
+    "us-nm",
+    "us-nv",
+    "us-ny",
+    "us-oh",
+    "us-ok",
+    "us-or",
+    "us-pa",
+    "us-ri",
+    "us-sc",
+    "us-sd",
+    "us-tn",
+    "us-tx",
+    "us-ut",
+    "us-va",
+    "us-vt",
+    "us-wa",
+    "us-wi",
+    "us-wv",
+    "us-wy"
+   ],
+   "file": "place-addresses-us-fuel.tsv.gz",
+   "bytes": 317590,
+   "sha256": "032cb7c5fe00bf09658541acd8473d776bf84cc576af2ccb183ce023fdfa96d9",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-fuel.tsv.gz"
+  },
+  {
+   "id": "us-ga",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Georgia",
+   "nameFr": "Adresses, Georgia",
+   "provinces": [
+    "us-ga"
+   ],
+   "file": "place-addresses-us-ga.tsv.gz",
+   "bytes": 124234,
+   "sha256": "9ae2be248a60975d19d5476571db8a67f2970aceaa9256f7dddd50a651955227",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ga.tsv.gz"
+  },
+  {
+   "id": "us-hi",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Hawaii",
+   "nameFr": "Adresses, Hawaii",
+   "provinces": [
+    "us-hi"
+   ],
+   "file": "place-addresses-us-hi.tsv.gz",
+   "bytes": 28915,
+   "sha256": "e96b4202f7be6f622d3fb663170648182d567c486feda56237bc2edd585ad37f",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-hi.tsv.gz"
+  },
+  {
+   "id": "us-ia",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Iowa",
+   "nameFr": "Adresses, Iowa",
+   "provinces": [
+    "us-ia"
+   ],
+   "file": "place-addresses-us-ia.tsv.gz",
+   "bytes": 50431,
+   "sha256": "f2258d18b4d0d4a667c018bcceead2ecc0bb055bb1ea68e0be9c0032066d9b11",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ia.tsv.gz"
+  },
+  {
+   "id": "us-id",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Idaho",
+   "nameFr": "Adresses, Idaho",
+   "provinces": [
+    "us-id"
+   ],
+   "file": "place-addresses-us-id.tsv.gz",
+   "bytes": 30606,
+   "sha256": "95f2ccf7fee71578d63e68aef7375ea225d273b5b70e4c1d4188b8dca52543c9",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-id.tsv.gz"
+  },
+  {
+   "id": "us-il",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Illinois",
+   "nameFr": "Adresses, Illinois",
+   "provinces": [
+    "us-il"
+   ],
+   "file": "place-addresses-us-il.tsv.gz",
+   "bytes": 222984,
+   "sha256": "06a5900d892745c4dee6c07a1129e20f951aef09cb2548200c73199015e8122a",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-il.tsv.gz"
+  },
+  {
+   "id": "us-in",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Indiana",
+   "nameFr": "Adresses, Indiana",
+   "provinces": [
+    "us-in"
+   ],
+   "file": "place-addresses-us-in.tsv.gz",
+   "bytes": 85250,
+   "sha256": "9b8411cd725adc2331bc7d61536b6c8f06c612d6cb6a0a33dd999fc5504842d5",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-in.tsv.gz"
+  },
+  {
+   "id": "us-ks",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Kansas",
+   "nameFr": "Adresses, Kansas",
+   "provinces": [
+    "us-ks"
+   ],
+   "file": "place-addresses-us-ks.tsv.gz",
+   "bytes": 39830,
+   "sha256": "6b972f4b41275f9be4b125ee36579b5515c94a5697cb013dd8422858b31700c8",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ks.tsv.gz"
+  },
+  {
+   "id": "us-ky",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Kentucky",
+   "nameFr": "Adresses, Kentucky",
+   "provinces": [
+    "us-ky"
+   ],
+   "file": "place-addresses-us-ky.tsv.gz",
+   "bytes": 53658,
+   "sha256": "4f91bfb3e0b2defeb827a9e8943f687eb5f4b9115f987392b6b9d9ae05442fe0",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ky.tsv.gz"
+  },
+  {
+   "id": "us-la",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Louisiana",
+   "nameFr": "Adresses, Louisiana",
+   "provinces": [
+    "us-la"
+   ],
+   "file": "place-addresses-us-la.tsv.gz",
+   "bytes": 50992,
+   "sha256": "c7f68827d5d4e6e7e8da08d23ee1760917ec814690bfb79f9bc19c163ce4d69f",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-la.tsv.gz"
+  },
+  {
+   "id": "us-ma",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Massachusetts",
+   "nameFr": "Adresses, Massachusetts",
+   "provinces": [
+    "us-ma"
+   ],
+   "file": "place-addresses-us-ma.tsv.gz",
+   "bytes": 121218,
+   "sha256": "26c11e7e93b29706825cff495b9791ebc33dbf7fa9b05cb08c818e6dcd0ab159",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ma.tsv.gz"
+  },
+  {
+   "id": "us-md",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Maryland",
+   "nameFr": "Adresses, Maryland",
+   "provinces": [
+    "us-md"
+   ],
+   "file": "place-addresses-us-md.tsv.gz",
+   "bytes": 131572,
+   "sha256": "6f451411900a6cc4d1cffeb2a1878fa4cec4cba78778d773f9f38a51d9330e28",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-md.tsv.gz"
+  },
+  {
+   "id": "us-me",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Maine",
+   "nameFr": "Adresses, Maine",
+   "provinces": [
+    "us-me"
+   ],
+   "file": "place-addresses-us-me.tsv.gz",
+   "bytes": 37728,
+   "sha256": "b7a6f753f3ff1c5e1a27f1a80f2a7299500f31a3a819081a880abeb5ed928296",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-me.tsv.gz"
+  },
+  {
+   "id": "us-mi",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Michigan",
+   "nameFr": "Adresses, Michigan",
+   "provinces": [
+    "us-mi"
+   ],
+   "file": "place-addresses-us-mi.tsv.gz",
+   "bytes": 210682,
+   "sha256": "a0f227261dd0b10cfc43374ce62cc7024a53c7953a405fb8aece7b1e8ebc0a00",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-mi.tsv.gz"
+  },
+  {
+   "id": "us-mn",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Minnesota",
+   "nameFr": "Adresses, Minnesota",
+   "provinces": [
+    "us-mn"
+   ],
+   "file": "place-addresses-us-mn.tsv.gz",
+   "bytes": 91405,
+   "sha256": "65698af3fae5730fb171d5a1f90d4ed91deeeb907d4769413ddf7ff5bbb8611f",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-mn.tsv.gz"
+  },
+  {
+   "id": "us-mo",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Missouri",
+   "nameFr": "Adresses, Missouri",
+   "provinces": [
+    "us-mo"
+   ],
+   "file": "place-addresses-us-mo.tsv.gz",
+   "bytes": 87604,
+   "sha256": "4060d3d0016323ed063c9782e8f8cce9b903fd664a39af7798ddf7230fc578cb",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-mo.tsv.gz"
+  },
+  {
+   "id": "us-ms",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Mississippi",
+   "nameFr": "Adresses, Mississippi",
+   "provinces": [
+    "us-ms"
+   ],
+   "file": "place-addresses-us-ms.tsv.gz",
+   "bytes": 22517,
+   "sha256": "3eae4afcfb61fa9dfe7aca932e1d12c4b79802d2a9905288515ace577eb3f139",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ms.tsv.gz"
+  },
+  {
+   "id": "us-mt",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Montana",
+   "nameFr": "Adresses, Montana",
+   "provinces": [
+    "us-mt"
+   ],
+   "file": "place-addresses-us-mt.tsv.gz",
+   "bytes": 20822,
+   "sha256": "3bedf188115b1a407c698d40ad1135c763293d2d521a0dd646662921160fea11",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-mt.tsv.gz"
+  },
+  {
+   "id": "us-nc",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, North Carolina",
+   "nameFr": "Adresses, North Carolina",
+   "provinces": [
+    "us-nc"
+   ],
+   "file": "place-addresses-us-nc.tsv.gz",
+   "bytes": 236536,
+   "sha256": "5c64fa401c7a42db60ce59addca97289da5739f527591baf7ee98d5ebe1dc8f0",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nc.tsv.gz"
+  },
+  {
+   "id": "us-nd",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, North Dakota",
+   "nameFr": "Adresses, North Dakota",
+   "provinces": [
+    "us-nd"
+   ],
+   "file": "place-addresses-us-nd.tsv.gz",
+   "bytes": 8243,
+   "sha256": "df74110a212c5727cf3390094be581c12877a5b9378475293d1578da99ec7b26",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nd.tsv.gz"
+  },
+  {
+   "id": "us-ne",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Nebraska",
+   "nameFr": "Adresses, Nebraska",
+   "provinces": [
+    "us-ne"
+   ],
+   "file": "place-addresses-us-ne.tsv.gz",
+   "bytes": 31009,
+   "sha256": "e1d1d12581809348425419a9a40d14f6485a662b7cb84e621db6c964719638f6",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ne.tsv.gz"
+  },
+  {
+   "id": "us-nh",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, New Hampshire",
+   "nameFr": "Adresses, New Hampshire",
+   "provinces": [
+    "us-nh"
+   ],
+   "file": "place-addresses-us-nh.tsv.gz",
+   "bytes": 28097,
+   "sha256": "4a7487968489be98be9e1187f4599574192bc97c6c5467aa5cd2e12120fcdcd4",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nh.tsv.gz"
+  },
+  {
+   "id": "us-nj",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, New Jersey",
+   "nameFr": "Adresses, New Jersey",
+   "provinces": [
+    "us-nj"
+   ],
+   "file": "place-addresses-us-nj.tsv.gz",
+   "bytes": 125119,
+   "sha256": "904ca1e3a08d412c61e547c03cea189c28458dbd168828b68bbbbad89edd4acc",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nj.tsv.gz"
+  },
+  {
+   "id": "us-nm",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, New Mexico",
+   "nameFr": "Adresses, New Mexico",
+   "provinces": [
+    "us-nm"
+   ],
+   "file": "place-addresses-us-nm.tsv.gz",
+   "bytes": 42211,
+   "sha256": "ad36360fef3925a5bdaac0d9282c1b4438f4eb0a38a28c5ab3d12cf08aaa23c3",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nm.tsv.gz"
+  },
+  {
+   "id": "us-nv",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Nevada",
+   "nameFr": "Adresses, Nevada",
+   "provinces": [
+    "us-nv"
+   ],
+   "file": "place-addresses-us-nv.tsv.gz",
+   "bytes": 38094,
+   "sha256": "cdedc57e530683a0e48fc5440954c3086cc3d696289217024664388e691e0ef6",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-nv.tsv.gz"
+  },
+  {
+   "id": "us-ny",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, New York",
+   "nameFr": "Adresses, New York",
+   "provinces": [
+    "us-ny"
+   ],
+   "file": "place-addresses-us-ny.tsv.gz",
+   "bytes": 569560,
+   "sha256": "18ab7254a922a248a3958a78dd326e9d0f09d846cc0ea65f63d490483b06bb25",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ny.tsv.gz"
+  },
+  {
+   "id": "us-oh",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Ohio",
+   "nameFr": "Adresses, Ohio",
+   "provinces": [
+    "us-oh"
+   ],
+   "file": "place-addresses-us-oh.tsv.gz",
+   "bytes": 163717,
+   "sha256": "261f6f0ed5ad9a6eeae4b65ae418e4a7d4d6660d648121defa9b2719a8b7ff2e",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-oh.tsv.gz"
+  },
+  {
+   "id": "us-ok",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Oklahoma",
+   "nameFr": "Adresses, Oklahoma",
+   "provinces": [
+    "us-ok"
+   ],
+   "file": "place-addresses-us-ok.tsv.gz",
+   "bytes": 35239,
+   "sha256": "e6710d97030615116b04ac6b67a4af4211fe86dfdeaf2def1913170769f6980b",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ok.tsv.gz"
+  },
+  {
+   "id": "us-or",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Oregon",
+   "nameFr": "Adresses, Oregon",
+   "provinces": [
+    "us-or"
+   ],
+   "file": "place-addresses-us-or.tsv.gz",
+   "bytes": 113218,
+   "sha256": "8fe8a93bb47e204000fac12d5122a850f3165ad70bb3fe57f2a3abbc8240289c",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-or.tsv.gz"
+  },
+  {
+   "id": "us-pa",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Pennsylvania",
+   "nameFr": "Adresses, Pennsylvania",
+   "provinces": [
+    "us-pa"
+   ],
+   "file": "place-addresses-us-pa.tsv.gz",
+   "bytes": 265230,
+   "sha256": "516d16d74f2c80dc425e0f31a14c35d1ea6591c23d3f3f9c85430894cd0059bd",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-pa.tsv.gz"
+  },
+  {
+   "id": "us-ri",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Rhode Island",
+   "nameFr": "Adresses, Rhode Island",
+   "provinces": [
+    "us-ri"
+   ],
+   "file": "place-addresses-us-ri.tsv.gz",
+   "bytes": 13343,
+   "sha256": "17d4fe53b6271552f542a301cb3df7dedf3d528e0a65a1b8a15feb0bdcd7d7f1",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ri.tsv.gz"
+  },
+  {
+   "id": "us-sc",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, South Carolina",
+   "nameFr": "Adresses, South Carolina",
+   "provinces": [
+    "us-sc"
+   ],
+   "file": "place-addresses-us-sc.tsv.gz",
+   "bytes": 93453,
+   "sha256": "099462468f56861fa0fe047f3a0231264639150ba48c5f30c3a27a6b6ed441f5",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-sc.tsv.gz"
+  },
+  {
+   "id": "us-sd",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, South Dakota",
+   "nameFr": "Adresses, South Dakota",
+   "provinces": [
+    "us-sd"
+   ],
+   "file": "place-addresses-us-sd.tsv.gz",
+   "bytes": 16503,
+   "sha256": "4222a89fb079d04d4e9d456c5c9cc50bea9546645fc5adfd38cbda502c1874b4",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-sd.tsv.gz"
+  },
+  {
+   "id": "us-tn",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Tennessee",
+   "nameFr": "Adresses, Tennessee",
+   "provinces": [
+    "us-tn"
+   ],
+   "file": "place-addresses-us-tn.tsv.gz",
+   "bytes": 78561,
+   "sha256": "8c56de4e28f091cc470e6ff6e34ed14c46d7ef3c822c3de39d115d7b44e6a676",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-tn.tsv.gz"
+  },
+  {
+   "id": "us-tx",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Texas",
+   "nameFr": "Adresses, Texas",
+   "provinces": [
+    "us-tx"
+   ],
+   "file": "place-addresses-us-tx.tsv.gz",
+   "bytes": 346973,
+   "sha256": "4ae5dd8e9af6ba7ec1a710008e668db388eecdd7fa0269fd4fb55f9a204eb782",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-tx.tsv.gz"
+  },
+  {
+   "id": "us-ut",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Utah",
+   "nameFr": "Adresses, Utah",
+   "provinces": [
+    "us-ut"
+   ],
+   "file": "place-addresses-us-ut.tsv.gz",
+   "bytes": 66292,
+   "sha256": "ebd97d6033f4dbd81493bf7bf138bb1805e812bb283a9d7e667a0363b5874a51",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-ut.tsv.gz"
+  },
+  {
+   "id": "us-va",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Virginia",
+   "nameFr": "Adresses, Virginia",
+   "provinces": [
+    "us-va"
+   ],
+   "file": "place-addresses-us-va.tsv.gz",
+   "bytes": 224821,
+   "sha256": "271d93b7f16e66acc0add404835f7fc27f38d6fb2d0369976af9f90d692c186b",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-va.tsv.gz"
+  },
+  {
+   "id": "us-vt",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Vermont",
+   "nameFr": "Adresses, Vermont",
+   "provinces": [
+    "us-vt"
+   ],
+   "file": "place-addresses-us-vt.tsv.gz",
+   "bytes": 22659,
+   "sha256": "40bb0c5ed5338d6583653292d97878cc20b9c7f90b7bfad3a39128583488c5a6",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-vt.tsv.gz"
+  },
+  {
+   "id": "us-wa",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Washington",
+   "nameFr": "Adresses, Washington",
+   "provinces": [
+    "us-wa"
+   ],
+   "file": "place-addresses-us-wa.tsv.gz",
+   "bytes": 216324,
+   "sha256": "f1c8026275fcf93512c8e39d07b61850336987fa6aad1f3b0c69c056e4af0093",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-wa.tsv.gz"
+  },
+  {
+   "id": "us-wi",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Wisconsin",
+   "nameFr": "Adresses, Wisconsin",
+   "provinces": [
+    "us-wi"
+   ],
+   "file": "place-addresses-us-wi.tsv.gz",
+   "bytes": 108580,
+   "sha256": "155d09d70b4a78069b4e2a735420589f3dbb83217339ae122ef3a41e3f4aeef9",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-wi.tsv.gz"
+  },
+  {
+   "id": "us-wv",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, West Virginia",
+   "nameFr": "Adresses, West Virginia",
+   "provinces": [
+    "us-wv"
+   ],
+   "file": "place-addresses-us-wv.tsv.gz",
+   "bytes": 18755,
+   "sha256": "cd900c530d93d4897dcf7468ace274c32188102e9880e7095fb5dd8a3b63dad4",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-wv.tsv.gz"
+  },
+  {
+   "id": "us-wy",
+   "kind": "place_addresses",
+   "country": "US",
+   "name": "Addresses, Wyoming",
+   "nameFr": "Adresses, Wyoming",
+   "provinces": [
+    "us-wy"
+   ],
+   "file": "place-addresses-us-wy.tsv.gz",
+   "bytes": 11061,
+   "sha256": "0454cf67c2679e49815bf429b3ef68f33bd800aec48381f6109130350e4e273b",
+   "url": "https://doubleperspective.com/gps/place-addresses/place-addresses-us-wy.tsv.gz"
   }
  ]
 }
