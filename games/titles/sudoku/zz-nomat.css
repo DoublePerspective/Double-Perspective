@@ -1,0 +1,6 @@
+/* Zenith & Zero: no play mat over the background picture */
+html body[data-zz-game=solitaire] #board,
+html body[data-zz-game=mahjong] #board,
+html body[data-zz-game=cribbage] #board,
+html body[data-zz-game=sudoku] .board-wrap{background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+html body[data-zz-game=solitaire] #game .zz-board-viewport{flex:1 1 auto!important;max-height:none!important;min-height:0!important}

@@ -1,0 +1,123 @@
+/* Zenith & Zero 2.2: calm, one-screen layout shared by every game. */
+.zz-tidy-hidden{display:none!important}
+#edition{display:none!important}
+.zz-tidy .zz-appearance-toolbar{display:none!important}
+.zz-tidy .zz-language{display:none}
+#zz-sheet .zz-language{display:flex;justify-content:flex-start;margin:0}
+#zz-sheet .zz-language select{flex:1;width:100%;max-width:none;min-height:46px}
+
+/* The gear */
+.zz-gear{flex:none;margin-left:auto;width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;border:1px solid var(--line-strong,rgba(16,40,60,.25));background:var(--surface,rgba(255,255,255,.7));color:var(--ink,#10283c);font:22px/1 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+header .zz-gear,.brand .zz-gear{align-self:center}
+
+/* The sheet */
+#zz-sheet{border:0;border-radius:18px;padding:22px 20px 18px;width:min(360px,calc(100vw - 32px));max-height:calc(100dvh - 48px);box-sizing:border-box;background:var(--surface,#faf7ef);color:var(--ink,#10283c);font-family:inherit;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+#zz-sheet::backdrop{background:rgba(10,20,30,.35)}
+#zz-sheet h2{margin:0 0 14px;font-size:20px}
+#zz-sheet .zz-sheet-rows{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+#zz-sheet .zz-sheet-row,#zz-sheet .zz-sheet-done{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line-strong,rgba(16,40,60,.2));background:transparent;color:inherit;text-align:left;padding:10px 14px;cursor:pointer}
+#zz-sheet .zz-sheet-done{width:100%;text-align:center;font-weight:600;margin-top:6px;background:var(--ink,#10283c);color:var(--surface,#faf7ef);border-color:transparent}
+#zz-sheet[data-mode=menu] [data-when=play],#zz-sheet[data-mode=menu] .zz-sheet-zoom{display:none}
+#zz-sheet[data-mode=play] [data-when=menu],#zz-sheet[data-extra="1"] [data-noextra]{display:none}
+#zz-sheet .zz-sheet-zoom p{margin:4px 0 6px;font-size:13px;opacity:.75}
+#zz-sheet .zz-zoom-controls{justify-content:flex-start;padding:0}
+
+/* While playing: the board comes first */
+.zz-playing header,.zz-playing .brand:not(.topbar),.zz-playing header.brand{display:none!important}
+.zz-playing #adTop,.zz-playing #banner,.zz-playing #adBanner,.zz-pro #banner,.zz-pro #adBanner,.zz-pro #adTop{display:none!important}
+.zz-playing #game>nav,.zz-playing #game .game-top{display:flex;align-items:center;gap:8px}
+.zz-playing #game>nav>div,.zz-playing #game .game-top>div{flex:1;min-width:0}
+.zz-mahjong.zz-playing #game .topbar{grid-template-columns:minmax(0,1fr) auto auto}
+.zz-mahjong.zz-playing #game .topbar>.title{grid-column:1/-1}
+.zz-sudoku.zz-playing #game .topbar{display:flex;align-items:center;gap:6px}.zz-sudoku.zz-playing #game .topbar>.title{flex:1}
+.zz-playing .zz-gear{margin-left:0}
+.zz-tidy main,.zz-tidy #app{padding-top:max(8px,env(safe-area-inset-top))}
+
+/* Crossword: clue list on demand, compact controls */
+.zz-crossword.zz-playing .zz-board-viewport{margin:0 auto;max-width:100%}
+.zz-crossword .clue-columns{display:none}
+.zz-crossword.zz-show-clues .clue-columns{display:grid}
+.zz-crossword.zz-playing #notice{display:none}
+.zz-crossword.zz-playing .tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.zz-crossword.zz-playing .tools button{min-height:40px;padding:6px 10px}
+.zz-crossword.zz-playing .keyboard button{min-height:36px;padding:4px 0}
+.zz-crossword.zz-playing .entry-tools button{min-height:38px;padding:4px 12px}
+.zz-crossword.zz-playing .tools button{font-size:12px}
+.zz-crossword.zz-playing .progress{margin:4px 0}
+.zz-crossword.zz-playing .active-clue{min-height:0;padding:8px 12px}
+
+/* Word search & solitaire: fewer, smaller controls under the board */
+.zz-wordsearch.zz-playing #notice{display:none}
+.zz-solitaire.zz-playing #notice{display:none}
+.zz-solitaire.zz-playing .tools{display:flex;gap:8px;justify-content:center;flex-wrap:nowrap}
+
+/* Nonograms: same font as the rest of the collection, compact picture library */
+@font-face{font-family:'Lexend';src:url('lexend.woff') format('woff');font-display:swap}
+.zz-nonograms,.zz-nonograms button,.zz-nonograms h1,.zz-nonograms h2,.zz-nonograms h3{font-family:'Lexend',system-ui,sans-serif!important}
+.zz-nonograms .library{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+.zz-nonograms .puzzle-card{min-height:0!important;padding:10px 4px!important;aspect-ratio:1}
+.zz-nonograms .puzzle-card small,.zz-nonograms .puzzle-card .unknown{display:none}
+.zz-nonograms .puzzle-card{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.zz-nonograms .puzzle-card strong{font-size:14px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.zz-nonograms .puzzle-card .revealed-art{max-width:70%}
+/* 22-24 pictures per size: six short columns so the whole collection fits one screen */
+.zz-nonograms .library{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+.zz-nonograms .puzzle-card{aspect-ratio:auto!important;height:48px;padding:4px!important}
+.zz-nonograms .puzzle-card .revealed-art{max-height:40px;max-width:80%}
+
+/* Menus on phones: get to the choices without scrolling */
+@media (max-width:520px){
+ .zz-tidy .intro{padding-top:6px!important;padding-bottom:10px!important}
+ .zz-tidy .intro h2{font-size:28px!important;line-height:1.1!important;margin:6px 0!important}
+ .zz-tidy .intro p:not(.eyebrow){display:none}
+ .zz-tidy .themes{gap:8px!important}
+ .zz-tidy .theme-choice{min-height:0!important;padding:12px!important}
+ .zz-tidy .theme-choice small{display:none}
+ .zz-solitaire .choices button,.zz-cribbage .choices button{min-height:0!important;padding-top:12px!important;padding-bottom:12px!important}
+ .zz-solitaire .choices small{display:none}
+ /* Seven card games: two columns so the whole list fits */
+ .zz-solitaire .choices{grid-template-columns:1fr 1fr;gap:8px!important}
+ .zz-solitaire .choices button{gap:10px!important;padding:14px 12px!important}
+ .zz-solitaire .choices button>span:last-child{display:none}
+ .zz-solitaire .choices b{font-size:16px!important}
+}
+
+/* ---- 2.2: one look, everything in the same place ---- */
+/* Menu header: logo · Zenith & Zero · game name · ⚙ */
+.zz-head{display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 8px;max-width:720px;margin:0 auto;box-sizing:border-box;width:100%;font-family:'Lexend',system-ui,sans-serif;color:var(--ink,#10283c)}
+.zz-head-logo{width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden}
+.zz-head-logo img{width:100%;height:100%;object-fit:contain;display:block}
+.zz-head-text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.zz-head-text b{font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.zz-head-text b span{color:var(--amber,#B07D3E)}
+.zz-head-text small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+.zz-playing .zz-head{display:none}
+.zz-gear{width:42px;height:42px;min-width:42px;font-size:20px}
+
+/* Play top bar: ← Menu · title · (Pause) · ⚙, same size and style everywhere */
+.zz-nav{display:flex!important;align-items:center;gap:8px;min-height:52px;margin:0 0 6px!important;padding:0;grid-template-columns:none!important}
+.zz-nav>*{flex:none}
+.zz-nav>:not(button){flex:1!important;min-width:0;text-align:center;grid-column:auto!important}
+.zz-nav .title,.zz-nav #modeTitle,.zz-nav #puzzle-title{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zz-nav #moves{flex:none!important;font-size:12px;opacity:.7}
+.zz-navbtn{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;height:42px;min-width:42px;min-height:0!important;padding:0 14px!important;border-radius:999px!important;border:1px solid var(--line-strong,var(--line,rgba(16,40,60,.25)))!important;background:var(--surface,var(--cell,rgba(255,255,255,.7)))!important;color:var(--ink,#10283c)!important;font:600 14px/1 'Lexend',system-ui,sans-serif!important;box-shadow:none!important;width:auto!important}
+.zz-navbtn svg{width:18px;height:18px}
+.zz-back span[aria-hidden]{font-size:16px}
+.zz-mahjong .zz-nav .title{order:0}
+
+/* Small placeholders that read like clutter */
+.zz-solitaire .pile-caption,.zz-solitaire .stock-slot+.pile>.pile-label{display:none}
+.zz-nonograms #puzzle-number{font-size:13px}
+
+/* Same font everywhere */
+.zz-tidy button,.zz-tidy select,.zz-tidy #zz-sheet{font-family:'Lexend',system-ui,sans-serif}
+/* Short phones: drop the slogan so the choices fit */
+@media (max-width:520px) and (max-height:780px){
+ .zz-crossword .intro h2,.zz-wordsearch .intro h2,.zz-solitaire .intro h2,.zz-cribbage .intro h2,.zz-mahjong .intro h2,.zz-nonograms .intro h2,
+ .zz-crossword .intro .eyebrow,.zz-wordsearch .intro .eyebrow,.zz-solitaire .intro .eyebrow,.zz-cribbage .intro .eyebrow,.zz-mahjong .intro .eyebrow,.zz-nonograms .intro .eyebrow{display:none!important}
+}
+
+/* Crossword in Chinese, Japanese and Korean: answer box and buttons on one row */
+#keyboard:has(> input){display:flex;align-items:stretch;gap:6px;margin:12px 0}
+#keyboard > input{flex:1;min-width:0;width:auto!important;border:1px solid var(--line);border-radius:12px;background:var(--cell,#fff);color:var(--ink)}
+#keyboard:has(> input) > button{flex:0 0 auto;min-width:56px;min-height:48px;padding:0 14px;border-radius:12px;font-size:15px}

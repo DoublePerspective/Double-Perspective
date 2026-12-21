@@ -1,0 +1,101 @@
+/* Zenith & Zero: shared main-screen flow (see zz-home.js) */
+.zz-home-intro{padding:6px 4px 12px}
+.zz-home-intro .eyebrow{display:block;font-size:10px;letter-spacing:2px;color:var(--amber);text-transform:uppercase}
+.zz-home-intro h2{font-size:28px!important;font-weight:400!important;line-height:1.1!important;letter-spacing:-1px;margin:6px 0!important;color:var(--ink)!important}
+.zz-home-intro p{margin:0;line-height:1.7;color:var(--ink-soft,var(--soft));font-size:14px}
+@media (max-width:520px){.zz-home-intro p{display:none}}
+@media (max-width:520px) and (max-height:780px){.zz-home-intro{display:none}}
+#zz-appearance .zz-tile-sets .tile-set-picker{margin:0;padding:0;border:0;background:none}
+#zz-appearance .zz-tile-sets .tile-set-picker>.eyebrow{display:none}
+#zz-appearance .zz-tile-sets .tile-set-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#zz-appearance .zz-tile-sets .tile-set-choice{min-height:0;padding:8px 4px;font-size:12px}
+#zz-appearance .zz-tile-sets .tile-set-choice[aria-pressed=true]{outline:3px solid var(--amber,#926b22);outline-offset:-1px}
+/* Compact Appearance dialog: backgrounds in three columns */
+#zz-appearance .zz-scenes{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#zz-appearance .zz-scenes .zz-scene{height:50px!important;margin-bottom:5px}
+#zz-appearance .zz-scenes button,#zz-appearance .zz-scenes label{font-size:11px!important;line-height:1.2!important;padding:6px!important}
+/* The background shows everywhere except buttons and the play area: no frosted bar behind the bottom buttons */
+html .tools,html .primary-tools,#game>.tools{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border-color:transparent!important}
+/* Word Search main screen fits without scrolling, even with the Continue button: theme cards on one line */
+body[data-zz-game=wordsearch] #themes{margin:14px 0!important;gap:8px!important}
+body[data-zz-game=wordsearch] #themes .theme-choice{display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:52px}
+body[data-zz-game=wordsearch] #themes .theme-choice .symbol{margin:0;font-size:22px;line-height:1;flex:none}
+body[data-zz-game=wordsearch] #themes .theme-choice b{font-size:14px}
+body[data-zz-game=wordsearch] #menu .setting{margin:10px 0!important}
+body[data-zz-game=wordsearch] #directions{margin:6px 0!important}
+body[data-zz-game=wordsearch] #menu footer{margin:16px 0 8px!important}
+/* Sudoku main screen fits without scrolling, even with the Continue button */
+body[data-zz-game=sudoku] .menu{padding-top:12px!important}
+body[data-zz-game=sudoku] .diffs{gap:6px!important;margin-bottom:14px!important}
+body[data-zz-game=sudoku] .diff{padding:8px 16px!important}
+body[data-zz-game=sudoku] .continue{padding-top:12px!important;padding-bottom:12px!important;margin-bottom:12px!important}
+body[data-zz-game=sudoku] .maker{padding-top:12px!important}
+/* Mahjong main screen fits without scrolling */
+body[data-zz-game=mahjong] #home .intro{margin-bottom:10px!important}
+body[data-zz-game=mahjong] #layouts.diffs{gap:6px!important;margin-bottom:12px!important}
+body[data-zz-game=mahjong] #layouts .diff{min-height:0!important;padding:9px 16px!important}
+body[data-zz-game=mahjong] .daily{padding:10px 16px!important;margin:0 0 10px!important}
+body[data-zz-game=mahjong] .maker{padding:8px 0!important}
+/* Nonograms main screen fits without scrolling */
+body[data-zz-game=nonograms] .library-head{margin-top:6px!important}
+body[data-zz-game=nonograms] .library-head h2{margin:6px 0!important;font-size:24px!important}
+body[data-zz-game=nonograms] .filters{margin-bottom:10px!important}
+body[data-zz-game=nonograms] .collection-note{margin:10px 0!important}
+body[data-zz-game=nonograms] footer{padding-top:6px!important}
+/* Every Continue button: one slim line, like Solitaire's */
+#resume,#continue,#continueBtn{min-height:45px!important;padding:12px!important;font-size:15px!important;font-weight:400!important;border-radius:12px!important;line-height:1.4!important}
+#continue.continue:not([hidden]),#continueBtn.continue:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;text-align:center!important}
+#continue.continue>div,#continueBtn.continue>div{display:flex;align-items:baseline;gap:6px;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap}
+#continue.continue b,#continueBtn.continue b{display:inline!important;font-size:15px!important;font-weight:500!important}
+#continue.continue span,#continueBtn.continue span{display:inline!important;font-size:13px!important;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+#continue.continue span::before,#continueBtn.continue span::before{content:"· "}
+#continue.continue svg,#continueBtn.continue svg{width:14px!important;height:14px!important;margin-left:2px!important;flex:none}
+body[data-zz-game=mahjong] #layouts .diff{padding:8px 12px!important;gap:10px!important}
+body[data-zz-game=mahjong] #layouts .diff b{font-size:15px!important}
+body[data-zz-game=mahjong] #layouts .diff small{font-size:11.5px!important;line-height:1.25!important}
+body[data-zz-game=mahjong] .daily b{margin:3px 0!important}
+body[data-zz-game=mahjong] .daily small{font-size:12px!important}
+body[data-zz-game=mahjong] .menu-foot button{min-height:40px!important;padding-top:8px!important;padding-bottom:8px!important}
+body[data-zz-game=mahjong] #home{padding-bottom:4px!important}
+body[data-zz-game=mahjong] #home .intro{padding:0!important;margin:0 0 6px!important}
+body[data-zz-game=mahjong] .continue{margin-bottom:10px!important}
+/* Round 12: narrower phones (display zoom) and shorter screens */
+body[data-zz-game=nonograms] .library-head h2{font-size:22px!important;white-space:nowrap}
+body[data-zz-game=nonograms] .library-head span{white-space:nowrap}
+body[data-zz-game=nonograms] .home-actions button{font-size:13px!important;line-height:1.2!important;padding-top:8px!important;padding-bottom:8px!important;min-height:44px}
+body[data-zz-game=nonograms] #library .puzzle-card{min-height:0!important;height:44px}
+body[data-zz-game=nonograms] #library{gap:6px!important}
+body[data-zz-game=mahjong] #layouts .diff small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-zz-game=mahjong] #layouts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body[data-zz-game=mahjong] #layouts .diff{min-width:0!important;overflow:hidden}
+body[data-zz-game=mahjong] #layouts .diff>*{min-width:0}
+@media (max-height:700px){
+ body[data-zz-game=solitaire] .choices button,body[data-zz-game=solitaire] .choices .choice{padding-top:8px!important;padding-bottom:8px!important}
+ body[data-zz-game=mahjong] .daily span{display:none}
+ body[data-zz-game=nonograms] .collection-note{display:none}
+}
+
+#resume[hidden],#continue[hidden],#continueBtn[hidden]{display:none!important}
+/* Studio credit with the Double Perspective mark (same on every main screen) */
+:root{--dp-warm:#B8893A;--dp-cool:#466854}
+:root[data-theme=dark],html[data-zz-theme=midnight]{--dp-warm:#D3A86A;--dp-cool:#8FB39B}
+.zz-credit{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-size:12.5px!important;color:var(--ink-soft,#6E6253)!important}
+.zz-credit .zz-dpmark{width:20px;height:20px;flex:none}
+body[data-zz-game=wordsearch] #game .words{padding:10px 4px!important;gap:4px 8px!important}
+/* Game screens on shorter phones: never scroll */
+@media (max-height:780px){
+ body[data-zz-game=nonograms] #game .tip{display:none!important}
+ body[data-zz-game=nonograms] #game .message{margin:6px 0!important;min-height:0!important}
+}
+@media (max-height:680px){
+ body[data-zz-game=crossword] #game .active-clue{margin-bottom:6px!important}
+ body[data-zz-game=crossword] #game .entry-tools{margin:4px 0!important}
+ body[data-zz-game=crossword] #game #keyboard{margin-top:4px!important}
+ body[data-zz-game=crossword] #game #keyboard .key-row button{min-height:32px!important;height:32px!important}
+}
+
+/* Picture collection: a solved picture fits inside its box (it was 72px tall in a 44px box) */
+body[data-zz-game=nonograms] #library .puzzle-card:has(.revealed-art){padding:4px!important;gap:0!important;overflow:hidden}
+body[data-zz-game=nonograms] #library .puzzle-card .revealed-art{display:block!important;width:34px!important;height:34px!important;max-width:none!important;max-height:none!important;flex:none;margin:auto}
+body[data-zz-game=nonograms] #library .puzzle-card .revealed-art svg{display:block;width:100%;height:100%}
+body[data-zz-game=nonograms] #library .puzzle-card:has(.revealed-art) strong{display:none}
