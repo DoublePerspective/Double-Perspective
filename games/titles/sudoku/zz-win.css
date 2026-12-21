@@ -1,0 +1,38 @@
+/* Zenith & Zero: fuller victory moment (see zz-win.js) */
+.zz-victory .zz-victory-confetti{display:none!important}
+/* held back while the board celebrates: invisible and see-through */
+.zz-victory.zz-victory-wait{opacity:0!important;pointer-events:none}
+.zz-victory.zz-victory-wait::backdrop{background:transparent!important;backdrop-filter:none!important}
+.zz-victory{transition:opacity .35s ease}
+.zz-victory.zz-victory-enter{animation:zz-card-rise .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zz-card-rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+/* warm glow behind the card */
+.zz-victory.zz-victory-glow::backdrop{background:radial-gradient(120% 70% at 50% 30%,#e3b04b55,#0815179e 60%,#081517c4)!important;backdrop-filter:blur(5px)}
+/* the zenith sun */
+.zz-victory .zz-victory-medal.zz-sun{position:relative;width:104px;height:104px;margin:-6px auto 10px}
+.zz-sun .zz-sun-rays{position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#e3b04b55 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,transparent 38%,#000 40%,transparent 70%);mask:radial-gradient(circle,transparent 38%,#000 40%,transparent 70%);opacity:0}
+.zz-sun .zz-sun-disc{position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff1c9,#f2cf7e 45%,#e3b04b 75%,#c99a3e);box-shadow:0 0 34px #e3b04b99;transform:translateY(30px) scale(.6);opacity:0}
+.zz-sun svg{position:absolute;inset:0;z-index:2}
+.zz-sun svg circle{fill:none!important;stroke:none!important}
+.zz-sun svg path{stroke:#fff!important;stroke-width:8!important}
+.zz-victory-enter .zz-sun .zz-sun-disc{animation:zz-sun-up .9s cubic-bezier(.2,.8,.2,1) .05s forwards}
+.zz-victory-enter .zz-sun .zz-sun-rays{animation:zz-rays-in .9s ease .35s forwards,zz-rays-turn 24s linear .35s infinite}
+.zz-victory-enter .zz-sun svg path{animation:zz-victory-check .6s .6s ease forwards!important}
+@keyframes zz-sun-up{to{transform:none;opacity:1}}
+@keyframes zz-rays-in{to{opacity:1}}
+@keyframes zz-rays-turn{to{rotate:360deg}}
+/* personal note */
+.zz-victory .zz-victory-record{margin:6px auto 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.zz-victory .zz-victory-record b{display:inline-block;padding:5px 14px;border-radius:999px;background:linear-gradient(90deg,#f2cf7e,#e3b04b);color:#3a2c10;font-size:13px;font-weight:600;letter-spacing:.01em;box-shadow:0 3px 10px #b8893a44}
+.zz-victory .zz-victory-record span{font-size:12px;color:var(--win-muted)}
+.zz-victory-enter .zz-victory-record b{animation:zz-ribbon .5s .75s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes zz-ribbon{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+/* next step: one big button, menu smaller */
+.zz-victory .zz-victory-actions{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+.zz-victory .zz-victory-actions .zz-victory-menu{background:transparent!important;border:none!important;box-shadow:none!important;min-height:40px;color:var(--win-muted)!important;font-weight:500!important;text-decoration:underline;text-underline-offset:3px}
+.zz-victory .zz-victory-prompt{display:none}
+/* drifting flecks */
+.zz-flecks{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;pointer-events:none;overflow:hidden;z-index:2147483000}
+.zz-flecks i{position:absolute;top:-24px;border-radius:2px 7px;opacity:0;animation:zz-fleck var(--d) ease-in var(--delay) forwards}
+@keyframes zz-fleck{0%{opacity:0;transform:translate(0,0) rotate(var(--r))}10%{opacity:.95}100%{opacity:0;transform:translate(var(--sway),105vh) rotate(calc(var(--r) + 300deg))}}
+@media (prefers-reduced-motion:reduce){.zz-sun .zz-sun-disc,.zz-sun .zz-sun-rays{opacity:1;transform:none;animation:none!important}.zz-flecks{display:none}}

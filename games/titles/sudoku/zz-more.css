@@ -1,0 +1,12 @@
+/* Zenith & Zero: "More Zenith & Zero games" row (zz-more.js) */
+.zz-more{display:block;box-sizing:border-box;width:100%;flex:0 0 auto;align-self:stretch;grid-column:1/-1;margin:18px auto 6px;max-width:520px;padding:0 6px;text-align:center}
+.zz-more-title{margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:600}
+.zz-more-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px}
+.zz-more-row a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:inherit;min-width:0;padding:4px 0;border-radius:12px}
+.zz-more-row a:active{background:rgba(127,127,127,.15)}
+.zz-more-row img{width:44px;height:44px;border-radius:11px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.zz-more-row span{font-size:.7rem;line-height:1.2;max-width:100%;overflow-wrap:normal;word-break:keep-all;hyphens:none}
+body.zz-playing .zz-more{display:none}
+/* Sudoku's menu is a full-height column with the studio credit pinned to the bottom: keep the block and the credit together down there */
+body[data-zz-game="sudoku"] .zz-more{margin-top:auto;padding-top:18px}
+body[data-zz-game="sudoku"] .zz-more+.zz-credit{margin-top:0;padding-top:12px}

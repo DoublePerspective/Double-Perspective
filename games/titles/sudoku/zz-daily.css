@@ -1,0 +1,5 @@
+/* Sudoku daily puzzle card: same card as the difficulty list, gold calendar mark, a little space before "New puzzle". */
+.zz-daily{width:100%;margin:0 0 10px}
+.zz-daily .zz-daily-ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--gold,var(--accent));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zz-daily.done .zz-daily-ic{stroke:var(--accent)}
+.zz-daily .best{color:var(--accent)!important;font-weight:500}
