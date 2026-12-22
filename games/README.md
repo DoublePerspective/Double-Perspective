@@ -15,3 +15,7 @@ The Sudoku web build contains the AdSense H5 Games tag for publisher `pub-632651
 - Before adding all seven full bundles, create a neutral R2 bucket such as `games` and expose it through a cacheable custom hostname such as `play-assets.doubleperspective.com`.
 - Put versioned large/shared media under that hostname; keep launch pages and manifests in this directory.
 
+
+## Valentine’s Chaos
+
+Added to the English/French catalogue as **Web edition in preparation**. The bilingual marketing page uses current game art and accurately distinguishes internal Android testing from a public release. Browser ad support is planned through the same AdSense H5 setup; it is not live and no revenue is claimed. `valentines-chaos.json` records this status. Browser preparation and commercial acceptance records live in the ValentineVillage source project. Do not change the card to Play until browser layout, save/resume, hints and approved real ad callbacks have been validated.

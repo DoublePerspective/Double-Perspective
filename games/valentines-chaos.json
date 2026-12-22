@@ -1,0 +1,12 @@
+{
+  "id": "valentines-chaos",
+  "title": "Valentine's Chaos",
+  "status": "in-preparation",
+  "page": "../valentines-chaos.html",
+  "android": "internal-testing",
+  "browserAds": "planned-h5-pending-approval",
+  "language": "en",
+  "scenes": 10,
+  "storyFindsPerScene": 12,
+  "replayObjectPool": 306
+}
