@@ -1,11 +1,6 @@
 name: Compact terrain packs
 on:
-  push:
-    paths:
-      - '.github/workflows/compact-terrain.yml'
-      - 'tools/terrain/build_compact.py'
-      - 'tools/terrain/compact_sources.json'
-      - 'tools/terrain/compact_catalog.py'
+  # Started by hand only: GitHub runs path-filtered workflows on any push too large to diff.
   workflow_dispatch:
 permissions:
   contents: write

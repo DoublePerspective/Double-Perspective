@@ -2,10 +2,7 @@ name: Build terrain packs (Gravel & Pavement Scout)
 # Terrain-shading overlays from Natural Resources Canada elevation (Open Government Licence – Canada),
 # one PMTiles file per province/territory, published as a GitHub release for the map-pack admin to import.
 on:
-  push:
-    paths:
-      - '.github/workflows/terrain-packs.yml'
-      - 'tools/terrain/build_terrain.py'
+  # Started by hand only: GitHub runs path-filtered workflows on any push too large to diff.
   workflow_dispatch:
     inputs:
       provinces:
