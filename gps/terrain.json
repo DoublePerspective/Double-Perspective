@@ -1061,7 +1061,7 @@
         "us-wv",
         "us-wy"
       ],
-      "url": "https://doubleperspective.com/gps/layers/trails-forest-us.pmtiles"
+      "url": "https://raw.githubusercontent.com/DoublePerspective/Double-Perspective/696c7a9ebaef544a7999bd0dc11ed39e580ef090/gps/layers/trails-forest-us.pmtiles"
     }
   ]
 }
