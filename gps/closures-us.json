@@ -1,0 +1,14 @@
+{
+ "note": "U.S. state DOT work-zone feeds (WZDx) from the U.S. DOT registry that need no key and declare CC0. The app checks the licence in each feed again.",
+ "feeds": [
+  {"state": "us-wi", "name": "Wisconsin DOT", "url": "https://511wi.gov/api/wzdx"},
+  {"state": "us-mo", "name": "Missouri DOT", "url": "https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json"},
+  {"state": "us-ks", "name": "Kansas DOT", "url": "https://kscars.kandrive.gov/carsapi_v1/api/wzdx"},
+  {"state": "us-mn", "name": "Minnesota DOT", "url": "https://mn.carsprogram.org/carsapi_v1/api/wzdx"},
+  {"state": "us-in", "name": "Indiana DOT", "url": "https://in.carsprogram.org/carsapi_v1/api/wzdx"},
+  {"state": "us-ms", "name": "Mississippi DOT", "url": "https://api.mdottraffic.com/prod/v3/data/wzdx"},
+  {"state": "us-sd", "name": "South Dakota DOT", "url": "https://sd.cdn.iteris-atis.com/wzdx/sd_wzdx_v1.geojson"},
+  {"state": "us-nd", "name": "North Dakota DOT", "url": "https://travelfiles.dot.nd.gov/geojson_nc/wzdx_geojson.json"},
+  {"state": "us-md", "name": "Maryland DOT", "url": "https://filter.ritis.org/wzdx_v4.1/mdot.geojson"}
+ ]
+}
