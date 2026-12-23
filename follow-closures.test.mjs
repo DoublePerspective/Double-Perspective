@@ -34,5 +34,6 @@ test('with the Ontario key only full closures come back, and the key never leave
   assert.ok(fetches[0].startsWith('https://511on.ca/api/v2/get/event?key=secret-key'));
   assert.equal(body.closures.length, 1);
   assert.equal(body.closures[0].road, 'Hwy 41');
+  assert.equal(body.closures[0].full, true);
   assert.ok(!JSON.stringify(body).includes('secret-key'));
 });

@@ -936,7 +936,10 @@ async function closures(env, ctx, url) {
         if (!closed) continue;
         out.push({ prov: s.prov, source: s.name, lat: e.Latitude, lon: e.Longitude, poly: e.EncodedPolyline || null,
           road: e.RoadwayName || "", title: (e.EventSubType || e.EventType || "Closure").toString(),
-          detail: e.Description || "", until: e.PlannedEndDate || null });
+          detail: e.Description || "", until: e.PlannedEndDate || null,
+          // For routing around it, the app needs to know it is the whole road and already in force.
+          full: e.IsFullClosure === true, from: e.StartDate || null, way: e.DirectionOfTravel || "",
+          recurs: e.RecurrenceText || "" });
       }
     } catch (error) { console.error(s.prov, error); }
   }
