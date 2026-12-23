@@ -1,8 +1,8 @@
 {
-  "id": "valentines-chaos",
-  "title": "Valentine's Chaos",
+  "id": "holiday-chaos",
+  "title": "Holiday Chaos",
   "status": "in-preparation",
-  "page": "../valentines-chaos.html",
+  "page": "../holiday-chaos.html",
   "android": "internal-testing",
   "browserAds": "planned-h5-pending-approval",
   "language": "en",
