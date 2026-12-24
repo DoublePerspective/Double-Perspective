@@ -23,6 +23,8 @@ App calls use `Authorization: Bearer <token>` from registration. Times are milli
 
 Server-side alerts (cron every 5 min): "no news" 2 intervals + 15 min after the last check-in (or the end of a pause); alarm 30 min after `expectedReturn`, otherwise 2 h (15/30 min) or 3 h (60 min). A check-in after an alert sends "back in touch".
 
+`POST /api/rides/<id>/jolt` `{lat?, lon?}`: the phone felt a crash-like jolt and is asking the rider. `{clear: true}` once answered or riding on. Sent only when ride limits say `joltBackup: true`. Not cleared within 3 minutes (checked every minute), followers get an alarm: state `alarm` with `jolt: true` (also `jolt: "1"` in the push data).
+
 ## Followers
 | Call | Notes |
 |---|---|

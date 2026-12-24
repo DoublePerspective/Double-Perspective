@@ -20,6 +20,11 @@ const GROUP_MAX = 20;
 const GROUP_WRONG_CODES = 10;        // wrong join codes a phone may try in an hour
 const GROUP_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L: codes are read out loud
 const GROUP_INVITE = /^\/g\/([A-HJKMNP-Z2-9]{6})$/i; // the letters above, as a link
+const JOLT_WAIT = 3 * 60_000; // the app's own countdown is one minute
+const CLOCK_SLACK = 30_000; // phone and server clocks
+const RODE_ON_METRES = 100; // further than a parked phone's GPS wanders
+const ALARMS = ["no_answer", "help", "jolt"];
+const metresApart = (a, b) => Math.hypot((b.lat - a.lat) * 111_000, (b.lon - a.lon) * 111_000 * Math.cos(a.lat * Math.PI / 180));
 const GROUP_ROUTE_MAX = 60_000;      // characters of a shared route (Google encoded polyline)
 
 const SECURITY_HEADERS = {
@@ -45,6 +50,9 @@ export default {
 
   async scheduled(event, env, ctx) {
     await ensureSchema(env);
+    await checkJolts(env, Date.now());
+    // Overdue rides and the clean-up only need a look every five minutes.
+    if (event.cron && new Date(event.scheduledTime).getUTCMinutes() % 5 !== 0) return;
     await checkOverdue(env);
     await cleanUp(env);
   },
@@ -111,7 +119,7 @@ async function route(request, env, ctx) {
   if (path === "/api/pro" && method === "POST") return verifyPro(env, rider, await body(request));
 
   if (path === "/api/rides" && method === "POST") return startRide(env, rider, await body(request));
-  m = path.match(/^\/api\/rides\/(\d+)\/(checkins|pause|alert|end|route)$/);
+  m = path.match(/^\/api\/rides\/(\d+)\/(checkins|pause|alert|end|route|jolt)$/);
   if (m && method === "POST") {
     const ride = await ownRide(env, rider, Number(m[1]));
     const data = await body(request);
@@ -119,6 +127,7 @@ async function route(request, env, ctx) {
     if (m[2] === "pause") return pauseRide(env, ride, data);
     if (m[2] === "alert") return alertNow(env, ride, data);
     if (m[2] === "route") return setRoute(env, ride, data);
+    if (m[2] === "jolt") return joltRide(env, ride, data);
     return endRide(env, ride, data);
   }
 
@@ -159,6 +168,7 @@ let schemaReady = false;
 async function ensureSchema(env) {
   if (schemaReady) return;
   await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS jolts (ride_id INTEGER PRIMARY KEY, t INTEGER NOT NULL, lat REAL, lon REAL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS riders (id INTEGER PRIMARY KEY AUTOINCREMENT, token_hash TEXT NOT NULL UNIQUE, name TEXT NOT NULL, lang TEXT NOT NULL DEFAULT 'en', fcm_token TEXT, created INTEGER NOT NULL, seen INTEGER NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS rides (id INTEGER PRIMARY KEY AUTOINCREMENT, rider_id INTEGER NOT NULL, started INTEGER NOT NULL, ended INTEGER, interval_min INTEGER NOT NULL, expected_return INTEGER, last_at INTEGER NOT NULL, last_lat REAL, last_lon REAL, last_kind TEXT, battery INTEGER, pause_until INTEGER, pause_kind TEXT, nonews_sent INTEGER NOT NULL DEFAULT 0, alarm_sent INTEGER NOT NULL DEFAULT 0)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS rides_rider ON rides (rider_id, started)"),
@@ -221,7 +231,8 @@ async function limitsFor(env, rider) {
   const sub = await env.DB.prepare("SELECT MAX(expires) AS until FROM subscriptions WHERE rider_id = ?").bind(rider.id).first();
   const proUntil = sub && sub.until > Date.now() ? sub.until : null;
   const pro = !config.enforced || proUntil !== null;
-  const base = { earlyAccess: !config.enforced, proUntil };
+  // joltBackup: the app only reports jolts to a server that says it can act on them.
+  const base = { earlyAccess: !config.enforced, proUntil, joltBackup: true };
   return pro
     ? { ...base, pro: true, intervals: INTERVALS, maxFollowers: 999, fullPath: true }
     : { ...base, pro: false, intervals: [30, 60], maxFollowers: 1, fullPath: false };
@@ -444,6 +455,19 @@ async function postCheckins(env, ride, data) {
     await env.DB.batch(tracks.map((poly, i) => stmt.bind(ride.id, now * 100 + i, poly)));
   }
   const last = points.reduce((a, b) => (b.t > a.t ? b : a));
+  // A phone lying still keeps checking in: only "I'm OK", or positions from further on, settle a jolt or an alarm.
+  const rodeOn = (spot, after) => spot.lat !== null && points.some((p) => p.kind === "move" && p.t > after && metresApart(spot, p) > RODE_ON_METRES);
+  const jolt = await env.DB.prepare("SELECT t, lat, lon FROM jolts WHERE ride_id = ?").bind(ride.id).first();
+  if (jolt && (points.some((p) => p.kind === "ok" && p.t > jolt.t - CLOCK_SLACK) || rodeOn(jolt, jolt.t))) await clearJolt(env, ride.id);
+  if (ALARMS.includes(ride.last_kind)) {
+    const raised = await env.DB.prepare("SELECT MAX(t) AS t FROM points WHERE ride_id = ? AND kind IN ('no_answer', 'help', 'jolt')").bind(ride.id).first();
+    // "I'm OK" carries the time of the last GPS fix, which on a parked bike can be older than the alarm itself.
+    const ok = points.some((p) => p.kind === "ok" && p.t >= ride.last_at - CLOCK_SLACK);
+    if (!ok && !rodeOn({ lat: ride.last_lat, lon: ride.last_lon }, raised?.t ?? ride.last_at)) {
+      await env.DB.prepare("UPDATE rides SET battery = COALESCE(?, battery) WHERE id = ?").bind(battery(data.battery), ride.id).run();
+      return json({ ok: true, accepted: points.length });
+    }
+  }
   const wasOverdue = ride.nonews_sent || ride.alarm_sent;
   await env.DB.prepare(
     "UPDATE rides SET last_at = MAX(last_at, ?), last_lat = ?, last_lon = ?, last_kind = ?, battery = COALESCE(?, battery), nonews_sent = 0, alarm_sent = 0" +
@@ -465,6 +489,7 @@ async function pauseRide(env, ride, data) {
   if (!until) fail(400, "until must be between 5 minutes and 24 hours from now");
   const point = validPoint({ ...data, kind, t: now, note: undefined });
   if (point) await insertPoints(env, ride.id, [point]);
+  await clearJolt(env, ride.id);
   await env.DB.prepare(
     "UPDATE rides SET pause_until = ?, pause_kind = ?, last_at = ?, last_kind = ?, last_lat = COALESCE(?, last_lat), last_lon = COALESCE(?, last_lon), nonews_sent = 0, alarm_sent = 0 WHERE id = ?"
   ).bind(until, kind, now, kind, point?.lat ?? null, point?.lon ?? null, ride.id).run();
@@ -478,11 +503,59 @@ async function alertNow(env, ride, data) {
   const kind = data && data.help === true ? "help" : "no_answer";
   const point = validPoint({ ...data, kind, t: now });
   if (point) await insertPoints(env, ride.id, [point]);
+  await clearJolt(env, ride.id);
   await env.DB.prepare("UPDATE rides SET last_kind = ?, last_lat = COALESCE(?, last_lat), last_lon = COALESCE(?, last_lon), alarm_sent = 1, nonews_sent = 1, pause_until = NULL WHERE id = ?")
     .bind(kind, point?.lat ?? null, point?.lon ?? null, ride.id).run();
   const rider = await env.DB.prepare("SELECT * FROM riders WHERE id = ?").bind(ride.rider_id).first();
   await notifyFollowers(env, rider, { type: kind, rideId: ride.id });
   return json({ ok: true });
+}
+
+/**
+ * The phone felt a crash-like jolt and is asking "Did you fall?". If nothing more is heard (the phone broke, died or
+ * lost signal), checkOverdue tells followers. `{clear: true}`: the rider answered or rode off.
+ */
+async function joltRide(env, ride, data) {
+  if (ride.ended) fail(409, "ride already ended");
+  const now = Date.now();
+  if (data.clear === true) {
+    await clearJolt(env, ride.id);
+    if (ride.last_kind === "jolt") {
+      // Followers were already told: give them the all-clear.
+      await env.DB.prepare("UPDATE rides SET last_kind = 'ok', last_at = ?, nonews_sent = 0, alarm_sent = 0 WHERE id = ?").bind(now, ride.id).run();
+      const rider = await env.DB.prepare("SELECT * FROM riders WHERE id = ?").bind(ride.rider_id).first();
+      await notifyFollowers(env, rider, { type: "back", rideId: ride.id });
+    }
+    return json({ ok: true });
+  }
+  // Followers already have an alarm from the rider or from a missed answer: don't replace it.
+  if (ride.last_kind === "no_answer" || ride.last_kind === "help") return json({ ok: true });
+  const point = validPoint({ lat: data.lat, lon: data.lon, t: now });
+  await env.DB.prepare("INSERT INTO jolts (ride_id, t, lat, lon) VALUES (?, ?, ?, ?) ON CONFLICT(ride_id) DO UPDATE SET t = excluded.t, lat = excluded.lat, lon = excluded.lon")
+    .bind(ride.id, now, point?.lat ?? null, point?.lon ?? null).run();
+  return json({ ok: true });
+}
+
+async function clearJolt(env, rideId) {
+  await env.DB.prepare("DELETE FROM jolts WHERE ride_id = ?").bind(rideId).run();
+}
+
+/** Jolts nothing was heard after: the rider may be hurt and the phone unable to say so. */
+async function checkJolts(env, now) {
+  const { results } = await env.DB.prepare(
+    "SELECT j.ride_id, j.t, j.lat, j.lon, r.rider_id FROM jolts j JOIN rides r ON r.id = j.ride_id WHERE r.ended IS NULL AND j.t <= ?"
+  ).bind(now - JOLT_WAIT).all();
+  for (const jolt of results) {
+    // Claimed before anyone is told, so two runs at once can't send it twice.
+    if (!(await env.DB.prepare("DELETE FROM jolts WHERE ride_id = ? AND t = ? RETURNING ride_id").bind(jolt.ride_id, jolt.t).first())) continue;
+    if (jolt.lat !== null) await insertPoints(env, jolt.ride_id, [{ t: jolt.t, lat: jolt.lat, lon: jolt.lon, kind: "jolt" }]);
+    await env.DB.prepare(
+      "UPDATE rides SET last_kind = 'jolt', last_at = MAX(last_at, ?), last_lat = COALESCE(?, last_lat), last_lon = COALESCE(?, last_lon), pause_until = NULL, nonews_sent = 1, alarm_sent = 1 WHERE id = ?"
+    ).bind(jolt.t, jolt.lat, jolt.lon, jolt.ride_id).run();
+    const rider = await env.DB.prepare("SELECT * FROM riders WHERE id = ?").bind(jolt.rider_id).first();
+    // Sent as an alarm so that older copies of the app still ring; newer ones read the jolt flag.
+    await notifyFollowers(env, rider, { type: "alarm", jolt: true, rideId: jolt.ride_id });
+  }
 }
 
 /** The planned route (replaces the previous one; an empty poly removes it). */
@@ -503,6 +576,7 @@ async function endRide(env, ride, data) {
   const now = Date.now();
   const point = validPoint({ ...data, kind: "end", t: now });
   if (point) await insertPoints(env, ride.id, [point]);
+  await clearJolt(env, ride.id);
   await env.DB.prepare("UPDATE rides SET ended = ?, last_at = ?, last_kind = 'end', last_lat = COALESCE(?, last_lat), last_lon = COALESCE(?, last_lon) WHERE id = ?")
     .bind(now, now, point?.lat ?? null, point?.lon ?? null, ride.id).run();
   const rider = await env.DB.prepare("SELECT * FROM riders WHERE id = ?").bind(ride.rider_id).first();
@@ -767,6 +841,7 @@ function rideState(ride, now = Date.now()) {
   if (ride.ended) return { state: "ended" };
   const t = timings(ride);
   if (ride.last_kind === "no_answer" || ride.last_kind === "help") return { state: ride.last_kind, since: ride.last_at };
+  if (ride.last_kind === "jolt") return { state: "alarm", jolt: true, since: ride.last_at };
   if (ride.pause_until && ride.pause_until > now) return { state: "paused", until: ride.pause_until, kind: ride.pause_kind };
   if (now >= t.alarmAt) return { state: "alarm", since: ride.last_at };
   if (now >= t.noNewsAt) return { state: "no_news", since: ride.last_at };
@@ -845,6 +920,7 @@ async function cleanUp(env) {
     env.DB.prepare("DELETE FROM report_votes WHERE report_id IN (SELECT id FROM reports WHERE expires < ?)").bind(now - DAY),
     env.DB.prepare("DELETE FROM reports WHERE expires < ?").bind(now - DAY),
     env.DB.prepare("DELETE FROM route_reports WHERE created < ?").bind(now - 180 * DAY),
+    env.DB.prepare("DELETE FROM jolts WHERE t < ?").bind(now - DAY),
     // Group rides end after a day.
     env.DB.prepare("DELETE FROM group_members WHERE group_id IN (SELECT id FROM ride_groups WHERE expires < ?)").bind(now),
     env.DB.prepare("DELETE FROM ride_groups WHERE expires < ?").bind(now),
@@ -893,7 +969,7 @@ async function notifyFollowers(env, rider, event) {
     `SELECT f.id AS follow_id, r.fcm_token FROM follows f JOIN riders r ON r.id = f.follower_id WHERE f.link_id IN (${marks}) AND r.fcm_token IS NOT NULL`
   ).bind(...ids).all();
   for (const app of apps) {
-    await sendFcm(env, app.fcm_token, { type: event.type, followId: String(app.follow_id), riderId: String(rider.id), riderName: rider.name, rideId: String(event.rideId ?? ""), at: String(now) })
+    await sendFcm(env, app.fcm_token, { type: event.type, followId: String(app.follow_id), riderId: String(rider.id), riderName: rider.name, rideId: String(event.rideId ?? ""), at: String(now), ...(event.jolt ? { jolt: "1" } : {}) })
       .catch((e) => console.warn("fcm", e.message));
   }
 }

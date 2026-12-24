@@ -90,11 +90,11 @@ document.documentElement.lang = es ? "es" : fr ? "fr" : "en";
 const T = es ? {
   title: (n) => "Recorrido de " + n, idle: "No hay ningún recorrido en curso", riding: "En marcha", paused: "En una pausa", ended: "Llegó a casa · recorrido terminado",
   no_news: "Sin noticias desde hace un rato", alarm: "Sin noticias — alerta", no_answer: "No respondió a «¿Todo bien?»", help: "Pidió ayuda",
-  since: "Últimas noticias", next: "Próximo aviso de seguimiento previsto hacia las", back: "Regreso previsto hacia las", until: "hasta aproximadamente las",
+  since: "Últimas noticias", jolt: "Sin noticias desde un golpe fuerte", next: "Próximo aviso de seguimiento previsto hacia las", back: "Regreso previsto hacia las", until: "hasta aproximadamente las",
   noSignal: "Probablemente no tiene cobertura móvil.", call: "Intenta llamarle. Si te preocupa su seguridad, llama al 911 e indica la última ubicación.",
   last: "Última ubicación", battery: "Batería", events: "Paradas y eventos", none: "Todavía no hay eventos.",
   plan: "Línea azul discontinua: ruta prevista.",
-  kinds: { start:"Salida", stop:"Parada", fuel:"Repostaje", restaurant:"Comida", camp:"Acampada nocturna", pause:"Pausa", ok:"Todo bien", end:"Llegada", no_answer:"Sin respuesta a «¿Todo bien?»", help:"Petición de ayuda", battery:"Batería baja" },
+  kinds: { jolt:"Golpe fuerte", start:"Salida", stop:"Parada", fuel:"Repostaje", restaurant:"Comida", camp:"Acampada nocturna", pause:"Pausa", ok:"Todo bien", end:"Llegada", no_answer:"Sin respuesta a «¿Todo bien?»", help:"Petición de ayuda", battery:"Batería baja" },
   alertsOn: "Recibir alertas en este dispositivo", alertsDone: "Alertas activadas en este dispositivo", alertsOff: "Desactivar alertas",
   iosNote: "En iPhone: toca Compartir y luego «Añadir a pantalla de inicio», abre la página desde el icono y activa las alertas.",
   noPush: "Este navegador no admite alertas. La página se actualiza automáticamente.",
@@ -105,11 +105,11 @@ const T = es ? {
 } : fr ? {
   title: (n) => "Sortie de " + n, idle: "Aucune sortie en cours", riding: "En route", paused: "En pause", ended: "Rentré · sortie terminée",
   no_news: "Pas de nouvelles depuis un moment", alarm: "Pas de nouvelles — alerte", no_answer: "N’a pas répondu à « Tout va bien? »", help: "A demandé de l’aide",
-  since: "Dernière nouvelle", next: "Prochaine nouvelle attendue vers", back: "Retour prévu vers", until: "jusqu’à environ",
+  since: "Dernière nouvelle", jolt: "Plus de nouvelles depuis un choc violent", next: "Prochaine nouvelle attendue vers", back: "Retour prévu vers", until: "jusqu’à environ",
   noSignal: "Probablement hors réseau cellulaire.", call: "Essayez de l’appeler. Si vous êtes inquiet, appelez le 911 avec la dernière position.",
   last: "Dernière position", battery: "Batterie", events: "Arrêts et événements", none: "Rien pour l’instant.",
   plan: "Pointillé bleu : le trajet prévu.",
-  kinds: { start:"Départ", stop:"Arrêt", fuel:"Plein d’essence", restaurant:"Repas", camp:"Camp pour la nuit", pause:"Pause", ok:"Tout va bien", end:"Arrivé", no_answer:"Pas de réponse à « Tout va bien? »", help:"Demande d’aide", battery:"Batterie faible" },
+  kinds: { jolt:"Choc violent", start:"Départ", stop:"Arrêt", fuel:"Plein d’essence", restaurant:"Repas", camp:"Camp pour la nuit", pause:"Pause", ok:"Tout va bien", end:"Arrivé", no_answer:"Pas de réponse à « Tout va bien? »", help:"Demande d’aide", battery:"Batterie faible" },
   alertsOn: "Recevoir les alertes sur cet appareil", alertsDone: "Alertes activées sur cet appareil", alertsOff: "Désactiver les alertes",
   iosNote: "Sur iPhone : touchez Partager puis « Sur l’écran d’accueil », ouvrez la page depuis l’icône, puis activez les alertes.",
   noPush: "Ce navigateur ne permet pas les alertes. La page se met à jour toute seule.",
@@ -120,11 +120,11 @@ const T = es ? {
 } : {
   title: (n) => n + "’s ride", idle: "No ride in progress", riding: "On the road", paused: "Taking a break", ended: "Home safe · ride ended",
   no_news: "No news for a while", alarm: "No news — alert", no_answer: "Didn’t answer “Everything OK?”", help: "Asked for help",
-  since: "Last news", next: "Next check-in expected around", back: "Expected back around", until: "until about",
+  since: "Last news", jolt: "Contact lost after a hard jolt", next: "Next check-in expected around", back: "Expected back around", until: "until about",
   noSignal: "Probably out of cell coverage.", call: "Try calling them. If you’re worried, call 911 with the last position.",
   last: "Last position", battery: "Battery", events: "Stops and events", none: "Nothing yet.",
   plan: "Dashed blue: the planned route.",
-  kinds: { start:"Started", stop:"Stopped", fuel:"Fuel stop", restaurant:"Meal", camp:"Camp for the night", pause:"Break", ok:"Everything OK", end:"Arrived", no_answer:"No answer to “Everything OK?”", help:"Asked for help", battery:"Low battery" },
+  kinds: { jolt:"Hard jolt", start:"Started", stop:"Stopped", fuel:"Fuel stop", restaurant:"Meal", camp:"Camp for the night", pause:"Break", ok:"Everything OK", end:"Arrived", no_answer:"No answer to “Everything OK?”", help:"Asked for help", battery:"Low battery" },
   alertsOn: "Get alerts on this device", alertsDone: "Alerts are on for this device", alertsOff: "Turn alerts off",
   iosNote: "On iPhone: tap Share, then “Add to Home Screen”, open the page from the icon, then turn on alerts.",
   noPush: "This browser can’t show alerts. The page updates by itself.",
@@ -155,7 +155,7 @@ function render(v) {
   let state = T.idle, detail = "";
   if (r) {
     const mins = r.last ? Math.round((v.now - r.last.t) / 60000) : 0;
-    state = T[r.state] || T.riding;
+    state = r.jolt ? T.jolt : T[r.state] || T.riding;
     if (r.state === "riding") { card.classList.add("ok"); detail = T.since + " " + T.ago(mins) + " · " + T.next + " " + time(r.nextExpected); }
     else if (r.state === "paused") { card.classList.add("ok"); state = (T.kinds[r.kind] || T.paused) + " · " + T.until + " " + time(r.until); detail = T.since + " " + T.ago(mins); }
     else if (r.state === "no_news") { card.classList.add("warn"); detail = T.since + " " + T.ago(mins) + " (" + time(r.since) + "). " + T.noSignal; }
@@ -340,15 +340,15 @@ const token = new URL(self.location).searchParams.get("t");
 const fr = (self.navigator.language || "en").toLowerCase().startsWith("fr");
 const es = (self.navigator.language || "en").toLowerCase().startsWith("es");
 const TEXT = es ? {
-  riding: (n) => n + " está en marcha", paused: (n) => n + " está en una pausa", ended: (n) => n + " llegó a casa",
+  jolt: (n) => n + ": sin noticias desde un golpe fuerte", riding: (n) => n + " está en marcha", paused: (n) => n + " está en una pausa", ended: (n) => n + " llegó a casa",
   no_news: (n) => "Sin noticias de " + n, alarm: (n) => "Alerta: sin noticias de " + n,
   no_answer: (n) => n + " no respondió a «¿Todo bien?»", help: (n) => n + " pide ayuda", body: "Toca para ver la última ubicación.",
 } : fr ? {
-  riding: (n) => n + " est en route", paused: (n) => n + " est en pause", ended: (n) => n + " est rentré",
+  jolt: (n) => n + " : plus de nouvelles depuis un choc violent", riding: (n) => n + " est en route", paused: (n) => n + " est en pause", ended: (n) => n + " est rentré",
   no_news: (n) => "Pas de nouvelles de " + n, alarm: (n) => "Alerte : pas de nouvelles de " + n,
   no_answer: (n) => n + " n’a pas répondu à « Tout va bien? »", help: (n) => n + " demande de l’aide", body: "Touchez pour voir la dernière position.",
 } : {
-  riding: (n) => n + " is on the road", paused: (n) => n + " is taking a break", ended: (n) => n + " is home safe",
+  jolt: (n) => n + ": no news since a hard jolt", riding: (n) => n + " is on the road", paused: (n) => n + " is taking a break", ended: (n) => n + " is home safe",
   no_news: (n) => "No news from " + n, alarm: (n) => "Alert: no news from " + n,
   no_answer: (n) => n + " didn’t answer “Everything OK?”", help: (n) => n + " is asking for help", body: "Tap to see the last position.",
 };
@@ -358,7 +358,7 @@ self.addEventListener("push", (event) => {
     try {
       const v = await (await fetch("/api/f/" + token, { cache: "no-store" })).json();
       const state = (v.ride && v.ride.state) || "riding";
-      title = (TEXT[state] || TEXT.riding)(v.riderName);
+      title = ((v.ride && v.ride.jolt ? TEXT.jolt : TEXT[state]) || TEXT.riding)(v.riderName);
       urgent = state === "alarm" || state === "no_answer" || state === "help";
     } catch (e) {}
     await self.registration.showNotification(title, { body: TEXT.body, tag: "ride-" + token.slice(0, 8), renotify: true, requireInteraction: urgent, data: { url: "/f/" + token } });

@@ -13,8 +13,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "dp-follow", "database_id": "bfb0fb0c-39aa-4cbc-bf68-abe68825b908" }
   ],
-  // Overdue check and clean-up every 5 minutes (288 runs a day, well inside the free plan).
-  "triggers": { "crons": ["*/5 * * * *"] },
+  // Every minute for jolts nothing was heard after; overdue rides and clean-up every 5th run (1,440 runs a day, well inside the free plan).
+  "triggers": { "crons": ["* * * * *"] },
   "vars": {
     "PUBLIC_URL": "https://follow.doubleperspective.com",
     "CONTACT": "mailto:support@doubleperspective.com",
