@@ -47,8 +47,12 @@ def relink(src):
         p if re.match(r"^(https?:|\.\./)", p.strip()) else "../" + p.strip() for p in m.group(1).split(",")) + '"', src)
     return src
 
+def clean(page):
+    """The address the site serves: Cloudflare Pages redirects x.html to x, and index.html to its folder."""
+    return SITE + (page[:-len("index.html")] if page == "index.html" or page.endswith("/index.html") else page[:-len(".html")])
+
 def head_bits(page, lang):
-    enurl, frurl = SITE + page, SITE + "fr/" + page
+    enurl, frurl = clean(page), clean("fr/" + page)
     script = "lang.js" if lang == "en" else "../lang.js"
     return (f'<link rel="alternate" hreflang="en" href="{enurl}"><link rel="alternate" hreflang="fr" href="{frurl}">'
             f'<link rel="alternate" hreflang="x-default" href="{enurl}"><script src="{script}"></script>')
@@ -93,6 +97,7 @@ for p in PAGES:
     f = relink(f)
     f = add_chrome(f, p, "fr")
     f = f.replace(LEGAL_EN, "Entreprise immatriculée au Québec · NEQ 2282699877")
-    f = f.replace(f'content="{SITE}{p}"', f'content="{SITE}fr/{p}"')
+    for attr in ('content="', 'rel="canonical" href="'):
+        f = f.replace(f'{attr}{clean(p)}"', f'{attr}{clean("fr/" + p)}"')
     open(os.path.join(ROOT, "fr", p), "w").write(f)
 print("built")
