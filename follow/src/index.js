@@ -15,6 +15,10 @@ const INTERVALS = [15, 30, 60];
 const KINDS = ["start", "move", "stop", "fuel", "restaurant", "camp", "pause", "ok", "battery", "no_answer", "help", "end"];
 const MAX_POINTS_PER_POST = 200;
 const MAX_ACTIVE_LINKS = 20;
+const GROUP_LIFE = DAY;              // a group ride and everything in it is gone 24 h after it was made
+const GROUP_MAX = 20;
+const GROUP_WRONG_CODES = 10;        // wrong join codes a phone may try in an hour
+const GROUP_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L: codes are read out loud
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -128,6 +132,11 @@ async function route(request, env, ctx) {
   m = path.match(/^\/api\/reports\/(\d+)$/);
   if (m && method === "DELETE") return deleteReport(env, rider, Number(m[1]));
   if (path === "/api/route-reports" && method === "POST") return addRouteReport(env, rider, await body(request));
+  if (path === "/api/group" && method === "POST") return createGroup(env, rider);
+  if (path === "/api/group" && method === "GET") return json(await groupView(env, rider));
+  if (path === "/api/group" && method === "DELETE") return leaveGroup(env, rider);
+  if (path === "/api/group/join" && method === "POST") return joinGroup(env, rider, await body(request));
+  if (path === "/api/group/position" && method === "POST") return groupPosition(env, rider, await body(request));
   if (path === "/api/followers" && method === "GET") return listFollowers(env, rider);
   m = path.match(/^\/api\/followers\/(\d+)$/);
   if (m && method === "DELETE") return removeFollower(env, rider, Number(m[1]));
@@ -171,6 +180,12 @@ async function ensureSchema(env) {
     // Read by the owner in the admin page to add test trips; deleted after 180 days or with the rider's data.
     env.DB.prepare("CREATE TABLE IF NOT EXISTS route_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, rider_id INTEGER NOT NULL, created INTEGER NOT NULL, kind TEXT NOT NULL, note TEXT, style TEXT, app_version INTEGER, km REAL, start_lat REAL, start_lon REAL, end_lat REAL, end_lon REAL, route TEXT)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS route_reports_rider ON route_reports (rider_id, created)"),
+    // Group rides: a short join code, and only the latest position of each member (no history).
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS ride_groups (id INTEGER PRIMARY KEY AUTOINCREMENT, code TEXT NOT NULL UNIQUE, created INTEGER NOT NULL, expires INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS group_members (id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL, rider_id INTEGER NOT NULL UNIQUE, t INTEGER, lat REAL, lon REAL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS group_members_group ON group_members (group_id)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS group_tries (rider_id INTEGER NOT NULL, t INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE INDEX IF NOT EXISTS group_tries_rider ON group_tries (rider_id, t)"),
   ]);
   schemaReady = true;
 }
@@ -293,6 +308,8 @@ async function deleteRider(env, rider) {
     env.DB.prepare("DELETE FROM report_votes WHERE rider_id = ?1 OR report_id IN (SELECT id FROM reports WHERE rider_id = ?1)").bind(rider.id),
     env.DB.prepare("DELETE FROM reports WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM route_reports WHERE rider_id = ?1").bind(rider.id),
+    env.DB.prepare("DELETE FROM group_members WHERE rider_id = ?1").bind(rider.id),
+    env.DB.prepare("DELETE FROM group_tries WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM riders WHERE id = ?1").bind(rider.id),
   ]);
   return json({ ok: true });
@@ -594,6 +611,86 @@ async function removeFollower(env, rider, id) {
   return json({ ok: true });
 }
 
+// ---------------------------------------------------------------- group rides
+
+/** The group this phone is in, or null. An expired group counts as none. */
+async function myGroup(env, rider) {
+  return env.DB.prepare("SELECT g.id, g.code, g.expires, m.id AS member_id FROM group_members m JOIN ride_groups g ON g.id = m.group_id WHERE m.rider_id = ? AND g.expires > ?")
+    .bind(rider.id, Date.now()).first();
+}
+
+/** Everyone in the group, with their latest position. Rider ids never leave the server. */
+async function groupView(env, rider) {
+  const group = await myGroup(env, rider);
+  if (!group) fail(404, "not in a group");
+  const { results } = await env.DB.prepare(
+    "SELECT m.id, m.t, m.lat, m.lon, r.name FROM group_members m JOIN riders r ON r.id = m.rider_id WHERE m.group_id = ? ORDER BY m.id"
+  ).bind(group.id).all();
+  return {
+    code: group.code, expires: group.expires, now: Date.now(),
+    members: results.map((m) => ({ id: m.id, name: m.name, me: m.id === group.member_id, t: m.t, lat: m.lat, lon: m.lon })),
+  };
+}
+
+async function removeFromGroup(env, rider) {
+  await env.DB.prepare("DELETE FROM group_members WHERE rider_id = ?").bind(rider.id).run();
+  // A group nobody is in goes at once.
+  await env.DB.prepare("DELETE FROM ride_groups WHERE NOT EXISTS (SELECT 1 FROM group_members WHERE group_id = ride_groups.id)").run();
+}
+
+async function createGroup(env, rider) {
+  await removeFromGroup(env, rider);
+  const now = Date.now();
+  let group = null;
+  for (let attempt = 0; attempt < 5 && !group; attempt++) {
+    group = await env.DB.prepare("INSERT OR IGNORE INTO ride_groups (code, created, expires) VALUES (?, ?, ?) RETURNING id")
+      .bind(groupCode(), now, now + GROUP_LIFE).first();
+  }
+  if (!group) fail(503, "try again");
+  await env.DB.prepare("INSERT INTO group_members (group_id, rider_id) VALUES (?, ?)").bind(group.id, rider.id).run();
+  return json(await groupView(env, rider), 201);
+}
+
+async function joinGroup(env, rider, data) {
+  const now = Date.now();
+  const wrong = await env.DB.prepare("SELECT COUNT(*) AS n FROM group_tries WHERE rider_id = ? AND t > ?").bind(rider.id, now - HOUR).first();
+  if (wrong.n >= GROUP_WRONG_CODES) fail(429, "too many wrong codes; try again in an hour");
+  const code = String(data.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  const group = await env.DB.prepare("SELECT id FROM ride_groups WHERE code = ? AND expires > ?").bind(code, now).first();
+  if (!group) {
+    await env.DB.prepare("INSERT INTO group_tries (rider_id, t) VALUES (?, ?)").bind(rider.id, now).run();
+    fail(404, "no group with that code");
+  }
+  const current = await myGroup(env, rider);
+  if (!current || current.id !== group.id) {
+    const members = await env.DB.prepare("SELECT COUNT(*) AS n FROM group_members WHERE group_id = ?").bind(group.id).first();
+    if (members.n >= GROUP_MAX) fail(403, "group is full");
+    await removeFromGroup(env, rider);
+    await env.DB.prepare("INSERT INTO group_members (group_id, rider_id) VALUES (?, ?)").bind(group.id, rider.id).run();
+  }
+  return json(await groupView(env, rider));
+}
+
+/** One call a minute from a riding phone: here I am, where is everyone. */
+async function groupPosition(env, rider, data) {
+  const now = Date.now();
+  const group = await myGroup(env, rider);
+  if (!group) fail(404, "not in a group");
+  const point = validPoint({ lat: data.lat, lon: data.lon, t: now });
+  if (!point) fail(400, "position");
+  await env.DB.prepare("UPDATE group_members SET t = ?, lat = ?, lon = ? WHERE id = ?").bind(now, point.lat, point.lon, group.member_id).run();
+  return json(await groupView(env, rider));
+}
+
+async function leaveGroup(env, rider) {
+  await removeFromGroup(env, rider);
+  return json({ ok: true });
+}
+
+function groupCode() {
+  return [...crypto.getRandomValues(new Uint8Array(6))].map((n) => GROUP_LETTERS[n % GROUP_LETTERS.length]).join("");
+}
+
 // ---------------------------------------------------------------- what followers see
 
 function rideState(ride, now = Date.now()) {
@@ -679,6 +776,10 @@ async function cleanUp(env) {
     env.DB.prepare("DELETE FROM report_votes WHERE report_id IN (SELECT id FROM reports WHERE expires < ?)").bind(now - DAY),
     env.DB.prepare("DELETE FROM reports WHERE expires < ?").bind(now - DAY),
     env.DB.prepare("DELETE FROM route_reports WHERE created < ?").bind(now - 180 * DAY),
+    // Group rides end after a day.
+    env.DB.prepare("DELETE FROM group_members WHERE group_id IN (SELECT id FROM ride_groups WHERE expires < ?)").bind(now),
+    env.DB.prepare("DELETE FROM ride_groups WHERE expires < ?").bind(now),
+    env.DB.prepare("DELETE FROM group_tries WHERE t < ?").bind(now - HOUR),
   ]);
   // Rides never ended are closed 48 h after their last check-in.
   await env.DB.prepare("UPDATE rides SET ended = last_at + ? WHERE ended IS NULL AND last_at < ?").bind(STALE_RIDE, now - STALE_RIDE).run();
