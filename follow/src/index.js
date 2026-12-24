@@ -19,6 +19,7 @@ const GROUP_LIFE = DAY;              // a group ride and everything in it is gon
 const GROUP_MAX = 20;
 const GROUP_WRONG_CODES = 10;        // wrong join codes a phone may try in an hour
 const GROUP_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L: codes are read out loud
+const GROUP_ROUTE_MAX = 60_000;      // characters of a shared route (Google encoded polyline)
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -137,6 +138,9 @@ async function route(request, env, ctx) {
   if (path === "/api/group" && method === "DELETE") return leaveGroup(env, rider);
   if (path === "/api/group/join" && method === "POST") return joinGroup(env, rider, await body(request));
   if (path === "/api/group/position" && method === "POST") return groupPosition(env, rider, await body(request));
+  if (path === "/api/group/route" && method === "POST") return setGroupRoute(env, rider, await body(request));
+  if (path === "/api/group/route" && method === "GET") return groupRoute(env, rider);
+  if (path === "/api/group/alert" && method === "POST") return groupAlert(env, rider, await body(request));
   if (path === "/api/followers" && method === "GET") return listFollowers(env, rider);
   m = path.match(/^\/api\/followers\/(\d+)$/);
   if (m && method === "DELETE") return removeFollower(env, rider, Number(m[1]));
@@ -186,6 +190,9 @@ async function ensureSchema(env) {
     env.DB.prepare("CREATE INDEX IF NOT EXISTS group_members_group ON group_members (group_id)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS group_tries (rider_id INTEGER NOT NULL, t INTEGER NOT NULL)"),
     env.DB.prepare("CREATE INDEX IF NOT EXISTS group_tries_rider ON group_tries (rider_id, t)"),
+    // One shared route per group (the latest one sent), and riders asking for help. Both go with their sender.
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS group_routes (group_id INTEGER PRIMARY KEY, member_id INTEGER NOT NULL, poly TEXT NOT NULL, updated INTEGER NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS group_alerts (member_id INTEGER PRIMARY KEY, kind TEXT NOT NULL, t INTEGER NOT NULL)"),
   ]);
   schemaReady = true;
 }
@@ -311,6 +318,7 @@ async function deleteRider(env, rider) {
     env.DB.prepare("DELETE FROM group_members WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM group_tries WHERE rider_id = ?1").bind(rider.id),
     env.DB.prepare("DELETE FROM riders WHERE id = ?1").bind(rider.id),
+    ...sweepGroupExtras(env),
   ]);
   return json({ ok: true });
 }
@@ -624,18 +632,74 @@ async function groupView(env, rider) {
   const group = await myGroup(env, rider);
   if (!group) fail(404, "not in a group");
   const { results } = await env.DB.prepare(
-    "SELECT m.id, m.t, m.lat, m.lon, r.name FROM group_members m JOIN riders r ON r.id = m.rider_id WHERE m.group_id = ? ORDER BY m.id"
+    "SELECT m.id, m.t, m.lat, m.lon, r.name, a.kind AS alert, a.t AS alert_t FROM group_members m JOIN riders r ON r.id = m.rider_id LEFT JOIN group_alerts a ON a.member_id = m.id WHERE m.group_id = ? ORDER BY m.id"
   ).bind(group.id).all();
+  const shared = await env.DB.prepare(
+    "SELECT g.updated, g.member_id, r.name FROM group_routes g JOIN group_members m ON m.id = g.member_id JOIN riders r ON r.id = m.rider_id WHERE g.group_id = ?"
+  ).bind(group.id).first();
   return {
     code: group.code, expires: group.expires, now: Date.now(),
-    members: results.map((m) => ({ id: m.id, name: m.name, me: m.id === group.member_id, t: m.t, lat: m.lat, lon: m.lon })),
+    members: results.map((m) => ({ id: m.id, name: m.name, me: m.id === group.member_id, t: m.t, lat: m.lat, lon: m.lon, alert: m.alert ?? null, alertT: m.alert_t ?? null })),
+    route: shared ? { updated: shared.updated, from: shared.name, mine: shared.member_id === group.member_id } : null,
   };
+}
+
+/** Shared routes and help calls whose sender is no longer in a group. */
+function sweepGroupExtras(env) {
+  return [
+    env.DB.prepare("DELETE FROM group_routes WHERE member_id NOT IN (SELECT id FROM group_members)"),
+    env.DB.prepare("DELETE FROM group_alerts WHERE member_id NOT IN (SELECT id FROM group_members)"),
+  ];
+}
+
+/** A rider's route for everyone else; the latest one sent wins, an empty one takes mine back. */
+async function setGroupRoute(env, rider, data) {
+  const group = await myGroup(env, rider);
+  if (!group) fail(404, "not in a group");
+  if (data.poly === "") {
+    await env.DB.prepare("DELETE FROM group_routes WHERE group_id = ? AND member_id = ?").bind(group.id, group.member_id).run();
+    return json(await groupView(env, rider));
+  }
+  if (typeof data.poly !== "string" || data.poly.length < 4 || data.poly.length > GROUP_ROUTE_MAX || !/^[\x3f-\x7e]+$/.test(data.poly)) fail(400, "poly");
+  await env.DB.prepare("INSERT INTO group_routes (group_id, member_id, poly, updated) VALUES (?, ?, ?, ?) ON CONFLICT(group_id) DO UPDATE SET member_id = excluded.member_id, poly = excluded.poly, updated = excluded.updated")
+    .bind(group.id, group.member_id, data.poly, Date.now()).run();
+  return json(await groupView(env, rider));
+}
+
+async function groupRoute(env, rider) {
+  const group = await myGroup(env, rider);
+  if (!group) fail(404, "not in a group");
+  const shared = await env.DB.prepare(
+    "SELECT g.poly, g.updated, g.member_id, r.name FROM group_routes g JOIN group_members m ON m.id = g.member_id JOIN riders r ON r.id = m.rider_id WHERE g.group_id = ?"
+  ).bind(group.id).first();
+  if (!shared) fail(404, "no shared route");
+  return json({ poly: shared.poly, updated: shared.updated, from: shared.name, mine: shared.member_id === group.member_id });
+}
+
+/** "help": the rider may have fallen or asked for help. "ok": they are fine again. */
+async function groupAlert(env, rider, data) {
+  const group = await myGroup(env, rider);
+  if (!group) fail(404, "not in a group");
+  if (data.kind !== "help" && data.kind !== "ok") fail(400, "kind");
+  const now = Date.now();
+  if (data.lat !== undefined) {
+    const point = validPoint({ lat: data.lat, lon: data.lon, t: now });
+    if (point) await env.DB.prepare("UPDATE group_members SET t = ?, lat = ?, lon = ? WHERE id = ?").bind(now, point.lat, point.lon, group.member_id).run();
+  }
+  if (data.kind === "help") {
+    await env.DB.prepare("INSERT INTO group_alerts (member_id, kind, t) VALUES (?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET kind = excluded.kind, t = excluded.t")
+      .bind(group.member_id, "help", now).run();
+  } else {
+    await env.DB.prepare("DELETE FROM group_alerts WHERE member_id = ?").bind(group.member_id).run();
+  }
+  return json(await groupView(env, rider));
 }
 
 async function removeFromGroup(env, rider) {
   await env.DB.prepare("DELETE FROM group_members WHERE rider_id = ?").bind(rider.id).run();
   // A group nobody is in goes at once.
   await env.DB.prepare("DELETE FROM ride_groups WHERE NOT EXISTS (SELECT 1 FROM group_members WHERE group_id = ride_groups.id)").run();
+  await env.DB.batch(sweepGroupExtras(env));
 }
 
 async function createGroup(env, rider) {
@@ -780,6 +844,7 @@ async function cleanUp(env) {
     env.DB.prepare("DELETE FROM group_members WHERE group_id IN (SELECT id FROM ride_groups WHERE expires < ?)").bind(now),
     env.DB.prepare("DELETE FROM ride_groups WHERE expires < ?").bind(now),
     env.DB.prepare("DELETE FROM group_tries WHERE t < ?").bind(now - HOUR),
+    ...sweepGroupExtras(env),
   ]);
   // Rides never ended are closed 48 h after their last check-in.
   await env.DB.prepare("UPDATE rides SET ended = last_at + ? WHERE ended IS NULL AND last_at < ?").bind(STALE_RIDE, now - STALE_RIDE).run();

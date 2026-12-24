@@ -77,3 +77,55 @@ test('a group holds twenty, and deleting your data takes you out', async () => {
   assert.equal((await f.call('DELETE', '/api/riders/me', null, first)).status, 200);
   assert.equal(f.count('group_members'), 19);
 });
+
+test('a shared route reaches the group, is replaced by the newest, and goes with its sender', async () => {
+  const f = await fixture();
+  const a = await f.rider('Ann'), b = await f.rider('Bob');
+  const { code } = await (await f.call('POST', '/api/group', {}, a)).json();
+  await f.call('POST', '/api/group/join', { code }, b);
+  assert.equal((await f.call('GET', '/api/group/route', null, b)).status, 404);
+  assert.equal((await f.call('POST', '/api/group/route', { poly: 'bad poly!' }, a)).status, 400);
+  assert.equal((await f.call('POST', '/api/group/route', { poly: '?'.repeat(60001) }, a)).status, 400);
+  assert.equal((await f.call('POST', '/api/group/route', { poly: '_p~iF~ps|U_ulLnnqC' }, a)).status, 200);
+  const view = await (await f.call('GET', '/api/group', null, b)).json();
+  assert.equal(view.route.from, 'Ann');
+  assert.equal(view.route.mine, false);
+  assert.equal('poly' in view.route, false);
+  assert.equal((await (await f.call('GET', '/api/group/route', null, b)).json()).poly, '_p~iF~ps|U_ulLnnqC');
+  await f.call('POST', '/api/group/route', { poly: '_mqNvxq`@????' }, b);
+  assert.equal((await (await f.call('GET', '/api/group/route', null, a)).json()).from, 'Bob');
+  assert.equal(f.count('group_routes'), 1);
+  await f.call('DELETE', '/api/group', null, b);
+  assert.equal(f.count('group_routes'), 0);
+  assert.equal((await (await f.call('GET', '/api/group', null, a)).json()).route, null);
+});
+
+test('a rider asking for help shows to the group until they are OK again', async () => {
+  const f = await fixture();
+  const a = await f.rider('Ann'), b = await f.rider('Bob'), c = await f.rider('Cal');
+  const { code } = await (await f.call('POST', '/api/group', {}, a)).json();
+  await f.call('POST', '/api/group/join', { code }, b);
+  assert.equal((await f.call('POST', '/api/group/alert', { kind: 'help' }, c)).status, 404);
+  assert.equal((await f.call('POST', '/api/group/alert', { kind: 'fire' }, a)).status, 400);
+  await f.call('POST', '/api/group/alert', { kind: 'help', lat: 45.7, lon: -75.9 }, a);
+  let ann = (await (await f.call('GET', '/api/group', null, b)).json()).members[0];
+  assert.deepEqual([ann.alert, ann.lat, ann.lon], ['help', 45.7, -75.9]);
+  assert.ok(ann.alertT > 0);
+  await f.call('POST', '/api/group/alert', { kind: 'ok' }, a);
+  ann = (await (await f.call('GET', '/api/group', null, b)).json()).members[0];
+  assert.equal(ann.alert, null);
+  await f.call('POST', '/api/group/alert', { kind: 'help' }, a);
+  assert.equal((await f.call('DELETE', '/api/riders/me', null, a)).status, 200);
+  assert.equal(f.count('group_alerts'), 0);
+});
+
+test('the day-old clean-up removes shared routes and help calls too', async () => {
+  const f = await fixture();
+  const a = await f.rider('Ann');
+  await f.call('POST', '/api/group', {}, a);
+  await f.call('POST', '/api/group/route', { poly: '_p~iF~ps|U_ulLnnqC' }, a);
+  await f.call('POST', '/api/group/alert', { kind: 'help' }, a);
+  f.db.prepare('UPDATE ride_groups SET expires = ?').run(Date.now() - 1);
+  await f.worker.scheduled({}, f.env, {});
+  assert.deepEqual([f.count('group_members'), f.count('group_routes'), f.count('group_alerts')], [0, 0, 0]);
+});
