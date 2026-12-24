@@ -3,7 +3,7 @@
 // keeps a random secret token; only its SHA-256 is stored. Followers use either the app
 // (an invite link redeemed by another registered phone) or a private web link.
 
-import { PAGE_HTML, PAGE_JS, PAGE_CSS, SW_JS, GONE_HTML } from "./page.js";
+import { PAGE_HTML, PAGE_JS, PAGE_CSS, SW_JS, GONE_HTML, invitePage } from "./page.js";
 
 const MIN = 60_000;
 const HOUR = 60 * MIN;
@@ -19,6 +19,7 @@ const GROUP_LIFE = DAY;              // a group ride and everything in it is gon
 const GROUP_MAX = 20;
 const GROUP_WRONG_CODES = 10;        // wrong join codes a phone may try in an hour
 const GROUP_LETTERS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // no 0/O or 1/I/L: codes are read out loud
+const GROUP_INVITE = /^\/g\/([A-HJKMNP-Z2-9]{6})$/i; // the letters above, as a link
 const GROUP_ROUTE_MAX = 60_000;      // characters of a shared route (Google encoded polyline)
 
 const SECURITY_HEADERS = {
@@ -77,6 +78,10 @@ async function route(request, env, ctx) {
     if (!link) return html(GONE_HTML, 410);
     return html(PAGE_HTML, 200);
   }
+  // A group ride invite. The page only offers to open the app, which asks before joining; it does not
+  // check the code, so it can't be used to guess which codes exist.
+  m = path.match(GROUP_INVITE);
+  if (m && method === "GET") return html(invitePage(m[1].toUpperCase()), 200);
   if (path === "/f/app.js") return asset(PAGE_JS, "text/javascript; charset=utf-8");
   if (path === "/f/style.css") return asset(PAGE_CSS, "text/css; charset=utf-8");
   if (path === "/f/sw.js") return asset(SW_JS, "text/javascript; charset=utf-8", { "Service-Worker-Allowed": "/f/" });
@@ -638,7 +643,7 @@ async function groupView(env, rider) {
     "SELECT g.updated, g.member_id, r.name FROM group_routes g JOIN group_members m ON m.id = g.member_id JOIN riders r ON r.id = m.rider_id WHERE g.group_id = ?"
   ).bind(group.id).first();
   return {
-    code: group.code, expires: group.expires, now: Date.now(),
+    code: group.code, expires: group.expires, now: Date.now(), link: `${env.PUBLIC_URL}/g/${group.code}`,
     members: results.map((m) => ({ id: m.id, name: m.name, me: m.id === group.member_id, t: m.t, lat: m.lat, lon: m.lon, alert: m.alert ?? null, alertT: m.alert_t ?? null })),
     route: shared ? { updated: shared.updated, from: shared.name, mine: shared.member_id === group.member_id } : null,
   };

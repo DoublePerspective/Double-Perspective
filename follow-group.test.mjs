@@ -129,3 +129,19 @@ test('the day-old clean-up removes shared routes and help calls too', async () =
   await f.worker.scheduled({}, f.env, {});
   assert.deepEqual([f.count('group_members'), f.count('group_routes'), f.count('group_alerts')], [0, 0, 0]);
 });
+
+test('an invite link comes with the group, and its page never joins or checks a code', async () => {
+  const f = await fixture();
+  f.env.PUBLIC_URL = 'https://follow.doubleperspective.com';
+  const a = await f.rider('Ann');
+  const group = await (await f.call('POST', '/api/group', {}, a)).json();
+  assert.equal(group.link, 'https://follow.doubleperspective.com/g/' + group.code);
+  const page = await f.call('GET', '/g/' + group.code.toLowerCase());
+  assert.equal(page.status, 200);
+  const html = await page.text();
+  assert.ok(html.includes(`intent://follow.doubleperspective.com/g/${group.code}#Intent`));
+  assert.ok(!html.includes('Ann'));
+  assert.equal((await f.call('GET', '/g/ZZZZZZ')).status, 200);
+  assert.equal(f.count('group_members'), 1);
+  for (const bad of ['/g/', '/g/ABC', '/g/ABCDE0', '/g/"><script>', `/g/${group.code}/x`]) assert.notEqual((await f.call('GET', bad)).status, 200, bad);
+});

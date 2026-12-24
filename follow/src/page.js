@@ -43,6 +43,19 @@ export const GONE_HTML = `<!doctype html>
 <h1 lang="es">Este enlace ha caducado.</h1><p class="muted" lang="es">El motorista dejó de compartir su ubicación o el recorrido terminó hace más de 12 horas.</p>
 </main></body></html>`;
 
+/** A group ride invite: https://follow.doubleperspective.com/g/<CODE>. [code] is already checked by the router. */
+export const invitePage = (code) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><title>Group ride / Sortie en groupe</title><link rel="stylesheet" href="/f/style.css"></head>
+<body><main><p class="brand">Gravel &amp; Pavement Scout</p>
+<h1>Join a group ride</h1>
+<section class="card"><p class="muted">Code</p><h1>${code.slice(0, 3)} ${code.slice(3)}</h1>
+<p class="actions"><a class="button" href="intent://follow.doubleperspective.com/g/${code}#Intent;scheme=https;package=com.doubleperspective.gravelpavementscout;end">Open in the app</a></p></section>
+<p class="muted">The app asks before you join. Or, in the app, open Group ride and join with this code.</p>
+<p class="muted" lang="fr">L’application demande avant de vous joindre au groupe. Vous pouvez aussi ouvrir Sortie en groupe dans l’application et entrer ce code.</p>
+<p class="muted" lang="es">La aplicación pregunta antes de unirte. También puedes abrir Recorrido en grupo en la aplicación y escribir este código.</p>
+</main></body></html>`;
+
 export const PAGE_CSS = `
 :root { color-scheme: light dark; --bg:#0f1417; --card:#192126; --text:#eef1ec; --muted:#9aa7aa; --accent:#23d18b; --warn:#f2b134; --bad:#ff5a4f; }
 @media (prefers-color-scheme: light) { :root { --bg:#f3f5f4; --card:#fff; --text:#1d2a2f; --muted:#5d6a6e; } }
