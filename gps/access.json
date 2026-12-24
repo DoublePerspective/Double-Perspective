@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "kind": "access",
   "release": "access-20261210-5-1",
-  "built": "2026-12-10",
-  "attribution": "Territoires récréatifs du Québec, MRNF, CC BY 4.0; contains information licensed under the Open Government Licence – Ontario",
+  "built": "2026-12-24",
+  "attribution": "Territoires récréatifs du Québec, MRNF, CC BY 4.0; contains information licensed under the Open Government Licence – Ontario; Open Government Licence – Alberta",
   "packs": [
     {
       "id": "canada",
@@ -226,6 +226,36 @@
         "us-wy"
       ],
       "url": "https://doubleperspective.com/gps/layers/access-us-military.pmtiles"
+    },
+    {
+      "id": "alberta",
+      "kind": "access",
+      "province": "AB",
+      "pruid": "",
+      "name": "Public land, Alberta: land use zones",
+      "nameFr": "Terres publiques, Alberta : zones d’utilisation",
+      "provinces": [
+        "ab"
+      ],
+      "file": "access-alberta.pmtiles",
+      "bytes": 119340,
+      "sha256": "3604bdef63155feb89efeb75a7ad152c815377b3ad81d5c7695b5520af5b80af",
+      "url": "https://doubleperspective.com/gps/layers/access-alberta.pmtiles"
+    },
+    {
+      "id": "alberta",
+      "kind": "access_areas",
+      "province": "AB",
+      "pruid": "",
+      "name": "Public land, Alberta: route checks",
+      "nameFr": "Terres publiques, Alberta : vérification des itinéraires",
+      "provinces": [
+        "ab"
+      ],
+      "file": "access-areas-ab.json.gz",
+      "bytes": 40710,
+      "sha256": "113991915b16b6a93efc9abe50547ef6ef4d561c9e71cdaadbac3e435de43e66",
+      "url": "https://doubleperspective.com/gps/layers/access-areas-ab.json.gz"
     }
   ]
 }
