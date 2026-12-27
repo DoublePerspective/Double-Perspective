@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "country": "CA",
+ "sourceSnapshot": "2026-11-24",
+ "minimumZoom": 0,
+ "detailMinimumZoom": 11,
+ "detailMaximumZoom": 13,
+ "packs": [
+  {
+   "id": "bc",
+   "province": "BC",
+   "pruid": "59",
+   "name": "British Columbia",
+   "nameFr": "Colombie-Britannique",
+   "file": "bc.pmtiles",
+   "bytes": 31233038,
+   "sha256": "f8dd544abff8011827fb685f20bb78079b64d2617c7d99925873cdeff4eebab5",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/bc-f8dd544abff8.pmtiles"
+  },
+  {
+   "id": "ab",
+   "province": "AB",
+   "pruid": "48",
+   "name": "Alberta",
+   "nameFr": "Alberta",
+   "file": "ab.pmtiles",
+   "bytes": 26953951,
+   "sha256": "8bc035738a13235e91fc1c063bc2ea6f294705fe3efd5013ec5f7aa180c268f5",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/ab-8bc035738a13.pmtiles"
+  },
+  {
+   "id": "sk",
+   "province": "SK",
+   "pruid": "47",
+   "name": "Saskatchewan",
+   "nameFr": "Saskatchewan",
+   "file": "sk.pmtiles",
+   "bytes": 17304894,
+   "sha256": "4604245957e5acecbef2d9b565b26f1b22bf57d8ec7d4135d7338138e15bbd6a",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/sk-4604245957e5.pmtiles"
+  },
+  {
+   "id": "mb",
+   "province": "MB",
+   "pruid": "46",
+   "name": "Manitoba",
+   "nameFr": "Manitoba",
+   "file": "mb.pmtiles",
+   "bytes": 9173994,
+   "sha256": "1644b5a7d9fa9ab91c80e889feb141e51a7487af6aa20e1a09991653afd9463e",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/mb-1644b5a7d9fa.pmtiles"
+  },
+  {
+   "id": "on",
+   "province": "ON",
+   "pruid": "35",
+   "name": "Ontario",
+   "nameFr": "Ontario",
+   "file": "on.pmtiles",
+   "bytes": 38717106,
+   "sha256": "ee3535ae69725fd391c759759ee40ec342b3d9886f9e92fe896e8abb3896abe3",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/on-ee3535ae6972.pmtiles"
+  },
+  {
+   "id": "qc",
+   "province": "QC",
+   "pruid": "24",
+   "name": "Quebec",
+   "nameFr": "Québec",
+   "file": "qc.pmtiles",
+   "bytes": 36766964,
+   "sha256": "0a209926033f9286e8041e4f419461025565bfc8077950556896c039bcf47346",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/qc-0a209926033f.pmtiles"
+  },
+  {
+   "id": "nb",
+   "province": "NB",
+   "pruid": "13",
+   "name": "New Brunswick",
+   "nameFr": "Nouveau-Brunswick",
+   "file": "nb.pmtiles",
+   "bytes": 6064591,
+   "sha256": "ff86f2915853a1d2cf7c86c490be477c311013acd3a53c3169c3aeafd8ebb48b",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/nb-ff86f2915853.pmtiles"
+  },
+  {
+   "id": "ns",
+   "province": "NS",
+   "pruid": "12",
+   "name": "Nova Scotia",
+   "nameFr": "Nouvelle-Écosse",
+   "file": "ns.pmtiles",
+   "bytes": 7496347,
+   "sha256": "8bbf85125fc8bae98865793b65d99627b1086be307866101b784553491a1e5ed",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/ns-8bbf85125fc8.pmtiles"
+  },
+  {
+   "id": "pe",
+   "province": "PE",
+   "pruid": "11",
+   "name": "Prince Edward Island",
+   "nameFr": "Île-du-Prince-Édouard",
+   "file": "pe.pmtiles",
+   "bytes": 1110358,
+   "sha256": "247e65f0e4fd128ba5097b4e357f26adc04b10949cb392a0a0fd166caf0325e7",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/pe-247e65f0e4fd.pmtiles"
+  },
+  {
+   "id": "nl",
+   "province": "NL",
+   "pruid": "10",
+   "name": "Newfoundland and Labrador",
+   "nameFr": "Terre-Neuve-et-Labrador",
+   "file": "nl.pmtiles",
+   "bytes": 5981156,
+   "sha256": "c28aefda088a2fdb7d45001863d6b77d2fe635b69187e3e584f30f688897993b",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/nl-c28aefda088a.pmtiles"
+  },
+  {
+   "id": "yt",
+   "province": "YT",
+   "pruid": "60",
+   "name": "Yukon",
+   "nameFr": "Yukon",
+   "file": "yt.pmtiles",
+   "bytes": 2208370,
+   "sha256": "a78f8d8e53b583676c2d45b71d2138faf35495e00b55bb9bad100249c8e5b5a5",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/yt-a78f8d8e53b5.pmtiles"
+  },
+  {
+   "id": "nt",
+   "province": "NT",
+   "pruid": "61",
+   "name": "Northwest Territories",
+   "nameFr": "Territoires du Nord-Ouest",
+   "file": "nt.pmtiles",
+   "bytes": 1530529,
+   "sha256": "6c185b72c509178c955056599cceaf9dd542a10aab5f2fcdb017a6a2edf9d3d0",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/nt-6c185b72c509.pmtiles"
+  },
+  {
+   "id": "nu",
+   "province": "NU",
+   "pruid": "62",
+   "name": "Nunavut",
+   "nameFr": "Nunavut",
+   "file": "nu.pmtiles",
+   "bbox": "-141,51,-52,84",
+   "bytes": 53240462,
+   "sha256": "37ab7796b5ec6a3477f9f1462eb584d84d951bf00dc77b88a82d049b65cec39a",
+   "path": "https://github.com/DoublePerspective/Double-Perspective/releases/download/map-packs-2026-11-24/nu-37ab7796b5ec.pmtiles"
+  }
+ ],
+ "updated": "2026-11-26T16:40:06.375Z"
+}

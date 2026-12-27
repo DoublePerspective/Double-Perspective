@@ -1,0 +1,20 @@
+name: Copy downloads (one time)
+on:
+  push:
+    paths:
+      - '.github/copy/**'
+      - '.github/workflows/copy-downloads.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: copy-downloads
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the map downloads
+        run: python3 -I .github/copy/copy.py
+        env:
+          GH_TOKEN: ${{ github.token }}

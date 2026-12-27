@@ -1,0 +1,825 @@
+{
+ "schemaVersion": 1,
+ "kind": "addresses",
+ "country": "US",
+ "release": "us-addresses-20261222",
+ "source": "© OpenStreetMap contributors, ODbL 1.0",
+ "packs": [
+  {
+   "id": "address-points-us-ak",
+   "kind": "points",
+   "country": "US",
+   "province": "AK",
+   "pruid": "",
+   "name": "Street addresses, Alaska",
+   "nameFr": "Adresses, Alaska",
+   "file": "us-address-points-ak.zip",
+   "bytes": 164381,
+   "sha256": "d8382e05e763e9b163b9bdcac44ea1f3bb3c394b87c6cbbad083fc71003b2ed2",
+   "provinces": [
+    "us-ak"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ak.zip"
+  },
+  {
+   "id": "address-points-us-al",
+   "kind": "points",
+   "country": "US",
+   "province": "AL",
+   "pruid": "",
+   "name": "Street addresses, Alabama",
+   "nameFr": "Adresses, Alabama",
+   "file": "us-address-points-al.zip",
+   "bytes": 333175,
+   "sha256": "d58fb0642a64f09ceb5cb4bf2c7ffbebd9cc1ce238aed4a8d0c9a11e25071def",
+   "provinces": [
+    "us-al"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-al.zip"
+  },
+  {
+   "id": "address-points-us-ar",
+   "kind": "points",
+   "country": "US",
+   "province": "AR",
+   "pruid": "",
+   "name": "Street addresses, Arkansas",
+   "nameFr": "Adresses, Arkansas",
+   "file": "us-address-points-ar.zip",
+   "bytes": 3491382,
+   "sha256": "b07e0a542f9e457be8ca00e4c94f1779178031ebbadd4ea60582ecd30a2ea96e",
+   "provinces": [
+    "us-ar"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ar.zip"
+  },
+  {
+   "id": "address-points-us-az",
+   "kind": "points",
+   "country": "US",
+   "province": "AZ",
+   "pruid": "",
+   "name": "Street addresses, Arizona",
+   "nameFr": "Adresses, Arizona",
+   "file": "us-address-points-az.zip",
+   "bytes": 3126034,
+   "sha256": "ead2b3b9f8485fa62f87957d7e7320ddf4d9cd687521e3e52e32c62572fa8e20",
+   "provinces": [
+    "us-az"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-az.zip"
+  },
+  {
+   "id": "address-points-us-ca",
+   "kind": "points",
+   "country": "US",
+   "province": "CA",
+   "pruid": "",
+   "name": "Street addresses, California",
+   "nameFr": "Adresses, California",
+   "file": "us-address-points-ca.zip",
+   "bytes": 20305272,
+   "sha256": "56aa59d5c0781b97ffc9f30230cd3586dbda8cf4222a23b88eac3984be3c8cc2",
+   "provinces": [
+    "us-ca"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ca.zip"
+  },
+  {
+   "id": "address-points-us-co",
+   "kind": "points",
+   "country": "US",
+   "province": "CO",
+   "pruid": "",
+   "name": "Street addresses, Colorado",
+   "nameFr": "Adresses, Colorado",
+   "file": "us-address-points-co.zip",
+   "bytes": 3883749,
+   "sha256": "8dba8124120ca33cc857a217c5bc50fd7cc4c3c66db50da0d34a0ca2126f1e88",
+   "provinces": [
+    "us-co"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-co.zip"
+  },
+  {
+   "id": "address-points-us-ct",
+   "kind": "points",
+   "country": "US",
+   "province": "CT",
+   "pruid": "",
+   "name": "Street addresses, Connecticut",
+   "nameFr": "Adresses, Connecticut",
+   "file": "us-address-points-ct.zip",
+   "bytes": 16968517,
+   "sha256": "22a674567261a1e6b6d3c7eb0f1ca41326b575d35dd1a3a08fd19f9a0ee14e7b",
+   "provinces": [
+    "us-ct"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ct.zip"
+  },
+  {
+   "id": "address-points-us-dc",
+   "kind": "points",
+   "country": "US",
+   "province": "DC",
+   "pruid": "",
+   "name": "Street addresses, District of Columbia",
+   "nameFr": "Adresses, District of Columbia",
+   "file": "us-address-points-dc.zip",
+   "bytes": 378668,
+   "sha256": "6479a6c20ceec662b3fcedcf256182964ee3ed1d5a0bfbc5354be423ff10f2d4",
+   "provinces": [
+    "us-dc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-dc.zip"
+  },
+  {
+   "id": "address-points-us-de",
+   "kind": "points",
+   "country": "US",
+   "province": "DE",
+   "pruid": "",
+   "name": "Street addresses, Delaware",
+   "nameFr": "Adresses, Delaware",
+   "file": "us-address-points-de.zip",
+   "bytes": 194373,
+   "sha256": "a612ea6e78d3c0163c22ce134ff654a5ba99fcfc5225996a9d53f7595410691e",
+   "provinces": [
+    "us-de"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-de.zip"
+  },
+  {
+   "id": "address-points-us-fl",
+   "kind": "points",
+   "country": "US",
+   "province": "FL",
+   "pruid": "",
+   "name": "Street addresses, Florida",
+   "nameFr": "Adresses, Florida",
+   "file": "us-address-points-fl.zip",
+   "bytes": 20837738,
+   "sha256": "e3b53de1720ac2aa153edb63b3c2f4d47733e4098bab939199325079110fb952",
+   "provinces": [
+    "us-fl"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-fl.zip"
+  },
+  {
+   "id": "address-points-us-ga",
+   "kind": "points",
+   "country": "US",
+   "province": "GA",
+   "pruid": "",
+   "name": "Street addresses, Georgia",
+   "nameFr": "Adresses, Georgia",
+   "file": "us-address-points-ga.zip",
+   "bytes": 2708622,
+   "sha256": "5ae55fc454b43060f23cbd7519988a568293d1017ac4e18c50c9f56d6b454331",
+   "provinces": [
+    "us-ga"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ga.zip"
+  },
+  {
+   "id": "address-points-us-hi",
+   "kind": "points",
+   "country": "US",
+   "province": "HI",
+   "pruid": "",
+   "name": "Street addresses, Hawaii",
+   "nameFr": "Adresses, Hawaii",
+   "file": "us-address-points-hi.zip",
+   "bytes": 88514,
+   "sha256": "305002bcdb2e796ebf96d09c4526d2941248f143378a5e35dd5b5b24763eee55",
+   "provinces": [
+    "us-hi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-hi.zip"
+  },
+  {
+   "id": "address-points-us-ia",
+   "kind": "points",
+   "country": "US",
+   "province": "IA",
+   "pruid": "",
+   "name": "Street addresses, Iowa",
+   "nameFr": "Adresses, Iowa",
+   "file": "us-address-points-ia.zip",
+   "bytes": 571238,
+   "sha256": "3f6730bbb31a51af24a804a64573c930b8f17601d82968bf62a5b1d7e29a721f",
+   "provinces": [
+    "us-ia"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ia.zip"
+  },
+  {
+   "id": "address-points-us-id",
+   "kind": "points",
+   "country": "US",
+   "province": "ID",
+   "pruid": "",
+   "name": "Street addresses, Idaho",
+   "nameFr": "Adresses, Idaho",
+   "file": "us-address-points-id.zip",
+   "bytes": 2385299,
+   "sha256": "c10220f6bd29d7b3029ae5b70b2c84f30646caa587b213e29eb210524cea64e9",
+   "provinces": [
+    "us-id"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-id.zip"
+  },
+  {
+   "id": "address-points-us-il",
+   "kind": "points",
+   "country": "US",
+   "province": "IL",
+   "pruid": "",
+   "name": "Street addresses, Illinois",
+   "nameFr": "Adresses, Illinois",
+   "file": "us-address-points-il.zip",
+   "bytes": 2324107,
+   "sha256": "b7192524ae3a4409407a902fedab39f697dc2fb1d8c94b2d6001c4e39cdc1ab7",
+   "provinces": [
+    "us-il"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-il.zip"
+  },
+  {
+   "id": "address-points-us-in",
+   "kind": "points",
+   "country": "US",
+   "province": "IN",
+   "pruid": "",
+   "name": "Street addresses, Indiana",
+   "nameFr": "Adresses, Indiana",
+   "file": "us-address-points-in.zip",
+   "bytes": 3645246,
+   "sha256": "319cb82a07c918cdcdeb65a5c98db38793089e4a27ad14d7f030560df61bb7a3",
+   "provinces": [
+    "us-in"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-in.zip"
+  },
+  {
+   "id": "address-points-us-ks",
+   "kind": "points",
+   "country": "US",
+   "province": "KS",
+   "pruid": "",
+   "name": "Street addresses, Kansas",
+   "nameFr": "Adresses, Kansas",
+   "file": "us-address-points-ks.zip",
+   "bytes": 1913050,
+   "sha256": "a7e8bf6433e1f0662a366ce4dbef8e77589180625fc13888d02ae0ef15ee0a01",
+   "provinces": [
+    "us-ks"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ks.zip"
+  },
+  {
+   "id": "address-points-us-ky",
+   "kind": "points",
+   "country": "US",
+   "province": "KY",
+   "pruid": "",
+   "name": "Street addresses, Kentucky",
+   "nameFr": "Adresses, Kentucky",
+   "file": "us-address-points-ky.zip",
+   "bytes": 3352680,
+   "sha256": "d7cbec64e3dc6e42c7a2a5ee40464cd69f5f3484d3f96666a7ac40652ed4f53c",
+   "provinces": [
+    "us-ky"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ky.zip"
+  },
+  {
+   "id": "address-points-us-la",
+   "kind": "points",
+   "country": "US",
+   "province": "LA",
+   "pruid": "",
+   "name": "Street addresses, Louisiana",
+   "nameFr": "Adresses, Louisiana",
+   "file": "us-address-points-la.zip",
+   "bytes": 1633784,
+   "sha256": "5c9928ea2ae9c4860f8fde0e936aee75b30c5302a7ba8752c4aa10ec5e8c0ec4",
+   "provinces": [
+    "us-la"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-la.zip"
+  },
+  {
+   "id": "address-points-us-ma",
+   "kind": "points",
+   "country": "US",
+   "province": "MA",
+   "pruid": "",
+   "name": "Street addresses, Massachusetts",
+   "nameFr": "Adresses, Massachusetts",
+   "file": "us-address-points-ma.zip",
+   "bytes": 697322,
+   "sha256": "fb95ad30243256f9574eb5853307bd38c622c0831ad51ba5061ab954f3a34f68",
+   "provinces": [
+    "us-ma"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ma.zip"
+  },
+  {
+   "id": "address-points-us-md",
+   "kind": "points",
+   "country": "US",
+   "province": "MD",
+   "pruid": "",
+   "name": "Street addresses, Maryland",
+   "nameFr": "Adresses, Maryland",
+   "file": "us-address-points-md.zip",
+   "bytes": 3254541,
+   "sha256": "9e996dd48adf32ee5ac5a9606aa50036e0ef054040813190669381619b0acb4f",
+   "provinces": [
+    "us-md"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-md.zip"
+  },
+  {
+   "id": "address-points-us-me",
+   "kind": "points",
+   "country": "US",
+   "province": "ME",
+   "pruid": "",
+   "name": "Street addresses, Maine",
+   "nameFr": "Adresses, Maine",
+   "file": "us-address-points-me.zip",
+   "bytes": 9289216,
+   "sha256": "3fa843a46b30b685b274ff1584c000b99f289aa6550616009ee4dc29f5ad013b",
+   "provinces": [
+    "us-me"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-me.zip"
+  },
+  {
+   "id": "address-points-us-mi",
+   "kind": "points",
+   "country": "US",
+   "province": "MI",
+   "pruid": "",
+   "name": "Street addresses, Michigan",
+   "nameFr": "Adresses, Michigan",
+   "file": "us-address-points-mi.zip",
+   "bytes": 1015770,
+   "sha256": "a2a06716df84981c26b8f989d9fe3e8581f3d821a3b44b5225ea23b0ef1c0bf8",
+   "provinces": [
+    "us-mi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-mi.zip"
+  },
+  {
+   "id": "address-points-us-mn",
+   "kind": "points",
+   "country": "US",
+   "province": "MN",
+   "pruid": "",
+   "name": "Street addresses, Minnesota",
+   "nameFr": "Adresses, Minnesota",
+   "file": "us-address-points-mn.zip",
+   "bytes": 683955,
+   "sha256": "757801e354cba0466b7757419ff3e154f3dd4b179eee1b4834d9ddda1e9e92d9",
+   "provinces": [
+    "us-mn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-mn.zip"
+  },
+  {
+   "id": "address-points-us-mo",
+   "kind": "points",
+   "country": "US",
+   "province": "MO",
+   "pruid": "",
+   "name": "Street addresses, Missouri",
+   "nameFr": "Adresses, Missouri",
+   "file": "us-address-points-mo.zip",
+   "bytes": 6267933,
+   "sha256": "a78714944d7e5e5d919af44a8ef4955fc78bdc60747fc718da52615cb6f508b8",
+   "provinces": [
+    "us-mo"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-mo.zip"
+  },
+  {
+   "id": "address-points-us-ms",
+   "kind": "points",
+   "country": "US",
+   "province": "MS",
+   "pruid": "",
+   "name": "Street addresses, Mississippi",
+   "nameFr": "Adresses, Mississippi",
+   "file": "us-address-points-ms.zip",
+   "bytes": 197030,
+   "sha256": "dfb82e433fb4e8c3bc11b5a4344148fd7cd8fcfc2059c424d7abe185ddbd1f1b",
+   "provinces": [
+    "us-ms"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ms.zip"
+  },
+  {
+   "id": "address-points-us-mt",
+   "kind": "points",
+   "country": "US",
+   "province": "MT",
+   "pruid": "",
+   "name": "Street addresses, Montana",
+   "nameFr": "Adresses, Montana",
+   "file": "us-address-points-mt.zip",
+   "bytes": 167347,
+   "sha256": "2f52e0c700b88489aae3db64945dd6ac7e2876ff9e804c53505fd8370e1be145",
+   "provinces": [
+    "us-mt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-mt.zip"
+  },
+  {
+   "id": "address-points-us-nc",
+   "kind": "points",
+   "country": "US",
+   "province": "NC",
+   "pruid": "",
+   "name": "Street addresses, North Carolina",
+   "nameFr": "Adresses, North Carolina",
+   "file": "us-address-points-nc.zip",
+   "bytes": 5995314,
+   "sha256": "c492edce7a46794ef3fbb7a4db84c7cc016adf2b90ab49d19961c58de4888b45",
+   "provinces": [
+    "us-nc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nc.zip"
+  },
+  {
+   "id": "address-points-us-nd",
+   "kind": "points",
+   "country": "US",
+   "province": "ND",
+   "pruid": "",
+   "name": "Street addresses, North Dakota",
+   "nameFr": "Adresses, North Dakota",
+   "file": "us-address-points-nd.zip",
+   "bytes": 93980,
+   "sha256": "3b1fb980c55cb214a0c4e6e9043a90030f6ea73cc9cd8637e2d3fae5425da911",
+   "provinces": [
+    "us-nd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nd.zip"
+  },
+  {
+   "id": "address-points-us-ne",
+   "kind": "points",
+   "country": "US",
+   "province": "NE",
+   "pruid": "",
+   "name": "Street addresses, Nebraska",
+   "nameFr": "Adresses, Nebraska",
+   "file": "us-address-points-ne.zip",
+   "bytes": 256974,
+   "sha256": "62c42f36ccf6490a2f46d3d005937ca9f9d8507b88a68a201ecf07df0a4c68d5",
+   "provinces": [
+    "us-ne"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ne.zip"
+  },
+  {
+   "id": "address-points-us-nh",
+   "kind": "points",
+   "country": "US",
+   "province": "NH",
+   "pruid": "",
+   "name": "Street addresses, New Hampshire",
+   "nameFr": "Adresses, New Hampshire",
+   "file": "us-address-points-nh.zip",
+   "bytes": 337728,
+   "sha256": "0325417ef0850ad3befb2f926a50a9d2e82f830e09e882ec8c7bf85c6daabb27",
+   "provinces": [
+    "us-nh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nh.zip"
+  },
+  {
+   "id": "address-points-us-nj",
+   "kind": "points",
+   "country": "US",
+   "province": "NJ",
+   "pruid": "",
+   "name": "Street addresses, New Jersey",
+   "nameFr": "Adresses, New Jersey",
+   "file": "us-address-points-nj.zip",
+   "bytes": 1603087,
+   "sha256": "d1a28c1689079ee5e4274de18ca386d4bdab790609a33c34d49803dfebf207f9",
+   "provinces": [
+    "us-nj"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nj.zip"
+  },
+  {
+   "id": "address-points-us-nm",
+   "kind": "points",
+   "country": "US",
+   "province": "NM",
+   "pruid": "",
+   "name": "Street addresses, New Mexico",
+   "nameFr": "Adresses, New Mexico",
+   "file": "us-address-points-nm.zip",
+   "bytes": 443951,
+   "sha256": "6ad145516fe81fd064c28d2ccf535c808156f2f4f21ee8dccf9fee3573f034d3",
+   "provinces": [
+    "us-nm"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nm.zip"
+  },
+  {
+   "id": "address-points-us-nv",
+   "kind": "points",
+   "country": "US",
+   "province": "NV",
+   "pruid": "",
+   "name": "Street addresses, Nevada",
+   "nameFr": "Adresses, Nevada",
+   "file": "us-address-points-nv.zip",
+   "bytes": 272687,
+   "sha256": "3a164841169b0c3f9bd766c75b5fc32ce1b74917600b57bb196473afc7023c30",
+   "provinces": [
+    "us-nv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-nv.zip"
+  },
+  {
+   "id": "address-points-us-ny",
+   "kind": "points",
+   "country": "US",
+   "province": "NY",
+   "pruid": "",
+   "name": "Street addresses, New York",
+   "nameFr": "Adresses, New York",
+   "file": "us-address-points-ny.zip",
+   "bytes": 45729654,
+   "sha256": "5f12f196704658ff08289e2b8a1ab3049ee244f5449ee3e48c3a717473643010",
+   "provinces": [
+    "us-ny"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ny.zip"
+  },
+  {
+   "id": "address-points-us-oh",
+   "kind": "points",
+   "country": "US",
+   "province": "OH",
+   "pruid": "",
+   "name": "Street addresses, Ohio",
+   "nameFr": "Adresses, Ohio",
+   "file": "us-address-points-oh.zip",
+   "bytes": 1929618,
+   "sha256": "873b20f18aa60ae9e5c72d0bd96b9dc35d6b1283b901b4100dd554a3cecbee7a",
+   "provinces": [
+    "us-oh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-oh.zip"
+  },
+  {
+   "id": "address-points-us-ok",
+   "kind": "points",
+   "country": "US",
+   "province": "OK",
+   "pruid": "",
+   "name": "Street addresses, Oklahoma",
+   "nameFr": "Adresses, Oklahoma",
+   "file": "us-address-points-ok.zip",
+   "bytes": 1007810,
+   "sha256": "5be9fe355751ca99ecb05beb6d5c251aeb63bda2f559c2571d2d1b7cd70f5b26",
+   "provinces": [
+    "us-ok"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ok.zip"
+  },
+  {
+   "id": "address-points-us-or",
+   "kind": "points",
+   "country": "US",
+   "province": "OR",
+   "pruid": "",
+   "name": "Street addresses, Oregon",
+   "nameFr": "Adresses, Oregon",
+   "file": "us-address-points-or.zip",
+   "bytes": 3702628,
+   "sha256": "1b613ac011c5a4b66155c38e3115d5a69cf3d5f0235e0a922355799e852f91c7",
+   "provinces": [
+    "us-or"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-or.zip"
+  },
+  {
+   "id": "address-points-us-pa",
+   "kind": "points",
+   "country": "US",
+   "province": "PA",
+   "pruid": "",
+   "name": "Street addresses, Pennsylvania",
+   "nameFr": "Adresses, Pennsylvania",
+   "file": "us-address-points-pa.zip",
+   "bytes": 3215584,
+   "sha256": "c02952e3841a7a30a25e9b5896b8a1bc8f95f9b35ee043c49c2713d39188042f",
+   "provinces": [
+    "us-pa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-pa.zip"
+  },
+  {
+   "id": "address-points-us-ri",
+   "kind": "points",
+   "country": "US",
+   "province": "RI",
+   "pruid": "",
+   "name": "Street addresses, Rhode Island",
+   "nameFr": "Adresses, Rhode Island",
+   "file": "us-address-points-ri.zip",
+   "bytes": 114786,
+   "sha256": "4815e8ada9c61397c170437e90d7e1544860d993a6ee963d32c45cf4faefb4fe",
+   "provinces": [
+    "us-ri"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ri.zip"
+  },
+  {
+   "id": "address-points-us-sc",
+   "kind": "points",
+   "country": "US",
+   "province": "SC",
+   "pruid": "",
+   "name": "Street addresses, South Carolina",
+   "nameFr": "Adresses, South Carolina",
+   "file": "us-address-points-sc.zip",
+   "bytes": 1719106,
+   "sha256": "42b63eb90c378cf7dade1830f8d7e0445ac7e51ab8d27dfa6620a0a89fdbd945",
+   "provinces": [
+    "us-sc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-sc.zip"
+  },
+  {
+   "id": "address-points-us-sd",
+   "kind": "points",
+   "country": "US",
+   "province": "SD",
+   "pruid": "",
+   "name": "Street addresses, South Dakota",
+   "nameFr": "Adresses, South Dakota",
+   "file": "us-address-points-sd.zip",
+   "bytes": 179858,
+   "sha256": "f52e631296489aa7afa50a560ce8d16b48ddf969264e95814a7bade665a65107",
+   "provinces": [
+    "us-sd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-sd.zip"
+  },
+  {
+   "id": "address-points-us-tn",
+   "kind": "points",
+   "country": "US",
+   "province": "TN",
+   "pruid": "",
+   "name": "Street addresses, Tennessee",
+   "nameFr": "Adresses, Tennessee",
+   "file": "us-address-points-tn.zip",
+   "bytes": 582063,
+   "sha256": "a5682a6e71a13043b1c4d7121b5322b1324f78586446dc62bbd54b608dbac1df",
+   "provinces": [
+    "us-tn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-tn.zip"
+  },
+  {
+   "id": "address-points-us-tx",
+   "kind": "points",
+   "country": "US",
+   "province": "TX",
+   "pruid": "",
+   "name": "Street addresses, Texas",
+   "nameFr": "Adresses, Texas",
+   "file": "us-address-points-tx.zip",
+   "bytes": 4648390,
+   "sha256": "a76947e7ed208c637b07679a1f7ee4b62c9c0bdf3b8c64e7fb739d1fc15a5f4d",
+   "provinces": [
+    "us-tx"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-tx.zip"
+  },
+  {
+   "id": "address-points-us-ut",
+   "kind": "points",
+   "country": "US",
+   "province": "UT",
+   "pruid": "",
+   "name": "Street addresses, Utah",
+   "nameFr": "Adresses, Utah",
+   "file": "us-address-points-ut.zip",
+   "bytes": 591362,
+   "sha256": "0c721ece5dfd7b43aed140a82fed9bcc97915a3dc18f15842cc6e4b51d17c142",
+   "provinces": [
+    "us-ut"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-ut.zip"
+  },
+  {
+   "id": "address-points-us-va",
+   "kind": "points",
+   "country": "US",
+   "province": "VA",
+   "pruid": "",
+   "name": "Street addresses, Virginia",
+   "nameFr": "Adresses, Virginia",
+   "file": "us-address-points-va.zip",
+   "bytes": 6812541,
+   "sha256": "9f5bacc98864f59559425507b535de338fa883b40795ebef3fa73501af592d89",
+   "provinces": [
+    "us-va"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-va.zip"
+  },
+  {
+   "id": "address-points-us-vt",
+   "kind": "points",
+   "country": "US",
+   "province": "VT",
+   "pruid": "",
+   "name": "Street addresses, Vermont",
+   "nameFr": "Adresses, Vermont",
+   "file": "us-address-points-vt.zip",
+   "bytes": 4557530,
+   "sha256": "70a1a2e5bca68f2c5900c10f92fbe24f2b86c76ccd0b95f8ed0f8473f2ae31dc",
+   "provinces": [
+    "us-vt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-vt.zip"
+  },
+  {
+   "id": "address-points-us-wa",
+   "kind": "points",
+   "country": "US",
+   "province": "WA",
+   "pruid": "",
+   "name": "Street addresses, Washington",
+   "nameFr": "Adresses, Washington",
+   "file": "us-address-points-wa.zip",
+   "bytes": 5705926,
+   "sha256": "d3eba68fcf10c8113b8a4c06627f3db3fb7d3c0b69ceca5f8547795e596735ee",
+   "provinces": [
+    "us-wa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-wa.zip"
+  },
+  {
+   "id": "address-points-us-wi",
+   "kind": "points",
+   "country": "US",
+   "province": "WI",
+   "pruid": "",
+   "name": "Street addresses, Wisconsin",
+   "nameFr": "Adresses, Wisconsin",
+   "file": "us-address-points-wi.zip",
+   "bytes": 1771704,
+   "sha256": "79642269a2a5fc71c9622d1df52b917afc04fe83a540123d6de06b4677812607",
+   "provinces": [
+    "us-wi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-wi.zip"
+  },
+  {
+   "id": "address-points-us-wv",
+   "kind": "points",
+   "country": "US",
+   "province": "WV",
+   "pruid": "",
+   "name": "Street addresses, West Virginia",
+   "nameFr": "Adresses, West Virginia",
+   "file": "us-address-points-wv.zip",
+   "bytes": 199856,
+   "sha256": "07a252215a8d5fbe6906ea4a752fbd6c76d84c8e88784ba4b7eb17c334387723",
+   "provinces": [
+    "us-wv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-wv.zip"
+  },
+  {
+   "id": "address-points-us-wy",
+   "kind": "points",
+   "country": "US",
+   "province": "WY",
+   "pruid": "",
+   "name": "Street addresses, Wyoming",
+   "nameFr": "Adresses, Wyoming",
+   "file": "us-address-points-wy.zip",
+   "bytes": 205906,
+   "sha256": "b719fa9e426645aa09fd5d0bb05b31061cff80096860719f177a0e1ee383092b",
+   "provinces": [
+    "us-wy"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-addresses-20261222/us-address-points-wy.zip"
+  }
+ ]
+}

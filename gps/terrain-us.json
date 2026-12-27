@@ -1,0 +1,1641 @@
+{
+ "schemaVersion": 1,
+ "kind": "terrain-us",
+ "country": "US",
+ "release": "us-terrain-v2-20261222",
+ "source": "Terrain Tiles on AWS Open Data: USGS 3DEP and SRTM (public domain), NRCan CDEM (OGL-Canada)",
+ "packs": [
+  {
+   "id": "us-ak",
+   "kind": "contours",
+   "country": "US",
+   "province": "AK",
+   "pruid": "",
+   "name": "Contours, Alaska",
+   "nameFr": "Courbes de niveau, Alaska",
+   "file": "contours-us-ak.pmtiles",
+   "bytes": 45289083,
+   "sha256": "e1513ca84d3d5c44945363daefffc3cf75192477c8cdeab48bd2d96cd7f10af4",
+   "provinces": [
+    "us-ak"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ak.pmtiles"
+  },
+  {
+   "id": "us-al",
+   "kind": "contours",
+   "country": "US",
+   "province": "AL",
+   "pruid": "",
+   "name": "Contours, Alabama",
+   "nameFr": "Courbes de niveau, Alabama",
+   "file": "contours-us-al.pmtiles",
+   "bytes": 2765114,
+   "sha256": "0e3bd5753632badfada681d8991df3238017f2016e35374d5d6d7a3e363a9ccd",
+   "provinces": [
+    "us-al"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-al.pmtiles"
+  },
+  {
+   "id": "us-ar",
+   "kind": "contours",
+   "country": "US",
+   "province": "AR",
+   "pruid": "",
+   "name": "Contours, Arkansas",
+   "nameFr": "Courbes de niveau, Arkansas",
+   "file": "contours-us-ar.pmtiles",
+   "bytes": 2799397,
+   "sha256": "ac4827c232a6acd2b5a022dd8cc0cdff174444799ecebfbec8e359b6765df2e6",
+   "provinces": [
+    "us-ar"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ar.pmtiles"
+  },
+  {
+   "id": "us-az",
+   "kind": "contours",
+   "country": "US",
+   "province": "AZ",
+   "pruid": "",
+   "name": "Contours, Arizona",
+   "nameFr": "Courbes de niveau, Arizona",
+   "file": "contours-us-az.pmtiles",
+   "bytes": 6075470,
+   "sha256": "021fb8032c3e0244d95e5ead3afe47ec0c8fb286af5dc06f8207264a47ce7eef",
+   "provinces": [
+    "us-az"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-az.pmtiles"
+  },
+  {
+   "id": "us-ca",
+   "kind": "contours",
+   "country": "US",
+   "province": "CA",
+   "pruid": "",
+   "name": "Contours, California",
+   "nameFr": "Courbes de niveau, California",
+   "file": "contours-us-ca.pmtiles",
+   "bytes": 13267636,
+   "sha256": "65756330f84aeb3930f9d55fdafcdc529b94ff38b51a1c5797999c9ddf9aca00",
+   "provinces": [
+    "us-ca"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ca.pmtiles"
+  },
+  {
+   "id": "us-co",
+   "kind": "contours",
+   "country": "US",
+   "province": "CO",
+   "pruid": "",
+   "name": "Contours, Colorado",
+   "nameFr": "Courbes de niveau, Colorado",
+   "file": "contours-us-co.pmtiles",
+   "bytes": 6794574,
+   "sha256": "041f5f238f7764615b379be97204344f24cabcb079d503344885bbec3e3e2958",
+   "provinces": [
+    "us-co"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-co.pmtiles"
+  },
+  {
+   "id": "us-ct",
+   "kind": "contours",
+   "country": "US",
+   "province": "CT",
+   "pruid": "",
+   "name": "Contours, Connecticut",
+   "nameFr": "Courbes de niveau, Connecticut",
+   "file": "contours-us-ct.pmtiles",
+   "bytes": 685566,
+   "sha256": "6047731fa247895394c9b3a356ec78535bd8d7a65aa623dc96cf1bffbd3f1632",
+   "provinces": [
+    "us-ct"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ct.pmtiles"
+  },
+  {
+   "id": "us-dc",
+   "kind": "contours",
+   "country": "US",
+   "province": "DC",
+   "pruid": "",
+   "name": "Contours, District of Columbia",
+   "nameFr": "Courbes de niveau, District of Columbia",
+   "file": "contours-us-dc.pmtiles",
+   "bytes": 16526,
+   "sha256": "ff51042a19fbe0b14c0d14989e99de50414dd0efdf25b0abda8442ca9b8c7f34",
+   "provinces": [
+    "us-dc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-dc.pmtiles"
+  },
+  {
+   "id": "us-de",
+   "kind": "contours",
+   "country": "US",
+   "province": "DE",
+   "pruid": "",
+   "name": "Contours, Delaware",
+   "nameFr": "Courbes de niveau, Delaware",
+   "file": "contours-us-de.pmtiles",
+   "bytes": 50599,
+   "sha256": "e8d9d3de4f829fb1cf1bf1e86d65cb7cad0c344a05d1721a12091904749d5afb",
+   "provinces": [
+    "us-de"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-de.pmtiles"
+  },
+  {
+   "id": "us-fl",
+   "kind": "contours",
+   "country": "US",
+   "province": "FL",
+   "pruid": "",
+   "name": "Contours, Florida",
+   "nameFr": "Courbes de niveau, Florida",
+   "file": "contours-us-fl.pmtiles",
+   "bytes": 3135468,
+   "sha256": "dabdc6bc0b76b7cbd0c0b2d8a4ca1937adfb916ba0ab454ca5102f4510e7c261",
+   "provinces": [
+    "us-fl"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-fl.pmtiles"
+  },
+  {
+   "id": "us-ga",
+   "kind": "contours",
+   "country": "US",
+   "province": "GA",
+   "pruid": "",
+   "name": "Contours, Georgia",
+   "nameFr": "Courbes de niveau, Georgia",
+   "file": "contours-us-ga.pmtiles",
+   "bytes": 3233620,
+   "sha256": "f8a43e8e9e543fd402671754bad157d08f74f47153e54cfaacf3bbb9978e9df4",
+   "provinces": [
+    "us-ga"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ga.pmtiles"
+  },
+  {
+   "id": "us-hi",
+   "kind": "contours",
+   "country": "US",
+   "province": "HI",
+   "pruid": "",
+   "name": "Contours, Hawaii",
+   "nameFr": "Courbes de niveau, Hawaii",
+   "file": "contours-us-hi.pmtiles",
+   "bytes": 720873,
+   "sha256": "3bc0c9af1a6725ca6c6b7f1dbb38bb713396b77bfce17f87575a40a33e2aa922",
+   "provinces": [
+    "us-hi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-hi.pmtiles"
+  },
+  {
+   "id": "us-ia",
+   "kind": "contours",
+   "country": "US",
+   "province": "IA",
+   "pruid": "",
+   "name": "Contours, Iowa",
+   "nameFr": "Courbes de niveau, Iowa",
+   "file": "contours-us-ia.pmtiles",
+   "bytes": 2275427,
+   "sha256": "ed8b66f00c7eb52e2c96c74c3e847b01d83adfbf16141984cf30e5cabd04bd89",
+   "provinces": [
+    "us-ia"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ia.pmtiles"
+  },
+  {
+   "id": "us-id",
+   "kind": "contours",
+   "country": "US",
+   "province": "ID",
+   "pruid": "",
+   "name": "Contours, Idaho",
+   "nameFr": "Courbes de niveau, Idaho",
+   "file": "contours-us-id.pmtiles",
+   "bytes": 9827461,
+   "sha256": "584bdf83d1bc725e49dd84692fb081d60d230c552994fbee0d1ea8137302e1cf",
+   "provinces": [
+    "us-id"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-id.pmtiles"
+  },
+  {
+   "id": "us-il",
+   "kind": "contours",
+   "country": "US",
+   "province": "IL",
+   "pruid": "",
+   "name": "Contours, Illinois",
+   "nameFr": "Courbes de niveau, Illinois",
+   "file": "contours-us-il.pmtiles",
+   "bytes": 1554202,
+   "sha256": "d726d44e56a7931cbd8b86ca72ce2fbe62f331dfb23b6cb0fb811bd8eccf497f",
+   "provinces": [
+    "us-il"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-il.pmtiles"
+  },
+  {
+   "id": "us-in",
+   "kind": "contours",
+   "country": "US",
+   "province": "IN",
+   "pruid": "",
+   "name": "Contours, Indiana",
+   "nameFr": "Courbes de niveau, Indiana",
+   "file": "contours-us-in.pmtiles",
+   "bytes": 1184352,
+   "sha256": "9445590f04bedbc611f58288a23fe9b0c2347d55707713d0cd6ddf9f476945ae",
+   "provinces": [
+    "us-in"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-in.pmtiles"
+  },
+  {
+   "id": "us-ks",
+   "kind": "contours",
+   "country": "US",
+   "province": "KS",
+   "pruid": "",
+   "name": "Contours, Kansas",
+   "nameFr": "Courbes de niveau, Kansas",
+   "file": "contours-us-ks.pmtiles",
+   "bytes": 2338445,
+   "sha256": "146510e59db33a1a2fe2f6c5d63e4b91cf543ec987375d1f25549a4ad06813c7",
+   "provinces": [
+    "us-ks"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ks.pmtiles"
+  },
+  {
+   "id": "us-ky",
+   "kind": "contours",
+   "country": "US",
+   "province": "KY",
+   "pruid": "",
+   "name": "Contours, Kentucky",
+   "nameFr": "Courbes de niveau, Kentucky",
+   "file": "contours-us-ky.pmtiles",
+   "bytes": 5218634,
+   "sha256": "52649f0880a0fb5a414934cd1835556ad0d1470dfefb27fee5625ff6eb854551",
+   "provinces": [
+    "us-ky"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ky.pmtiles"
+  },
+  {
+   "id": "us-la",
+   "kind": "contours",
+   "country": "US",
+   "province": "LA",
+   "pruid": "",
+   "name": "Contours, Louisiana",
+   "nameFr": "Courbes de niveau, Louisiana",
+   "file": "contours-us-la.pmtiles",
+   "bytes": 1197942,
+   "sha256": "1fdbf0ea22773a2cacb4c534de48282b86efff77db0de4d12ab0f9d389c301a6",
+   "provinces": [
+    "us-la"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-la.pmtiles"
+  },
+  {
+   "id": "us-ma",
+   "kind": "contours",
+   "country": "US",
+   "province": "MA",
+   "pruid": "",
+   "name": "Contours, Massachusetts",
+   "nameFr": "Courbes de niveau, Massachusetts",
+   "file": "contours-us-ma.pmtiles",
+   "bytes": 1402655,
+   "sha256": "7982b8a08a4ce0909039b15d56d6834c3af5e50e46a4e46be920060920895fc3",
+   "provinces": [
+    "us-ma"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ma.pmtiles"
+  },
+  {
+   "id": "us-md",
+   "kind": "contours",
+   "country": "US",
+   "province": "MD",
+   "pruid": "",
+   "name": "Contours, Maryland",
+   "nameFr": "Courbes de niveau, Maryland",
+   "file": "contours-us-md.pmtiles",
+   "bytes": 869794,
+   "sha256": "971103bd6f91bf50127c6250a3ce7087b7db460fae07574957cba3e3aa5c129a",
+   "provinces": [
+    "us-md"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-md.pmtiles"
+  },
+  {
+   "id": "us-me",
+   "kind": "contours",
+   "country": "US",
+   "province": "ME",
+   "pruid": "",
+   "name": "Contours, Maine",
+   "nameFr": "Courbes de niveau, Maine",
+   "file": "contours-us-me.pmtiles",
+   "bytes": 3121673,
+   "sha256": "bd1f0496ff4a0949c6a6bc2ddd05c0bd6b21a0208b8fe60626c50b0bfcdcf7e4",
+   "provinces": [
+    "us-me"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-me.pmtiles"
+  },
+  {
+   "id": "us-mi",
+   "kind": "contours",
+   "country": "US",
+   "province": "MI",
+   "pruid": "",
+   "name": "Contours, Michigan",
+   "nameFr": "Courbes de niveau, Michigan",
+   "file": "contours-us-mi.pmtiles",
+   "bytes": 1688522,
+   "sha256": "0d5a2322d64a42f05fa5e750554c082ca9bf181ea4ca5bad37e61fb4fd74d1a4",
+   "provinces": [
+    "us-mi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-mi.pmtiles"
+  },
+  {
+   "id": "us-mn",
+   "kind": "contours",
+   "country": "US",
+   "province": "MN",
+   "pruid": "",
+   "name": "Contours, Minnesota",
+   "nameFr": "Courbes de niveau, Minnesota",
+   "file": "contours-us-mn.pmtiles",
+   "bytes": 2487359,
+   "sha256": "aa6fcd2654ba7fd5d8e33b63b3f50e5a84191f45005ca14d6123ce9d4bf52aea",
+   "provinces": [
+    "us-mn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-mn.pmtiles"
+  },
+  {
+   "id": "us-mo",
+   "kind": "contours",
+   "country": "US",
+   "province": "MO",
+   "pruid": "",
+   "name": "Contours, Missouri",
+   "nameFr": "Courbes de niveau, Missouri",
+   "file": "contours-us-mo.pmtiles",
+   "bytes": 3980866,
+   "sha256": "09eaf3ace8b7c048fb774f481b925bee6a8309b19931ac098c531dc62a2f206f",
+   "provinces": [
+    "us-mo"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-mo.pmtiles"
+  },
+  {
+   "id": "us-ms",
+   "kind": "contours",
+   "country": "US",
+   "province": "MS",
+   "pruid": "",
+   "name": "Contours, Mississippi",
+   "nameFr": "Courbes de niveau, Mississippi",
+   "file": "contours-us-ms.pmtiles",
+   "bytes": 1532519,
+   "sha256": "86c7241e360cf24cfb9acf7b553e847c3d472edd1bb10c8aebcb5bd0cd446c78",
+   "provinces": [
+    "us-ms"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ms.pmtiles"
+  },
+  {
+   "id": "us-mt",
+   "kind": "contours",
+   "country": "US",
+   "province": "MT",
+   "pruid": "",
+   "name": "Contours, Montana",
+   "nameFr": "Courbes de niveau, Montana",
+   "file": "contours-us-mt.pmtiles",
+   "bytes": 11054556,
+   "sha256": "e3d348b688dc31df9eab8a9c959f47c9038497054fbddc8ec3689978ad7cf249",
+   "provinces": [
+    "us-mt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-mt.pmtiles"
+  },
+  {
+   "id": "us-nc",
+   "kind": "contours",
+   "country": "US",
+   "province": "NC",
+   "pruid": "",
+   "name": "Contours, North Carolina",
+   "nameFr": "Courbes de niveau, North Carolina",
+   "file": "contours-us-nc.pmtiles",
+   "bytes": 3814930,
+   "sha256": "a56e325518a6af9799985a1f2f5c7c695aae2fd38881cea085aeba47a45d463c",
+   "provinces": [
+    "us-nc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nc.pmtiles"
+  },
+  {
+   "id": "us-nd",
+   "kind": "contours",
+   "country": "US",
+   "province": "ND",
+   "pruid": "",
+   "name": "Contours, North Dakota",
+   "nameFr": "Courbes de niveau, North Dakota",
+   "file": "contours-us-nd.pmtiles",
+   "bytes": 2518105,
+   "sha256": "3b23841cffdf7b578bd7e94e6bf711b37e4c7c1c6db3789c452f237e3d703349",
+   "provinces": [
+    "us-nd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nd.pmtiles"
+  },
+  {
+   "id": "us-ne",
+   "kind": "contours",
+   "country": "US",
+   "province": "NE",
+   "pruid": "",
+   "name": "Contours, Nebraska",
+   "nameFr": "Courbes de niveau, Nebraska",
+   "file": "contours-us-ne.pmtiles",
+   "bytes": 3135610,
+   "sha256": "28b43851983f74a344d3f2f6a3b740c0beafb774052912075c5e04c1a3511a1e",
+   "provinces": [
+    "us-ne"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ne.pmtiles"
+  },
+  {
+   "id": "us-nh",
+   "kind": "contours",
+   "country": "US",
+   "province": "NH",
+   "pruid": "",
+   "name": "Contours, New Hampshire",
+   "nameFr": "Courbes de niveau, New Hampshire",
+   "file": "contours-us-nh.pmtiles",
+   "bytes": 1468287,
+   "sha256": "510a42b45235a05d0851051361636bf022e40fecb4edc37976046c6ed95ded68",
+   "provinces": [
+    "us-nh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nh.pmtiles"
+  },
+  {
+   "id": "us-nj",
+   "kind": "contours",
+   "country": "US",
+   "province": "NJ",
+   "pruid": "",
+   "name": "Contours, New Jersey",
+   "nameFr": "Courbes de niveau, New Jersey",
+   "file": "contours-us-nj.pmtiles",
+   "bytes": 392837,
+   "sha256": "da8208177ace29e71e2d647c92056ec7e61fe1bfb7801dc05e10181e8f3f0021",
+   "provinces": [
+    "us-nj"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nj.pmtiles"
+  },
+  {
+   "id": "us-nm",
+   "kind": "contours",
+   "country": "US",
+   "province": "NM",
+   "pruid": "",
+   "name": "Contours, New Mexico",
+   "nameFr": "Courbes de niveau, New Mexico",
+   "file": "contours-us-nm.pmtiles",
+   "bytes": 4717322,
+   "sha256": "2d8157176ee3f68ecfe102b959088272d6f87064270190e606aaef3391d56d52",
+   "provinces": [
+    "us-nm"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nm.pmtiles"
+  },
+  {
+   "id": "us-nv",
+   "kind": "contours",
+   "country": "US",
+   "province": "NV",
+   "pruid": "",
+   "name": "Contours, Nevada",
+   "nameFr": "Courbes de niveau, Nevada",
+   "file": "contours-us-nv.pmtiles",
+   "bytes": 7211180,
+   "sha256": "84c451007e44e31866a0e8c9126190607adf53c62234e6f8ca2506fe7d90c402",
+   "provinces": [
+    "us-nv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-nv.pmtiles"
+  },
+  {
+   "id": "us-ny",
+   "kind": "contours",
+   "country": "US",
+   "province": "NY",
+   "pruid": "",
+   "name": "Contours, New York",
+   "nameFr": "Courbes de niveau, New York",
+   "file": "contours-us-ny.pmtiles",
+   "bytes": 4836219,
+   "sha256": "ff5a5ca9f1e9e75057cf1fe419b36dff1284c16e1f0b9e6619c79662d38aabb6",
+   "provinces": [
+    "us-ny"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ny.pmtiles"
+  },
+  {
+   "id": "us-oh",
+   "kind": "contours",
+   "country": "US",
+   "province": "OH",
+   "pruid": "",
+   "name": "Contours, Ohio",
+   "nameFr": "Courbes de niveau, Ohio",
+   "file": "contours-us-oh.pmtiles",
+   "bytes": 2475724,
+   "sha256": "b579888f392ed1c26534292c59d02a1a2bb48a9377654cb639b916b630c6b13c",
+   "provinces": [
+    "us-oh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-oh.pmtiles"
+  },
+  {
+   "id": "us-ok",
+   "kind": "contours",
+   "country": "US",
+   "province": "OK",
+   "pruid": "",
+   "name": "Contours, Oklahoma",
+   "nameFr": "Courbes de niveau, Oklahoma",
+   "file": "contours-us-ok.pmtiles",
+   "bytes": 2542755,
+   "sha256": "e012148ee6ecb61a7eeed733ba7db1b73f942b43c5b0c09e6b02dd1eee7cc1cf",
+   "provinces": [
+    "us-ok"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ok.pmtiles"
+  },
+  {
+   "id": "us-or",
+   "kind": "contours",
+   "country": "US",
+   "province": "OR",
+   "pruid": "",
+   "name": "Contours, Oregon",
+   "nameFr": "Courbes de niveau, Oregon",
+   "file": "contours-us-or.pmtiles",
+   "bytes": 8930888,
+   "sha256": "1c0aa94464d7fdf61d439b3d9ace49b8208591e29db5d4791ac5fd519f116e68",
+   "provinces": [
+    "us-or"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-or.pmtiles"
+  },
+  {
+   "id": "us-pa",
+   "kind": "contours",
+   "country": "US",
+   "province": "PA",
+   "pruid": "",
+   "name": "Contours, Pennsylvania",
+   "nameFr": "Courbes de niveau, Pennsylvania",
+   "file": "contours-us-pa.pmtiles",
+   "bytes": 5377888,
+   "sha256": "3f82a85f29918963bee541c2e611b7743b57fe9ef7b9f7a58c9bbe13bed01f3e",
+   "provinces": [
+    "us-pa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-pa.pmtiles"
+  },
+  {
+   "id": "us-ri",
+   "kind": "contours",
+   "country": "US",
+   "province": "RI",
+   "pruid": "",
+   "name": "Contours, Rhode Island",
+   "nameFr": "Courbes de niveau, Rhode Island",
+   "file": "contours-us-ri.pmtiles",
+   "bytes": 1152932,
+   "sha256": "f050b7e71cd345dbada470722752a838a1d16f3572230a466b2e723a81c86365",
+   "provinces": [
+    "us-ri"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ri.pmtiles"
+  },
+  {
+   "id": "us-sc",
+   "kind": "contours",
+   "country": "US",
+   "province": "SC",
+   "pruid": "",
+   "name": "Contours, South Carolina",
+   "nameFr": "Courbes de niveau, South Carolina",
+   "file": "contours-us-sc.pmtiles",
+   "bytes": 6868708,
+   "sha256": "a0eeadcb4b7bb3b2ecdfed5ca1365ce20819fc3cd9fab46c02fd2a6f938ec71e",
+   "provinces": [
+    "us-sc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-sc.pmtiles"
+  },
+  {
+   "id": "us-sd",
+   "kind": "contours",
+   "country": "US",
+   "province": "SD",
+   "pruid": "",
+   "name": "Contours, South Dakota",
+   "nameFr": "Courbes de niveau, South Dakota",
+   "file": "contours-us-sd.pmtiles",
+   "bytes": 3395066,
+   "sha256": "5aaa09041c8ae8b7d08ecf96c674ea746b0d66af02b1efca75240d59115a48ae",
+   "provinces": [
+    "us-sd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-sd.pmtiles"
+  },
+  {
+   "id": "us-tn",
+   "kind": "contours",
+   "country": "US",
+   "province": "TN",
+   "pruid": "",
+   "name": "Contours, Tennessee",
+   "nameFr": "Courbes de niveau, Tennessee",
+   "file": "contours-us-tn.pmtiles",
+   "bytes": 4739165,
+   "sha256": "a4b62b74dddee1701273e5d0d908641b3fac60aa98a3cac5e4d482c2648a754a",
+   "provinces": [
+    "us-tn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-tn.pmtiles"
+  },
+  {
+   "id": "us-tx",
+   "kind": "contours",
+   "country": "US",
+   "province": "TX",
+   "pruid": "",
+   "name": "Contours, Texas",
+   "nameFr": "Courbes de niveau, Texas",
+   "file": "contours-us-tx.pmtiles",
+   "bytes": 8198730,
+   "sha256": "886c8c0342c3367af8c82663d62e8b790dd72bf4874624f39ec6ebde4c84c698",
+   "provinces": [
+    "us-tx"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-tx.pmtiles"
+  },
+  {
+   "id": "us-ut",
+   "kind": "contours",
+   "country": "US",
+   "province": "UT",
+   "pruid": "",
+   "name": "Contours, Utah",
+   "nameFr": "Courbes de niveau, Utah",
+   "file": "contours-us-ut.pmtiles",
+   "bytes": 6335412,
+   "sha256": "1da714f2e910a5fbf9662b052ebb044a21af5ef1b511bcf9266a394dc1177b65",
+   "provinces": [
+    "us-ut"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-ut.pmtiles"
+  },
+  {
+   "id": "us-va",
+   "kind": "contours",
+   "country": "US",
+   "province": "VA",
+   "pruid": "",
+   "name": "Contours, Virginia",
+   "nameFr": "Courbes de niveau, Virginia",
+   "file": "contours-us-va.pmtiles",
+   "bytes": 5141821,
+   "sha256": "3d8065606d99d44665a50635379578c0a1781662891b1b1bd2f4ac301b7e1f34",
+   "provinces": [
+    "us-va"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-va.pmtiles"
+  },
+  {
+   "id": "us-vt",
+   "kind": "contours",
+   "country": "US",
+   "province": "VT",
+   "pruid": "",
+   "name": "Contours, Vermont",
+   "nameFr": "Courbes de niveau, Vermont",
+   "file": "contours-us-vt.pmtiles",
+   "bytes": 1630607,
+   "sha256": "4241ebf6e360bf88c60a3566eed56c64e5686318fd41795f7fffcfcf5b0523b4",
+   "provinces": [
+    "us-vt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-vt.pmtiles"
+  },
+  {
+   "id": "us-wa",
+   "kind": "contours",
+   "country": "US",
+   "province": "WA",
+   "pruid": "",
+   "name": "Contours, Washington",
+   "nameFr": "Courbes de niveau, Washington",
+   "file": "contours-us-wa.pmtiles",
+   "bytes": 7880903,
+   "sha256": "953032a08ffca7ca088bb631dd021321bdf8834f97ce078abe29571920f5e3d2",
+   "provinces": [
+    "us-wa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-wa.pmtiles"
+  },
+  {
+   "id": "us-wi",
+   "kind": "contours",
+   "country": "US",
+   "province": "WI",
+   "pruid": "",
+   "name": "Contours, Wisconsin",
+   "nameFr": "Courbes de niveau, Wisconsin",
+   "file": "contours-us-wi.pmtiles",
+   "bytes": 2815855,
+   "sha256": "6fff8a74d0e21189e8df7ca8bfc5721fcbd3989d3abed1c3571bddfc7936dc59",
+   "provinces": [
+    "us-wi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-wi.pmtiles"
+  },
+  {
+   "id": "us-wv",
+   "kind": "contours",
+   "country": "US",
+   "province": "WV",
+   "pruid": "",
+   "name": "Contours, West Virginia",
+   "nameFr": "Courbes de niveau, West Virginia",
+   "file": "contours-us-wv.pmtiles",
+   "bytes": 6090811,
+   "sha256": "fa8a00383b407763e0835936cd7dbdbcc73c1de0aaa6eaa9bd496770de32257f",
+   "provinces": [
+    "us-wv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-wv.pmtiles"
+  },
+  {
+   "id": "us-wy",
+   "kind": "contours",
+   "country": "US",
+   "province": "WY",
+   "pruid": "",
+   "name": "Contours, Wyoming",
+   "nameFr": "Courbes de niveau, Wyoming",
+   "file": "contours-us-wy.pmtiles",
+   "bytes": 5750401,
+   "sha256": "e00f08717d6c77faadb8bcbe0b111a561e63b36af98af6563680e58ea70107eb",
+   "provinces": [
+    "us-wy"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/contours-us-wy.pmtiles"
+  },
+  {
+   "id": "us-ak",
+   "kind": "terrain",
+   "country": "US",
+   "province": "AK",
+   "pruid": "",
+   "name": "Terrain shading, Alaska",
+   "nameFr": "Relief ombré, Alaska",
+   "file": "terrain-us-ak.pmtiles",
+   "bytes": 457334016,
+   "sha256": "7d8a3ec496e8d3b1504f0fae144a0317bd0572dcb16f5685b82fa5256ae0cfdd",
+   "provinces": [
+    "us-ak"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ak.pmtiles"
+  },
+  {
+   "id": "us-al",
+   "kind": "terrain",
+   "country": "US",
+   "province": "AL",
+   "pruid": "",
+   "name": "Terrain shading, Alabama",
+   "nameFr": "Relief ombré, Alabama",
+   "file": "terrain-us-al.pmtiles",
+   "bytes": 39435614,
+   "sha256": "3af2d8bd10a860bf97c6ee1990cc0b42fc349c765acf263cf0e334b91dc0a8c8",
+   "provinces": [
+    "us-al"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-al.pmtiles"
+  },
+  {
+   "id": "us-ar",
+   "kind": "terrain",
+   "country": "US",
+   "province": "AR",
+   "pruid": "",
+   "name": "Terrain shading, Arkansas",
+   "nameFr": "Relief ombré, Arkansas",
+   "file": "terrain-us-ar.pmtiles",
+   "bytes": 40680388,
+   "sha256": "d0e4afb5a80e757ccaede5b20b32de2708765ea32a442526c3a6c4952cc89e23",
+   "provinces": [
+    "us-ar"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ar.pmtiles"
+  },
+  {
+   "id": "us-az",
+   "kind": "terrain",
+   "country": "US",
+   "province": "AZ",
+   "pruid": "",
+   "name": "Terrain shading, Arizona",
+   "nameFr": "Relief ombré, Arizona",
+   "file": "terrain-us-az.pmtiles",
+   "bytes": 70658974,
+   "sha256": "9d948e96c1db572781008745f319cdd0869403f5530d384f602a25566e4e4de0",
+   "provinces": [
+    "us-az"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-az.pmtiles"
+  },
+  {
+   "id": "us-ca",
+   "kind": "terrain",
+   "country": "US",
+   "province": "CA",
+   "pruid": "",
+   "name": "Terrain shading, California",
+   "nameFr": "Relief ombré, California",
+   "file": "terrain-us-ca.pmtiles",
+   "bytes": 101411022,
+   "sha256": "0ce9f19c5c6273e19c36c34fe9f2c51240412afa4abbc85ecc07002c2cb348f6",
+   "provinces": [
+    "us-ca"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ca.pmtiles"
+  },
+  {
+   "id": "us-co",
+   "kind": "terrain",
+   "country": "US",
+   "province": "CO",
+   "pruid": "",
+   "name": "Terrain shading, Colorado",
+   "nameFr": "Relief ombré, Colorado",
+   "file": "terrain-us-co.pmtiles",
+   "bytes": 77871508,
+   "sha256": "b42618ff6f0d258296bcddcd01d3ad7e8d33c2c118d112f76018d04fda860d20",
+   "provinces": [
+    "us-co"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-co.pmtiles"
+  },
+  {
+   "id": "us-ct",
+   "kind": "terrain",
+   "country": "US",
+   "province": "CT",
+   "pruid": "",
+   "name": "Terrain shading, Connecticut",
+   "nameFr": "Relief ombré, Connecticut",
+   "file": "terrain-us-ct.pmtiles",
+   "bytes": 8733355,
+   "sha256": "f44c221a9b69e401b1ca37876e81120a93a3b21f24a288f051773fca64cb3b7c",
+   "provinces": [
+    "us-ct"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ct.pmtiles"
+  },
+  {
+   "id": "us-dc",
+   "kind": "terrain",
+   "country": "US",
+   "province": "DC",
+   "pruid": "",
+   "name": "Terrain shading, District of Columbia",
+   "nameFr": "Relief ombré, District of Columbia",
+   "file": "terrain-us-dc.pmtiles",
+   "bytes": 2219464,
+   "sha256": "5f810ade15cfe4c0ebcdbca1bbc3a9232df1b000553d9d30228cfddc0030981b",
+   "provinces": [
+    "us-dc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-dc.pmtiles"
+  },
+  {
+   "id": "us-de",
+   "kind": "terrain",
+   "country": "US",
+   "province": "DE",
+   "pruid": "",
+   "name": "Terrain shading, Delaware",
+   "nameFr": "Relief ombré, Delaware",
+   "file": "terrain-us-de.pmtiles",
+   "bytes": 2962283,
+   "sha256": "1149cef874147855b9112bbf53d4b99bfcfcdd5eba952ba66b7b4e944cc7aa65",
+   "provinces": [
+    "us-de"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-de.pmtiles"
+  },
+  {
+   "id": "us-fl",
+   "kind": "terrain",
+   "country": "US",
+   "province": "FL",
+   "pruid": "",
+   "name": "Terrain shading, Florida",
+   "nameFr": "Relief ombré, Florida",
+   "file": "terrain-us-fl.pmtiles",
+   "bytes": 28178142,
+   "sha256": "12c9eb0d32403c48907e4428556e45b1875a30bf25eb132b812274f0f063661e",
+   "provinces": [
+    "us-fl"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-fl.pmtiles"
+  },
+  {
+   "id": "us-ga",
+   "kind": "terrain",
+   "country": "US",
+   "province": "GA",
+   "pruid": "",
+   "name": "Terrain shading, Georgia",
+   "nameFr": "Relief ombré, Georgia",
+   "file": "terrain-us-ga.pmtiles",
+   "bytes": 43508833,
+   "sha256": "22d922e235f381bafaf2998f65e043e10c38620a72b3631b530a655af4cad73c",
+   "provinces": [
+    "us-ga"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ga.pmtiles"
+  },
+  {
+   "id": "us-hi",
+   "kind": "terrain",
+   "country": "US",
+   "province": "HI",
+   "pruid": "",
+   "name": "Terrain shading, Hawaii",
+   "nameFr": "Relief ombré, Hawaii",
+   "file": "terrain-us-hi.pmtiles",
+   "bytes": 3579579,
+   "sha256": "8b0a0c65fce27c713c2d2a6db9c11dd42f4e7b37c58eeccd94753e814f0dc9c0",
+   "provinces": [
+    "us-hi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-hi.pmtiles"
+  },
+  {
+   "id": "us-ia",
+   "kind": "terrain",
+   "country": "US",
+   "province": "IA",
+   "pruid": "",
+   "name": "Terrain shading, Iowa",
+   "nameFr": "Relief ombré, Iowa",
+   "file": "terrain-us-ia.pmtiles",
+   "bytes": 55730948,
+   "sha256": "cc2de1d49bf5011a28fdf86bc716a1d290d4133df0706dc1a2627ef14c4140e6",
+   "provinces": [
+    "us-ia"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ia.pmtiles"
+  },
+  {
+   "id": "us-id",
+   "kind": "terrain",
+   "country": "US",
+   "province": "ID",
+   "pruid": "",
+   "name": "Terrain shading, Idaho",
+   "nameFr": "Relief ombré, Idaho",
+   "file": "terrain-us-id.pmtiles",
+   "bytes": 85323907,
+   "sha256": "748f15a023626bbf48f2f131d6065eddd09bf414bdea2a8b7a4a1fcb496a9506",
+   "provinces": [
+    "us-id"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-id.pmtiles"
+  },
+  {
+   "id": "us-il",
+   "kind": "terrain",
+   "country": "US",
+   "province": "IL",
+   "pruid": "",
+   "name": "Terrain shading, Illinois",
+   "nameFr": "Relief ombré, Illinois",
+   "file": "terrain-us-il.pmtiles",
+   "bytes": 51349732,
+   "sha256": "7a40a3d4263170229fe16b6f783f459af97af43d1445b607a69801e856239914",
+   "provinces": [
+    "us-il"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-il.pmtiles"
+  },
+  {
+   "id": "us-in",
+   "kind": "terrain",
+   "country": "US",
+   "province": "IN",
+   "pruid": "",
+   "name": "Terrain shading, Indiana",
+   "nameFr": "Relief ombré, Indiana",
+   "file": "terrain-us-in.pmtiles",
+   "bytes": 31966176,
+   "sha256": "ca9be1eb7a0256a258a913c2153fbc3dd3005fc9bd75e601abb4ebeda3afe7d2",
+   "provinces": [
+    "us-in"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-in.pmtiles"
+  },
+  {
+   "id": "us-ks",
+   "kind": "terrain",
+   "country": "US",
+   "province": "KS",
+   "pruid": "",
+   "name": "Terrain shading, Kansas",
+   "nameFr": "Relief ombré, Kansas",
+   "file": "terrain-us-ks.pmtiles",
+   "bytes": 64128936,
+   "sha256": "1a7054e52e8e727a435f638f9ac617897eb88a1ae8931d4f04c03aa07e8e9ac1",
+   "provinces": [
+    "us-ks"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ks.pmtiles"
+  },
+  {
+   "id": "us-ky",
+   "kind": "terrain",
+   "country": "US",
+   "province": "KY",
+   "pruid": "",
+   "name": "Terrain shading, Kentucky",
+   "nameFr": "Relief ombré, Kentucky",
+   "file": "terrain-us-ky.pmtiles",
+   "bytes": 44699587,
+   "sha256": "15afcf4b62c5d6bfbdb3b8ff6022f31283aa022223365a17f9742222c7c86f14",
+   "provinces": [
+    "us-ky"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ky.pmtiles"
+  },
+  {
+   "id": "us-la",
+   "kind": "terrain",
+   "country": "US",
+   "province": "LA",
+   "pruid": "",
+   "name": "Terrain shading, Louisiana",
+   "nameFr": "Relief ombré, Louisiana",
+   "file": "terrain-us-la.pmtiles",
+   "bytes": 29514973,
+   "sha256": "2abba01af6ff90d5e6907a9fb4c9bfa65d11f703299aafe1c0f56faa6d8c3383",
+   "provinces": [
+    "us-la"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-la.pmtiles"
+  },
+  {
+   "id": "us-ma",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MA",
+   "pruid": "",
+   "name": "Terrain shading, Massachusetts",
+   "nameFr": "Relief ombré, Massachusetts",
+   "file": "terrain-us-ma.pmtiles",
+   "bytes": 10785781,
+   "sha256": "1c2d84bf243e75ee912ab96184aadacf8d021426a4da7bbc9199e9d06f6f4247",
+   "provinces": [
+    "us-ma"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ma.pmtiles"
+  },
+  {
+   "id": "us-md",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MD",
+   "pruid": "",
+   "name": "Terrain shading, Maryland",
+   "nameFr": "Relief ombré, Maryland",
+   "file": "terrain-us-md.pmtiles",
+   "bytes": 13413707,
+   "sha256": "43c15fb669d98b2fa1f71628a500448ed7784a1a33be89d67bffaa08673d00cb",
+   "provinces": [
+    "us-md"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-md.pmtiles"
+  },
+  {
+   "id": "us-me",
+   "kind": "terrain",
+   "country": "US",
+   "province": "ME",
+   "pruid": "",
+   "name": "Terrain shading, Maine",
+   "nameFr": "Relief ombré, Maine",
+   "file": "terrain-us-me.pmtiles",
+   "bytes": 29780899,
+   "sha256": "43381e0649de2fd51b6a765f52cdb9009e2064dca3b868c555901a8d22744e17",
+   "provinces": [
+    "us-me"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-me.pmtiles"
+  },
+  {
+   "id": "us-mi",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MI",
+   "pruid": "",
+   "name": "Terrain shading, Michigan",
+   "nameFr": "Relief ombré, Michigan",
+   "file": "terrain-us-mi.pmtiles",
+   "bytes": 51900832,
+   "sha256": "2f0df0eb18e55b6d8e064a26aec7829fbbbe956e62c3181fd22329a24f4d59c6",
+   "provinces": [
+    "us-mi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-mi.pmtiles"
+  },
+  {
+   "id": "us-mn",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MN",
+   "pruid": "",
+   "name": "Terrain shading, Minnesota",
+   "nameFr": "Relief ombré, Minnesota",
+   "file": "terrain-us-mn.pmtiles",
+   "bytes": 78135682,
+   "sha256": "1b645fa664bb4cadf4e3ce7ba1174fb62bf67b3049071927fe31bd83ad9b9bd9",
+   "provinces": [
+    "us-mn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-mn.pmtiles"
+  },
+  {
+   "id": "us-mo",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MO",
+   "pruid": "",
+   "name": "Terrain shading, Missouri",
+   "nameFr": "Relief ombré, Missouri",
+   "file": "terrain-us-mo.pmtiles",
+   "bytes": 63907138,
+   "sha256": "60d969582c82355a3c3a5a0ccf34e327a4c88a9bc3d1f49016dc3027e727cc6e",
+   "provinces": [
+    "us-mo"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-mo.pmtiles"
+  },
+  {
+   "id": "us-ms",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MS",
+   "pruid": "",
+   "name": "Terrain shading, Mississippi",
+   "nameFr": "Relief ombré, Mississippi",
+   "file": "terrain-us-ms.pmtiles",
+   "bytes": 39819972,
+   "sha256": "72ac848e6c4f76b3600b70c5dfeee10a74b8abd15e301c9ef397f30999b7dcbb",
+   "provinces": [
+    "us-ms"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ms.pmtiles"
+  },
+  {
+   "id": "us-mt",
+   "kind": "terrain",
+   "country": "US",
+   "province": "MT",
+   "pruid": "",
+   "name": "Terrain shading, Montana",
+   "nameFr": "Relief ombré, Montana",
+   "file": "terrain-us-mt.pmtiles",
+   "bytes": 143635634,
+   "sha256": "6c5645d88857dd8c6e9cb73ac3d9deb1d39c90e16c7852c6d9fd8e1410138cd0",
+   "provinces": [
+    "us-mt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-mt.pmtiles"
+  },
+  {
+   "id": "us-nc",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NC",
+   "pruid": "",
+   "name": "Terrain shading, North Carolina",
+   "nameFr": "Relief ombré, North Carolina",
+   "file": "terrain-us-nc.pmtiles",
+   "bytes": 39308373,
+   "sha256": "ca70456eb135570800ac173f48469c0944741f337f082dbac505f397d6919888",
+   "provinces": [
+    "us-nc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nc.pmtiles"
+  },
+  {
+   "id": "us-nd",
+   "kind": "terrain",
+   "country": "US",
+   "province": "ND",
+   "pruid": "",
+   "name": "Terrain shading, North Dakota",
+   "nameFr": "Relief ombré, North Dakota",
+   "file": "terrain-us-nd.pmtiles",
+   "bytes": 71930407,
+   "sha256": "e50e74777d6436a4fbdee7e5209bbfa07ddaec0a6ae7d1b78c0531b9667f0e00",
+   "provinces": [
+    "us-nd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nd.pmtiles"
+  },
+  {
+   "id": "us-ne",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NE",
+   "pruid": "",
+   "name": "Terrain shading, Nebraska",
+   "nameFr": "Relief ombré, Nebraska",
+   "file": "terrain-us-ne.pmtiles",
+   "bytes": 63762795,
+   "sha256": "c313c461262832df0c97fe6a94cafbc74c071938b9dc1e3a01121ae104bd0f38",
+   "provinces": [
+    "us-ne"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ne.pmtiles"
+  },
+  {
+   "id": "us-nh",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NH",
+   "pruid": "",
+   "name": "Terrain shading, New Hampshire",
+   "nameFr": "Relief ombré, New Hampshire",
+   "file": "terrain-us-nh.pmtiles",
+   "bytes": 12655211,
+   "sha256": "019ced4f9969643fb9a22bec74111382cd39c64f2d8176d21262f11559e8e2fb",
+   "provinces": [
+    "us-nh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nh.pmtiles"
+  },
+  {
+   "id": "us-nj",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NJ",
+   "pruid": "",
+   "name": "Terrain shading, New Jersey",
+   "nameFr": "Relief ombré, New Jersey",
+   "file": "terrain-us-nj.pmtiles",
+   "bytes": 10599154,
+   "sha256": "953c437a31f3101e4fa6884489bfe9dc676f60f1ae1ee83c119d01835451256a",
+   "provinces": [
+    "us-nj"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nj.pmtiles"
+  },
+  {
+   "id": "us-nm",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NM",
+   "pruid": "",
+   "name": "Terrain shading, New Mexico",
+   "nameFr": "Relief ombré, New Mexico",
+   "file": "terrain-us-nm.pmtiles",
+   "bytes": 68809535,
+   "sha256": "05fc03f8384516846c2e0d3e8f8de75ef51b367a6d8ed9ec66b72209779d8fca",
+   "provinces": [
+    "us-nm"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nm.pmtiles"
+  },
+  {
+   "id": "us-nv",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NV",
+   "pruid": "",
+   "name": "Terrain shading, Nevada",
+   "nameFr": "Relief ombré, Nevada",
+   "file": "terrain-us-nv.pmtiles",
+   "bytes": 67167230,
+   "sha256": "9567c402bfe95e300e80c59fe859e36e0803abe188cd06358ba58fbf881a6bb2",
+   "provinces": [
+    "us-nv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-nv.pmtiles"
+  },
+  {
+   "id": "us-ny",
+   "kind": "terrain",
+   "country": "US",
+   "province": "NY",
+   "pruid": "",
+   "name": "Terrain shading, New York",
+   "nameFr": "Relief ombré, New York",
+   "file": "terrain-us-ny.pmtiles",
+   "bytes": 45500066,
+   "sha256": "279c3e4e18dba5f862782d68f2aaa4a4bf20e6e8d845a9667bb96e2314b13c64",
+   "provinces": [
+    "us-ny"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ny.pmtiles"
+  },
+  {
+   "id": "us-oh",
+   "kind": "terrain",
+   "country": "US",
+   "province": "OH",
+   "pruid": "",
+   "name": "Terrain shading, Ohio",
+   "nameFr": "Relief ombré, Ohio",
+   "file": "terrain-us-oh.pmtiles",
+   "bytes": 38784748,
+   "sha256": "4b7bf9870c96e1baa5c3f6aefb6731968ed01f0dfa3acc12bd9d91f73c99b9b9",
+   "provinces": [
+    "us-oh"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-oh.pmtiles"
+  },
+  {
+   "id": "us-ok",
+   "kind": "terrain",
+   "country": "US",
+   "province": "OK",
+   "pruid": "",
+   "name": "Terrain shading, Oklahoma",
+   "nameFr": "Relief ombré, Oklahoma",
+   "file": "terrain-us-ok.pmtiles",
+   "bytes": 53884227,
+   "sha256": "14b9f7ad812fde0f2b5f484bd0c507339e7a045b19afed36a8bcd5dcac56ce48",
+   "provinces": [
+    "us-ok"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ok.pmtiles"
+  },
+  {
+   "id": "us-or",
+   "kind": "terrain",
+   "country": "US",
+   "province": "OR",
+   "pruid": "",
+   "name": "Terrain shading, Oregon",
+   "nameFr": "Relief ombré, Oregon",
+   "file": "terrain-us-or.pmtiles",
+   "bytes": 81279307,
+   "sha256": "6f7467a5a5944e26239e17d27e6ccb7347f1905dbfd09a4d6ad2e82a72cfa713",
+   "provinces": [
+    "us-or"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-or.pmtiles"
+  },
+  {
+   "id": "us-pa",
+   "kind": "terrain",
+   "country": "US",
+   "province": "PA",
+   "pruid": "",
+   "name": "Terrain shading, Pennsylvania",
+   "nameFr": "Relief ombré, Pennsylvania",
+   "file": "terrain-us-pa.pmtiles",
+   "bytes": 43681753,
+   "sha256": "5829aead7fd67f330c602c6b432d4894af37a8bda6e1ff41d74ba16624f6fb51",
+   "provinces": [
+    "us-pa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-pa.pmtiles"
+  },
+  {
+   "id": "us-ri",
+   "kind": "terrain",
+   "country": "US",
+   "province": "RI",
+   "pruid": "",
+   "name": "Terrain shading, Rhode Island",
+   "nameFr": "Relief ombré, Rhode Island",
+   "file": "terrain-us-ri.pmtiles",
+   "bytes": 2917749,
+   "sha256": "c90fa08e3a747cd3efbee231ad23aaa369ec7fd173cda544a2563f2013f2fddc",
+   "provinces": [
+    "us-ri"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ri.pmtiles"
+  },
+  {
+   "id": "us-sc",
+   "kind": "terrain",
+   "country": "US",
+   "province": "SC",
+   "pruid": "",
+   "name": "Terrain shading, South Carolina",
+   "nameFr": "Relief ombré, South Carolina",
+   "file": "terrain-us-sc.pmtiles",
+   "bytes": 24784483,
+   "sha256": "729cb4f7273c00f10419e2c79b99dc48d6f1af8280daa82102e45c9e91496132",
+   "provinces": [
+    "us-sc"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-sc.pmtiles"
+  },
+  {
+   "id": "us-sd",
+   "kind": "terrain",
+   "country": "US",
+   "province": "SD",
+   "pruid": "",
+   "name": "Terrain shading, South Dakota",
+   "nameFr": "Relief ombré, South Dakota",
+   "file": "terrain-us-sd.pmtiles",
+   "bytes": 68349017,
+   "sha256": "86e3483df1f05ec38df4698a5f20962a65fb913ac4db9b3de0a17ae5c0b9e994",
+   "provinces": [
+    "us-sd"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-sd.pmtiles"
+  },
+  {
+   "id": "us-tn",
+   "kind": "terrain",
+   "country": "US",
+   "province": "TN",
+   "pruid": "",
+   "name": "Terrain shading, Tennessee",
+   "nameFr": "Relief ombré, Tennessee",
+   "file": "terrain-us-tn.pmtiles",
+   "bytes": 45813575,
+   "sha256": "6f0d8d13b70efe09d4cab8502232a4d79402520b6c710b57cb31eae2ba130b01",
+   "provinces": [
+    "us-tn"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-tn.pmtiles"
+  },
+  {
+   "id": "us-tx",
+   "kind": "terrain",
+   "country": "US",
+   "province": "TX",
+   "pruid": "",
+   "name": "Terrain shading, Texas",
+   "nameFr": "Relief ombré, Texas",
+   "file": "terrain-us-tx.pmtiles",
+   "bytes": 145915510,
+   "sha256": "eeffd9f3ce850aa6687cb64b1d27d0a8315bd11b0f54dcbb881407977c0b28cb",
+   "provinces": [
+    "us-tx"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-tx.pmtiles"
+  },
+  {
+   "id": "us-ut",
+   "kind": "terrain",
+   "country": "US",
+   "province": "UT",
+   "pruid": "",
+   "name": "Terrain shading, Utah",
+   "nameFr": "Relief ombré, Utah",
+   "file": "terrain-us-ut.pmtiles",
+   "bytes": 62161803,
+   "sha256": "6bc31d8dffd8a887592f2eac9ec7a339d4c62b1873039387202be283bf44cbd6",
+   "provinces": [
+    "us-ut"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-ut.pmtiles"
+  },
+  {
+   "id": "us-va",
+   "kind": "terrain",
+   "country": "US",
+   "province": "VA",
+   "pruid": "",
+   "name": "Terrain shading, Virginia",
+   "nameFr": "Relief ombré, Virginia",
+   "file": "terrain-us-va.pmtiles",
+   "bytes": 45392349,
+   "sha256": "296d02f9a4a77bcc173b8e9972e566a8cf02a2ad665fd6541036af2a2fd19f85",
+   "provinces": [
+    "us-va"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-va.pmtiles"
+  },
+  {
+   "id": "us-vt",
+   "kind": "terrain",
+   "country": "US",
+   "province": "VT",
+   "pruid": "",
+   "name": "Terrain shading, Vermont",
+   "nameFr": "Relief ombré, Vermont",
+   "file": "terrain-us-vt.pmtiles",
+   "bytes": 13320126,
+   "sha256": "9f9025648be511449a3ef24fb07e9c807fd0248b8b7a4c02c3a637b2d316cc4f",
+   "provinces": [
+    "us-vt"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-vt.pmtiles"
+  },
+  {
+   "id": "us-wa",
+   "kind": "terrain",
+   "country": "US",
+   "province": "WA",
+   "pruid": "",
+   "name": "Terrain shading, Washington",
+   "nameFr": "Relief ombré, Washington",
+   "file": "terrain-us-wa.pmtiles",
+   "bytes": 69513551,
+   "sha256": "728771e6f76ad10a37cdc702c331b28e2eaf3e380620652c72eea0fd24698937",
+   "provinces": [
+    "us-wa"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-wa.pmtiles"
+  },
+  {
+   "id": "us-wi",
+   "kind": "terrain",
+   "country": "US",
+   "province": "WI",
+   "pruid": "",
+   "name": "Terrain shading, Wisconsin",
+   "nameFr": "Relief ombré, Wisconsin",
+   "file": "terrain-us-wi.pmtiles",
+   "bytes": 52093815,
+   "sha256": "c7844736dd634b7155a6b58766ef95bf5905c104b30a84cfcb924697a04392a5",
+   "provinces": [
+    "us-wi"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-wi.pmtiles"
+  },
+  {
+   "id": "us-wv",
+   "kind": "terrain",
+   "country": "US",
+   "province": "WV",
+   "pruid": "",
+   "name": "Terrain shading, West Virginia",
+   "nameFr": "Relief ombré, West Virginia",
+   "file": "terrain-us-wv.pmtiles",
+   "bytes": 30390298,
+   "sha256": "ea9b9c3bc3b4862c5ba8df7bdf059f971330bfc6e33946ed4f8d1b8241e935cf",
+   "provinces": [
+    "us-wv"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-wv.pmtiles"
+  },
+  {
+   "id": "us-wy",
+   "kind": "terrain",
+   "country": "US",
+   "province": "WY",
+   "pruid": "",
+   "name": "Terrain shading, Wyoming",
+   "nameFr": "Relief ombré, Wyoming",
+   "file": "terrain-us-wy.pmtiles",
+   "bytes": 74942598,
+   "sha256": "4fb25a082efe4aac9d20e35e2d2d346cb34bb22825a76bfab96cad63fb651fb9",
+   "provinces": [
+    "us-wy"
+   ],
+   "url": "https://github.com/DoublePerspective/Double-Perspective/releases/download/us-terrain-v2-20261222/terrain-us-wy.pmtiles"
+  }
+ ]
+}

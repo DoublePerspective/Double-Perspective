@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+On your computer: Connect/share → Start Content server.
+
+00:00:07.000 --> 00:00:14.618
+Use your computer’s local network address. Not localhost on the phone.
+
+00:00:14.618 --> 00:00:22.601
+Lirecho: Free books → Add a catalog. Append /opds to the server address.
+
+00:00:22.601 --> 00:00:31.334
+Download a supported format such as EPUB. Keep Calibre running during the download.
+
